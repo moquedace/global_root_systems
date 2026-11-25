@@ -48,7 +48,7 @@ the software context.
 | Supplementary Tables 3 to 5 | Covariates; performance | [`10_supplementary_tables.R`](../scripts/07_figures_tables/10_supplementary_tables.R) (Tables 1, 2, 7 and 8 are the CSVs of the scripts named above) |
 | Numbers in the text | Each number of the text that comes from code, with its table | [`11_numbers_in_text.R`](../scripts/07_figures_tables/11_numbers_in_text.R) |
 | Source data | One workbook per figure | [`12_source_data.R`](../scripts/07_figures_tables/12_source_data.R), [`functions/site_terms.R`](../scripts/functions/site_terms.R) |
-| Data availability | Integer copies for Zenodo (EPSG:8857) and Earth Engine (EPSG:4326 strips), table of field sites | [`08_distribution/01_distribution_copy.R`](../scripts/08_distribution/01_distribution_copy.R), [`02_site_table.R`](../scripts/08_distribution/02_site_table.R), [`gee/`](../scripts/08_distribution/gee/usage_example.js) |
+| Data availability | Integer copies for Zenodo (EPSG:8857) and Earth Engine (EPSG:4326 strips), table of field sites | [`08_distribution/01_distribution_copy.R`](../scripts/08_distribution/01_distribution_copy.R), [`02_site_table.R`](../scripts/08_distribution/02_site_table.R), [`gee/`](../scripts/08_distribution/gee/usage_example.js), [`gee/03_app.js`](../scripts/08_distribution/gee/03_app.js) (Earth Engine App) |
 
 ## Order of the steps
 

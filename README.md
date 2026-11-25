@@ -100,7 +100,7 @@ The final models and the spatial hold-out are the heavy steps (about 40, 2 and 1
 |   |-- 05_representations/     # global products at the sites and their test (+ gee/ for Ma et al. 2021)
 |   |-- 06_applications/        # water balance; forest root carbon: strata, IPCC lookup, sums, sites, interval, regions (+ gee/)
 |   |-- 07_figures_tables/      # Figures 1-6, Extended Data Figures 1-10, Supplementary Tables, numbers, source data
-|   |-- 08_distribution/        # integer copies for Zenodo and Earth Engine, field-site table (+ gee/: assets, usage)
+|   |-- 08_distribution/        # integer copies for Zenodo and Earth Engine, field-site table (+ gee/: assets, usage, app)
 |   `-- 09_checks/              # four checks reported in the article
 |-- tools/                      # documentation checks
 |-- .zenodo.json
@@ -114,7 +114,7 @@ The final models and the spatial hold-out are the heavy steps (about 40, 2 and 1
 
 The maps and the table of field sites are on Zenodo ([10.5281/zenodo.24489411](https://doi.org/10.5281/zenodo.24489411)): one Cloud Optimized GeoTIFF per property, nine bands (median, sd_log, q05, q25, q75, q95 and the area of applicability: aoa, di, lpd), 250 m in Equal Earth (EPSG:8857), 16-bit integers with the scale factor of each band in the metadata. The record's README describes the files, units and how to read them, and the terms of use of each row of the field-site table.
 
-An [interactive viewer](https://ee-cassiomoquedace.projects.earthengine.app/view/global-root-systems) (Earth Engine App, code in {{APP_SCRIPT_LINK}}) shows the three maps, their uncertainty and their area of applicability, and the three properties with their 90% prediction interval at any clicked point.
+An [interactive viewer](https://ee-cassiomoquedace.projects.earthengine.app/view/global-root-systems) (Earth Engine App, code in [`scripts/08_distribution/gee/03_app.js`](scripts/08_distribution/gee/03_app.js)) shows the three maps, their uncertainty and their area of applicability, and the three properties with their 90% prediction interval at any clicked point.
 
 The same maps are public Google Earth Engine assets in geographic coordinates, one ImageCollection per property:
 
