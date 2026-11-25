@@ -95,6 +95,8 @@ rm(list = ls()); gc()
 #                                 below 0.10, with source and study
 #   ipcc_points_tropical_above.csv  expanded IPCC over the field in biome 1,
 #                                 tropical zones, with and without those sites
+#   ipcc_points_boreal_tail.csv   boreal sites with a ratio above 0.6 and a
+#                                 cell AGB below 20 Mg C/ha
 #   ratio_measured_locations.csv  site, sources, measured AGB and BGB (Mg/ha),
 #                                 field ratio, biome, forest flag, layers
 #   ratio_inventory_by_run.csv    set, subset, run, estimate, n, stock bias
@@ -343,6 +345,23 @@ trop_above <- dplyr::bind_rows(
   above(trop %>% dplyr::filter(exp(obs) >= low_ratio), paste0("tropical zones, field ratio >= ", low_ratio))
 )
 write_table(trop_above, "ipcc_points_tropical_above.csv", digits = 4)
+
+# boreal tail of high ratios: boreal forest sites (biome 6, ESA tree cell)
+# with a field ratio above 0.6 and how many of them have a cell AGB below
+# 20 Mg C/ha (Results: the high tail is in sparse stands)
+boreal_ratio_min <- 0.6
+boreal_agb_max <- 20
+boreal <- desc %>% dplyr::filter(biome_code %in% 6)
+boreal_hi <- boreal %>% dplyr::filter(exp(obs) > boreal_ratio_min)
+boreal_tail <- tibble::tibble(
+  boreal_forest_locations = nrow(boreal),
+  ratio_above = boreal_ratio_min,
+  locations_above = nrow(boreal_hi),
+  agb_below_mgc_ha = boreal_agb_max,
+  locations_above_and_sparse = sum(boreal_hi$agb < boreal_agb_max, na.rm = TRUE),
+  locations_above_without_agb = sum(is.na(boreal_hi$agb))
+)
+write_table(boreal_tail, "ipcc_points_boreal_tail.csv", digits = 4)
 
 # part 2: readers of the raw sources (as the compilation reads them) -----------
 

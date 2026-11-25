@@ -56,6 +56,7 @@ library(dplyr)
 library(tidyr)
 library(readr)
 library(tibble)
+library(readxl)
 
 source(file.path(getOption("root_systems.root", "."), "scripts/00_config.R"))
 source(file.path(project_root, "scripts/functions/roots_figure.R"))
@@ -254,6 +255,35 @@ ensure_dir(paths$tables)
 readr::write_excel_csv2(flow, file.path(paths$tables, "compilation_flow.csv"), na = "")
 readr::write_excel_csv2(summ, file.path(paths$tables, "compilation_summary.csv"), na = "")
 
+# Fan et al. 2017 and FRED -----------------------------------------------------
+# the observations of Fan et al. 2017 (the first 2,021 of the Mailloux et al.
+# 2025 compilation) are left out of the depth table because FRED gathers
+# their studies; here, how many of those with coordinates fall in the
+# 0.01- and 0.1-degree cell of a FRED location (rows that passed the
+# filters of 03_depth_d95_table.R), and the FRED rows that cite Fan 2017
+f_mailloux <- file.path(paths$roots_raw, "mailloux_2025", "S1-RootingDepthDataset.xls")
+stop_if_missing(f_mailloux)
+fan <- readxl::read_excel(f_mailloux, sheet = 1, col_types = "text") %>%
+  dplyr::transmute(obs_id = as.numeric(`Observation Reference Number`),
+                   lat = as.numeric(`Latitude (degree)`), lon = as.numeric(`Longitude (degree)`))
+fan_all <- sum(fan$obs_id <= 2021, na.rm = TRUE)
+fan <- fan %>% dplyr::filter(obs_id <= 2021, !is.na(lat), !is.na(lon))
+fred_rows <- rd("rd_rows") %>% dplyr::filter(origin == "FRED")
+cell_of <- function(lat, lon, d) paste(round(lat / d), round(lon / d))
+fan_fred <- tibble::tibble(
+  scale_deg = c(0.01, 0.1),
+  fan_observations = fan_all,
+  fan_with_coordinates = nrow(fan),
+  fan_in_fred_cell = c(sum(cell_of(fan$lat, fan$lon, 0.01) %in% cell_of(fred_rows$lat, fred_rows$lon, 0.01)),
+                       sum(cell_of(fan$lat, fan$lon, 0.1) %in% cell_of(fred_rows$lat, fred_rows$lon, 0.1))),
+  # n_fred_rows, not fred_rows: inside tibble() a column named like the
+  # table would mask it for the next column
+  n_fred_rows = nrow(fred_rows),
+  fred_rows_citing_fan_2017 = sum(grepl("Fan", fred_rows$ref) & grepl("2017", fred_rows$ref))
+) %>%
+  dplyr::mutate(share_pct = round(100 * fan_in_fred_cell / fan_with_coordinates, 1))
+readr::write_excel_csv2(fan_fred, file.path(paths$tables, "compilation_fan_fred_overlap.csv"), na = "")
+
 # check ------------------------------------------------------------------------
 # expected: final locations 1,852 (rooting depth; 664 studies), 202 (D95;
 # 133 studies, 53 tropical) and 705 (ratio; 666 studies, 53 tropical by
@@ -264,5 +294,7 @@ readr::write_excel_csv2(summ, file.path(paths$tables, "compilation_summary.csv")
 
 print(flow %>% dplyr::select(property, source, step, records, studies, locations), n = Inf, width = Inf)
 print(summ, width = Inf)
+message("Fan et al. 2017 in the cell of a FRED location (Methods: 1,677 of 1,896 at 0.01 degree):")
+print(as.data.frame(fan_fred))
 message("tables: ", paths$tables)
 message("elapsed: ", format(Sys.time() - t1))

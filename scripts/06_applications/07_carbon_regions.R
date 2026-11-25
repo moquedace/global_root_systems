@@ -92,6 +92,8 @@ rm(list = ls()); gc()
 #                                        beyond the intervals
 #   carbon_regional_by_region.csv        every region of every grouping
 #   carbon_regional_countries.csv        countries
+#   carbon_regional_countries_summary.csv  sums over the countries, pixels
+#                                        and AGB placed by the nearest country
 #   carbon_strict_domain.csv             the estimates on the domain of the
 #                                        strict IPCC
 #   agb_far_from_ratio_data.csv          AGB and BGB beyond 400 and 1,600 km
@@ -497,7 +499,14 @@ csum <- tibble::tibble(
   diff_pgc = c(sum(ctab$diff_expanded_pgc), sum(ctab$diff_strict_pgc), sum(ctab$diff_spawn_pgc),
                sum(ctab$diff_huang_pgc)),
   sum_abs_diff_pgc = c(sum(abs(ctab$diff_expanded_pgc)), sum(abs(ctab$diff_strict_pgc)),
-                       sum(abs(ctab$diff_spawn_pgc)), sum(abs(ctab$diff_huang_pgc))))
+                       sum(abs(ctab$diff_spawn_pgc)), sum(abs(ctab$diff_huang_pgc))),
+  # pixels whose centre falls in no country and take the nearest one, and
+  # their share of the forest AGB (Supplementary Note 9)
+  pixels = nrow(pgd),
+  pixels_by_nearest = sum(pgd$by_nearest),
+  pixels_by_nearest_pct = 100 * sum(pgd$by_nearest) / nrow(pgd),
+  agb_by_nearest_pct = 100 * sum(pgd$agb[pgd$by_nearest]) / sum(pgd$agb))
+write_table(csum, "carbon_regional_countries_summary.csv", na = "", digits = 4)
 
 # part 3: forest pixels with their distance, continent and region --------------
 
