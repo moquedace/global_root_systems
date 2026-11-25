@@ -255,8 +255,8 @@ function legendFor(choice) {
   }
   if (b === 'relw90') {
     return classLegend(title, PAL_RELW, labelsFor(RELW_BREAKS, 0),
-      ['Relative width = (P95 ' + MINUS + ' P5) / median, in the original units; the same classes for ' +
-       'the three properties.', NOTE_GREY]);
+      ['Relative width of the 90% interval: the difference between the 95% and 5% quantiles divided by ' +
+       'the median.', NOTE_GREY]);
   }
   if (b === 'aoa') {
     return classLegend(title, [COL_IN, COL_OUT],
