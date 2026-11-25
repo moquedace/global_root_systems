@@ -22,10 +22,11 @@ rm(list = ls()); gc()
 # properties (Supplementary Notes 3 and 7, Supplementary Table 6) and the
 # land-use count of the Methods ("about one in eight" planted, cultivated or
 # experimental depth sites), sensitivities kept out of the public code; the
-# share of the Fan et al. observations in a 0.01-degree cell with a FRED
-# site ("almost nine in ten") and the AGB share assigned to the nearest
-# country (Supplementary Note 9), read from a console; the software
-# versions (Supplementary Note 12).
+# software versions (Supplementary Note 12). The share of the Fan et al.
+# observations in a 0.01-degree cell with a FRED site, the boreal tail and
+# the AGB share assigned to the nearest country come from
+# compilation_fan_fred_overlap.csv, ipcc_points_boreal_tail.csv and
+# carbon_regional_countries_summary.csv.
 #
 # usage: source() after every analysis step and figure script (it reads
 #   their tables); runs in seconds
@@ -128,6 +129,9 @@ far <- tb("land_far_from_data.csv")
 ipcc_sum <- tb("ipcc_points_summary.csv")
 ipcc_bio <- tb("ipcc_points_by_biome.csv")
 ipcc_above <- tb("ipcc_points_tropical_above.csv")
+boreal_tail <- tb("ipcc_points_boreal_tail.csv")
+ctry_sum <- tb("carbon_regional_countries_summary.csv")
+fan_fred <- tb("compilation_fan_fred_overlap.csv")
 inv <- tb("ratio_inventory_summary.csv")
 agb_far <- tb("agb_far_from_ratio_data.csv")
 interval <- tb("n8_bgb_interval_distance.csv")
@@ -336,6 +340,10 @@ add(w, "ipcc_points_tropical_above: tropical zones, field ratio >= 0.1, sites",
     pick(ipcc_above, "locations", set = "tropical zones, field ratio >= 0.1"), "without the five sites below 0.10")
 add(w, "ipcc_points_tropical_above: tropical zones, field ratio >= 0.1, expanded IPCC above the field (%, ratio of medians)",
     pick(ipcc_above, "ratio_of_medians_pct_above", set = "tropical zones, field ratio >= 0.1"), "still about 30% above")
+add(w, "ipcc_points_boreal_tail: boreal forest sites with a field ratio above 0.6",
+    pick(boreal_tail, "locations_above", ratio_above = 0.6), "the high tail of the boreal ratios")
+add(w, "ipcc_points_boreal_tail: of those, cell AGB below 20 Mg C/ha",
+    pick(boreal_tail, "locations_above_and_sparse", ratio_above = 0.6), "almost all of them sparse")
 add(w, "ipcc_points_by_biome: forest sites of biome 1 in the subtropical humid zone",
     pick(ipcc_bio, "locations", row = "Tropical moist broadleaf, subtropical humid zone"), "39 sites")
 add(w, "ipcc_points_by_biome: subtropical humid zone, expanded IPCC median / field median",
@@ -456,6 +464,10 @@ for (t in targets) {
   add(w, paste("compilation_summary:", t, "sources (sites per source):", pick(comp, "sources", target_var = t)), NA,
       "FRED 1,619, Mailloux 191, others 42 (32 RSIP); FRED 137, NEON 31, Schenk and Jackson 13; 367, 273, 48, 17")
 }
+for (k in c("fan_with_coordinates", "fan_in_fred_cell", "share_pct")) {
+  add(w, paste("compilation_fan_fred_overlap: 0.01 degree,", k), pick(fan_fred, k, scale_deg = 0.01),
+      "almost nine in ten of the Fan et al. observations with coordinates in the cell of a FRED site")
+}
 trunc <- rd(paths$outputs, "d95_truncation", "summary.csv") %>% dplyr::filter(definition == "extrapolated")
 tr_main <- trunc %>% dplyr::filter(role == "main", ref_cm == 150)
 for (k in c("profiles", "units", "median_error", "pass")) {
@@ -546,6 +558,8 @@ add(w, "n8_ratio_locations_by_continent: ESA tree cells, Africa, tropical moist 
     "two in Africa")
 
 w <- "Supplementary Note 9"
+add(w, "carbon_regional_countries_summary: forest AGB in pixels placed by the nearest country (%)",
+    pick(ctry_sum, "agb_by_nearest_pct", comparison = "expanded"), "0.9%")
 add(w, "n8_bgb_global: mean from the quantiles (Pg C)",
     pick(glob, "bgb_pgc", mask = "esa", estimate = "ours", version = "mean (quantiles)"), "66.8")
 for (m in c("hansen10", "hansen30")) {
