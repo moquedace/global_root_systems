@@ -1,0 +1,48 @@
+Type: Project
+Package: globalrootsystems
+Title: Global Maps of Maximum Rooting Depth, D95 and Root:Shoot Ratio at 250 m
+Version: 1.0.0
+Description: R and Google Earth Engine workflow supporting the global 250 m
+    maps of maximum rooting depth, the depth above which 95% of roots occur
+    (D95) and the root:shoot ratio: field compilation, covariate stack,
+    quantile regression forest with spatial block validation, prediction
+    with uncertainty and area of applicability, tests of global
+    representations of roots, water balance and forest root carbon,
+    figures, tables and distribution copies.
+License: MIT + file LICENSE
+Depends: R (>= 4.5.0)
+Imports:
+    archive,
+    arrow,
+    caret (>= 7.0-1),
+    CAST (== 1.1.2),
+    curl,
+    DescTools,
+    digest,
+    doParallel,
+    dplyr,
+    FNN,
+    foreach,
+    future,
+    future.apply,
+    ggplot2,
+    jsonlite,
+    magrittr,
+    matrixStats,
+    neonUtilities,
+    patchwork,
+    purrr,
+    quantregForest (== 1.4-0),
+    ragg,
+    randomForest,
+    ranger,
+    readr,
+    readxl,
+    sf,
+    survival,
+    terra (>= 1.9-60),
+    tibble,
+    tidyr,
+    tidyselect,
+    writexl
+Encoding: UTF-8
