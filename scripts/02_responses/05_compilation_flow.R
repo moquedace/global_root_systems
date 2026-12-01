@@ -193,8 +193,19 @@ for (s in sort(unique(nu_d95$source))) {
                                locations_pass = dplyr::n_distinct(k19$loc[ok19]), locations_chapter = n_chap)
 }
 rcc <- rd("rc_chap") %>% dplyr::filter(response == "d95")
+# steps of the chapter table (rule_counts_chapter.csv) in the words of the
+# text and the Methods (2026-12-01, writing chat: no date of the rules nor
+# internal wording in a published table)
+rcc_text <- c("0 units (rules of 2026-11-07)" = "0 units of the D95 sources",
+              "1 dug >= 100 cm (strict, sensitivity)" = "1 excavated to \u2265 100 cm (strict, sensitivity)",
+              "2 dug >= 100 cm or complete (main)" =
+                "2 excavated to \u2265 100 cm or documented as complete (main)")
+if (!all(rcc$step %in% names(rcc_text))) {
+  stop("steps of rule_counts_chapter.csv without a text: ", paste(setdiff(rcc$step, names(rcc_text)), collapse = "; "))
+}
 for (i in seq_len(nrow(rcc))) {
-  add("D95", "all", rcc$step[i], rcc$units[i], rcc$studies[i], rcc$locations[i], "records = units of the chapter table")
+  add("D95", "all", rcc_text[[rcc$step[i]]], rcc$units[i], rcc$studies[i], rcc$locations[i],
+      "records = units of the chapter table")
 }
 
 # maximum rooting depth --------------------------------------------------------
@@ -358,7 +369,7 @@ flow <- lapply(flow, function(r) {
     if (nrow(by_o) > 1) {
       r$note <- paste0("studies by source of the units at these locations: ",
                        paste(by_o$origin, by_o$n_st, collapse = "; "),
-                       " (a unit of a new source at a location of the triage table, which keeps the triage value; 19)")
+                       " (a unit of a new source at a location of the triage table, which keeps the triage value)")
     }
   }
   r
