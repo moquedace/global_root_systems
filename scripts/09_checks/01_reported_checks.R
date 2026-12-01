@@ -111,22 +111,22 @@ rm(list = ls()); gc()
 # supports:
 #   (a) Methods "Field measurements" (100 profiles from 34 NEON pits reaching
 #       150 cm; median D95 7 % below with the cut at 100 cm), Supplementary
-#       Note 2
+#       Note 6
 #   (b) Results (186 sites from 106 studies, weighted NSE 0.28), Methods
-#       "Transfer between compilations", Supplementary Note 7
-#   (c) Results ("96 of 100 runs"), Supplementary Note 11 (complete test
+#       "Transfer between compilations", Supplementary Note 8
+#   (c) Results ("96 of 100 runs"), Supplementary Note 2 (complete test
 #       points; MAE of 1.84 m, 0.53 m and 0.158)
 #   (d) Methods "Measured rooting depth and water balance" (the 17 sites),
-#       Supplementary Note 11 (kappa 0.066 to 0.065; kappas at 1 and 3 m)
+#       Supplementary Note 2 (kappa 0.066 to 0.065; kappas at 1 and 3 m)
 #   (e) Results "Allocation and forest root carbon" (the excess remained
 #       with the biomass class of each stand), Methods "Forest root carbon"
-#       (the second version with the measured class), Supplementary Note 9
+#       (the second version with the measured class), Supplementary Note 4
 #       (the class of the map equal to the measured one at 134 of the 323
 #       forest sites, the IPCC ratio changed at 130; 1.14 (1.05 to 1.33) in
 #       all forests, 1.29 (1.00 to 2.09) in tropical moist forest, strict
 #       1.10)
 #   (f) Methods "Field measurements" (the final model refitted with the
-#       complete sites only), Supplementary Note 11 (the median at 10,000
+#       complete sites only), Supplementary Note 2 (the median at 10,000
 #       land cells +3.8 % to +6.8 % over 10 seeds against -1.5 % to +3.8 %
 #       for the control; zero change per cell; -5 % in the tropics to +9 %
 #       in boreal forests)

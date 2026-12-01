@@ -32,7 +32,7 @@ rm(list = ls()); gc()
 #          domain_glcluc_<res>.tif (uint8, res 5km and 250m);
 #          paths$grid/vector/global_4326.gpkg;
 #          data/intermediate/layers_<res>/glcluc_<group>_2000_2020.tif
-# supports: Methods "Covariates" (grid and land domain); Supplementary Note 4
+# supports: Methods "Covariates" (grid and land domain); Supplementary Note 7
 
 library(dplyr)
 library(tibble)

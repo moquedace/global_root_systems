@@ -27,9 +27,9 @@ rm(list = ls()); gc()
 # - maps at the pixel grid of the printed figure, each pixel the mean of all
 #   the 250 m cells under it (gdalwarp average at full resolution; the
 #   overviews of the COGs are means of 2^k cells): the predictions for Fig. 2
-#   and Extended Data Fig. 5 (fig45: 2,595 pixels across, ~13.3 km; bands on
+#   and Extended Data Fig. 7 (fig45: 2,595 pixels across, ~13.3 km; bands on
 #   the modelling scale, so the median shown is the geometric mean of the
-#   cells) and the AOA for Extended Data Fig. 2 (fig6: 1,257 pixels across,
+#   cells) and the AOA for Extended Data Fig. 3 (fig6: 1,257 pixels across,
 #   ~27 km; the AOA band the share of the cells inside, the LPD band the
 #   mean). The grids were measured on the PNGs at 600 dpi of the final layout,
 #   the height from the aspect of the grid; measure again if the layout
@@ -84,10 +84,10 @@ rm(list = ls()); gc()
 #   biome_250m.tif               WWF biome of every 250 m cell (also read by
 #                                the carbon sums, 06_applications)
 #   ecoregions_8857.gpkg and dist_250m/<target_var>.rds (intermediates)
-# supports: Fig. 2 and Extended Data Figs. 2, 5 and 6 (07_figures_tables);
+# supports: Fig. 2 and Extended Data Figs. 3, 7 and 8 (07_figures_tables);
 #   Results, the paragraph of Fig. 2 (patterns by biome,
 #   map_sample_5km_by_biome.csv); the map cells of the distances of Extended
-#   Data Fig. 8 and the 5 km domain of Fig. 6 (03_modeling/
+#   Data Fig. 9 and the 5 km domain of Fig. 6 (03_modeling/
 #   06_error_with_distance.R, 07_figures_tables); the biome of each cell in
 #   the forest root carbon (06_applications)
 

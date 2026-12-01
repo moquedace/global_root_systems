@@ -63,7 +63,7 @@ rm(list = ls()); gc()
 #                                     the largest study
 # supports: Methods "Field measurements" (root:shoot ratio rules, the 10 km
 #   coordinate rule, 705 sites from 666 studies, 688 from the three
-#   databases); Supplementary Note 1; Supplementary Tables 1 and 2 (with
+#   databases); Supplementary Note 5; Supplementary Tables 2 and 3 (with
 #   05_compilation_flow.R)
 
 library(dplyr)
@@ -494,7 +494,7 @@ readr::write_excel_csv2(inv, file.path(paths$derived, "inventory_candidates.csv"
 
 # check ------------------------------------------------------------------------
 # expected (article): 705 locations, Schepaschenko et al. 367, CForBioData
-# 273, ForC 48 and FRED 17 (Supplementary Note 1); 666 studies counted on
+# 273, ForC 48 and FRED 17 (Supplementary Note 5); 666 studies counted on
 # the units (05_compilation_flow.R)
 
 message("largest references of each source, rows with the definition (a compilation hides its studies):")

@@ -15,8 +15,8 @@
 #   helpers       parallel jobs, warps onto the grid and lookup-table VRTs
 # The roots add three layers to this stack in 06_added_layers.R
 # (catalog_added.csv) and leave two out of the models (00_config.R).
-# Supports: Methods "Covariates"; Supplementary Note 4; Supplementary
-# Table 3.
+# Supports: Methods "Covariates"; Supplementary Note 7; Supplementary
+# Table 5.
 
 # settings ---------------------------------------------------------------------
 

@@ -51,7 +51,7 @@ rm(list = ls()); gc()
 #                                      of the best mtry, every repeat
 # supports: Methods "Models and maps" (131 candidates for rooting depth and
 #   D95 and 128 for the ratio after the filters; 66, 18 and 48 selected
-#   predictors; 500 trees; mtry among 10 values), Supplementary Note 6
+#   predictors; 500 trees; mtry among 10 values), Supplementary Note 9
 
 library(caret)
 library(quantregForest)

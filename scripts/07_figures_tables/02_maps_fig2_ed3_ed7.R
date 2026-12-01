@@ -1,7 +1,7 @@
 rm(list = ls()); gc()
 
-# Figure 2 (predicted median), Extended Data Fig. 5 (relative width of the
-# 90 % interval) and Extended Data Fig. 2 (area of applicability and local
+# Figure 2 (predicted median), Extended Data Fig. 7 (relative width of the
+# 90 % interval) and Extended Data Fig. 3 (area of applicability and local
 # point density) of the three maps, on the Equal Earth grid of the product.
 #
 # Maps: the print maps of 04_prediction/03_map_sample.R, each pixel the mean
@@ -23,12 +23,12 @@ rm(list = ls()); gc()
 # bin spreads such a point mass over its width. Fixed classes of 0.05 for the
 # ratio were tried and dropped (one class held 34 % of the land and the map
 # lost its contrast); the three maps keep one rule.
-# Extended Data Fig. 5: the relative width (P95 - P5) / median in the
+# Extended Data Fig. 7: the relative width (P95 - P5) / median in the
 # original unit, one warm ramp (cream to dark red, a wider interval reads as
 # more error) and the same cuts (1, 2, 3, 4, 6, 9) for the three properties,
 # so a colour means the same width in every map; display classes, not
 # thresholds of reliability.
-# Extended Data Fig. 2: a-c the share of the 250 m cells of each pixel
+# Extended Data Fig. 3: a-c the share of the 250 m cells of each pixel
 # inside the AOA (0, > 0 to < 50 %, 50 to < 100 %, 100 %; orange, caution,
 # to blue, support: a pair that stays apart with the common colour-vision
 # deficiencies), with the share of the predicted land inside the AOA (all
@@ -50,12 +50,12 @@ rm(list = ls()); gc()
 #   paths$outputs/aoa_maps/aoa_summary.csv (04_prediction/02_aoa.R); the
 #   land (figure_common.R)
 # outputs (paths$figures): fig04_prediction_atlas.png and .pdf (Figure 2),
-#   fig05_uncertainty_atlas.png and .pdf (Extended Data Fig. 5),
+#   fig05_uncertainty_atlas.png and .pdf (Extended Data Fig. 7),
 #   fig04_05_map_scales.csv (bounds and colour of each class, share of the
 #   predicted land from the sample and of the display grid);
-#   fig06_applicability.png and .pdf (Extended Data Fig. 2),
+#   fig06_applicability.png and .pdf (Extended Data Fig. 3),
 #   fig06_applicability_classes.csv (share of the pixels in each class)
-# supports: Fig. 2; Extended Data Figs. 2 and 5; Results "What the
+# supports: Fig. 2; Extended Data Figs. 3 and 7; Results "What the
 #   measurements can predict" (the maps; the share of the land inside the
 #   AOA, about nine-tenths for the depth and the D95 and half for the ratio)
 

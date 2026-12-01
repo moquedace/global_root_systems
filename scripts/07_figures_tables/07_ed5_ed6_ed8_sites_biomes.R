@@ -1,22 +1,22 @@
 rm(list = ls()); gc()
 
-# Extended Data Figs. 3 (where the properties were measured), 4 (measured
-# values by biome) and 6 (mapped against field medians by biome). Also
+# Extended Data Figs. 5 (where the properties were measured), 6 (measured
+# values by biome) and 8 (mapped against field medians by biome). Also
 # writes the biome of each site, read by the source data script.
 #
 # Sites: those of the final models (sample_id of the hold-out tables),
 # drawn at the cell where the covariates were read (x_8857, y_8857); values
 # in the unit shown (m, m, ratio). Biome of a site: the WWF ecoregion that
 # holds its cell, the nearest one when none does (coast).
-# Extended Data Fig. 3: the three sets of sites as small multiples in one
+# Extended Data Fig. 5: the three sets of sites as small multiples in one
 # row (one colour per property; separate maps keep co-located records of
 # two properties visible), and under them the sites by biome group, bars on
 # one free x axis per property.
-# Extended Data Fig. 4: every site as a dot in the row of its biome (jitter
+# Extended Data Fig. 6: every site as a dot in the row of its biome (jitter
 # across the row only, never along the value), the median of the sites of
 # the biome as a dash, log axis in the unit of each property. Dots, not
 # intervals: some rows have 1 to 4 sites.
-# Extended Data Fig. 6: one cell per biome (WWF 1 to 14) and property, the
+# Extended Data Fig. 8: one cell per biome (WWF 1 to 14) and property, the
 # median of the map over the land of the biome over the median of its field
 # sites, written as "1.09x" and coloured on a log2 scale centred on 1; a
 # dash where the biome has fewer than 5 field sites. A contrast of two
@@ -38,15 +38,15 @@ rm(list = ls()); gc()
 #   (04_prediction/03_map_sample.R); the WWF ecoregions and the land
 #   (figure_common.R)
 # outputs (paths$figures): fig01_field_coverage.png and .pdf (Extended Data
-#   Fig. 3), fig01_site_counts.csv (sites by biome group);
-#   fig02_field_distributions.png and .pdf (Extended Data Fig. 4);
+#   Fig. 5), fig01_site_counts.csv (sites by biome group);
+#   fig02_field_distributions.png and .pdf (Extended Data Fig. 6);
 #   fig01_locations_biomes.csv (one row per property and site: value, cell,
 #   ecoregion, biome, biome group, inside or nearest),
 #   fig02_observed_biomes.csv (quantiles by property and biome, unit shown);
-#   fig07_biome_contrast.png and .pdf (Extended Data Fig. 6),
+#   fig07_biome_contrast.png and .pdf (Extended Data Fig. 8),
 #   fig07_biome_contrasts.csv (mapped quantiles, cells, field median and n,
 #   ratio, share inside the AOA)
-# supports: Extended Data Figs. 3, 4 and 6; Methods "Field measurements"
+# supports: Extended Data Figs. 5, 6 and 8; Methods "Field measurements"
 #   (1,843, 202 and 701 sites of the models)
 
 library(sf)
@@ -74,7 +74,7 @@ fig_ed4_height_mm <- 100
 fig_ed6_width_mm <- 167
 fig_ed6_height_mm <- 97
 seed_jitter <- 901
-# fewer field sites than this in a biome: a dash in Extended Data Fig. 6
+# fewer field sites than this in a biome: a dash in Extended Data Fig. 8
 min_obs <- 5
 targets <- resp_info$target_var
 tables <- tibble::tribble(
@@ -129,7 +129,7 @@ tab_smp <- sf::st_drop_geometry(pts) %>%
                 biome_group, biome_source)
 write_csv_project(tab_smp, file.path(paths$figures, "fig01_locations_biomes.csv"))
 
-# quantiles by biome in the unit shown (Extended Data Figs. 4 and 6)
+# quantiles by biome in the unit shown (Extended Data Figs. 6 and 8)
 stats_tab <- dplyr::bind_rows(lapply(targets, function(t) {
   biome_stats(tab_smp %>% dplyr::filter(target_var == t) %>% dplyr::select(biome_code, value)) %>%
     dplyr::mutate(response = abbrev_of(t), target_var = t, unit = unit_of(t), .before = 1)
@@ -284,7 +284,7 @@ write_csv_project(pr %>%
 
 # check ----------------------------------------------------------------------
 # expected: 1,843, 202 and 701 sites (the final models); few by the nearest
-# ecoregion (coast), none in lakes; in Extended Data Fig. 6 the rooting
+# ecoregion (coast), none in lakes; in Extended Data Fig. 8 the rooting
 # depth ratios 1.09 (tropical moist), 0.67 (tropical dry), 2.70 (flooded
 # grasslands), 0.52 (mediterranean), all between ~0.5 and ~2.7, and ~2.08
 # billion 250 m cells in biomes 1 to 14

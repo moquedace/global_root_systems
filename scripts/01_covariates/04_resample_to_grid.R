@@ -25,7 +25,7 @@ rm(list = ls()); gc()
 #
 # inputs:  data/raw/<source> and data/gee/<source> (layer_spec)
 # outputs: data/intermediate/layers_<res>/<layer>.tif (float32, -9999)
-# supports: Methods "Covariates"; Supplementary Note 4
+# supports: Methods "Covariates"; Supplementary Note 7
 
 library(dplyr)
 library(tibble)

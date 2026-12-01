@@ -50,9 +50,9 @@ rm(list = ls()); gc()
 #   interval_score_summary.csv     property (by the name of the text),
 #                                  interval, weighting, metric, runs,
 #                                  median, P25, P75, P05, P95, share of the
-#                                  runs above 0 (Supplementary Table 7)
+#                                  runs above 0 (Supplementary Table 6)
 # supports: Methods "Validation" (coverage, interval score),
-#   Supplementary Tables 4 (coverage) and 5 (by biome) and 7 (interval
+#   Supplementary Tables 7 (coverage), 8 (by biome) and 6 (interval
 #   score), Supplementary Note 10 (gain of 14.5 %, 20.9 % and 7.2 %; maps
 #   better in all runs, 67 % for D95)
 
@@ -87,9 +87,9 @@ intervals <- tibble::tribble(
 )
 
 abbrev_of <- function(t) resp_info$abbrev[match(t, resp_info$target_var)]
-# the interval score tables (Supplementary Table 7) name the property as the
+# the interval score tables (Supplementary Table 6) name the property as the
 # text does ("Maximum rooting depth", "D95", "Root:shoot ratio", as Tables
-# S4 and S5), not by the abbreviations RDmax and R:S, which the text does
+# S7 and S8), not by the abbreviations RDmax and R:S, which the text does
 # not use; the other tables keep the abbreviation
 label_of <- function(t) resp_info$label[match(t, resp_info$target_var)]
 wmean <- function(x, w) sum(w * x) / sum(w)
@@ -260,7 +260,7 @@ summ_is <- runs_tab %>%
   dplyr::arrange(match(target_var, targets), dplyr::desc(interval), weighting, metric)
 write_table(runs_tab, "interval_score_runs.csv", digits = 4)
 write_table(summ_is, "interval_score_summary.csv", digits = 4)
-# Table S7 as published, with headers for the reader (2026-12-01, writing
+# Table S6 as published, with headers for the reader (2026-12-01, writing
 # chat): a copy of the summary, which keeps its column names for its
 # readers (11_numbers_in_text.R); target_var out (it repeats the property)
 # the codes of the metric and the weighting in the words of the reader
@@ -275,7 +275,7 @@ metric_text <- c(coverage = "Coverage (%)", width = "Width, map (log scale)",
                  skill = "Interval score skill (%)")
 weighting_text <- c(plain = "unweighted", weighted = "declustering weights")
 if (!all(summ_is$metric %in% names(metric_text)) || !all(summ_is$weighting %in% names(weighting_text))) {
-  stop("metric or weighting of the interval score without a text for Table S7")
+  stop("metric or weighting of the interval score without a text for Table S6")
 }
 s7 <- summ_is %>%
   dplyr::transmute(`Property` = response, `Interval (%)` = interval,

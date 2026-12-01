@@ -2,7 +2,7 @@
 
 The final models (`scripts/03_modeling/02_fit_final_model.R`) and the spatial hold-out (`scripts/03_modeling/03_spatial_holdout.R`) are the expensive steps: recursive feature elimination and quantile regression forest tuning by spatial block cross-validation, once per response for the map model and 100 times per response for the hold-out (medians per hold-out run on 20 cores: 73 min for rooting depth, 21 min for the root:shoot ratio, 1.3 min for D95).
 
-In the article they ran on a SLURM cluster as array jobs, with R 4.5.0, caret 7.0-1, randomForest 4.7-1.2 and quantregForest 1.4-0, 20 cores and 30 GB per task, at most 8 days per task. The maps, the area of applicability and the accumulated local effects were then computed on the analysis machine with the fitted models (R 4.6.2, caret 7.1-0, quantregForest 1.4-0, randomForest 4.7-1.2, CAST 1.1.2, terra 1.9-60; Supplementary Note 12).
+In the article they ran on a SLURM cluster as array jobs, with R 4.5.0, caret 7.0-1, randomForest 4.7-1.2 and quantregForest 1.4-0, 20 cores and 30 GB per task, at most 8 days per task. The maps, the area of applicability and the accumulated local effects were then computed on the analysis machine with the fitted models (R 4.6.2, caret 7.1-0, quantregForest 1.4-0, randomForest 4.7-1.2, CAST 1.1.2, terra 1.9-60; Supplementary Note 13).
 
 | file | what it does |
 |---|---|

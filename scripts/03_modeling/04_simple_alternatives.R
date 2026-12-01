@@ -99,7 +99,7 @@ f_bench_pts <- file.path(paths$tables, "benchmark_points.csv")
 f_bench_run <- file.path(paths$tables, "benchmark_by_run.csv")
 
 # biome table: fewest training sites for a value of a biome or of a group
-# (the rule of the dashes of Extended Data Fig. 6), fewest test points for a
+# (the rule of the dashes of Extended Data Fig. 8), fewest test points for a
 # run to enter a set (as the benchmark), alpha of the 90 % interval
 min_locations <- 5
 min_points <- 10

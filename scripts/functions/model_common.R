@@ -6,7 +6,7 @@
 # (when not yet sourced), pst_res_mqi.R and caret_rfe_functions.R itself; the
 # caller attaches the packages (roots_model.R does). The filters, the RFE,
 # the final fit and the QRF method live here once; each script keeps only its
-# own resampling settings (Methods "Models and maps"; Supplementary Note 6).
+# own resampling settings (Methods "Models and maps"; Supplementary Note 9).
 #
 # This is the protocol of the soil fungi maps, the same file that fitted the
 # root models, with three differences that change no result: the writes with

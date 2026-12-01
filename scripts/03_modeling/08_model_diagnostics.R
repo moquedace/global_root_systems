@@ -86,10 +86,10 @@ rm(list = ls()); gc()
 #   removed by the filters or not (select/nzv and select/cor), runs that
 #   selected it, its median rank and share in them
 # part 5, map medians by biome:
-# - fig07_biome_contrasts.csv of 07_figures_tables/07_ed3_ed4_ed6_sites_biomes.R:
+# - fig07_biome_contrasts.csv of 07_figures_tables/07_ed5_ed6_ed8_sites_biomes.R:
 #   every 250 m cell of each WWF biome 1 to 14, P5 to P95 of the map in m, m
 #   and ratio; the field median and n; the ratio map / field only with >= 5
-#   field sites (the dashes of Extended Data Fig. 6)
+#   field sites (the dashes of Extended Data Fig. 8)
 # discarded: new runs by groups of studies (100 runs per property);
 #   "unseen" as no site of the study within some distance of the training
 #   data (the blocks already keep the test points 2 degrees apart; the label
@@ -102,7 +102,7 @@ rm(list = ls()); gc()
 # usage: source("scripts/03_modeling/08_model_diagnostics.R") from the project
 #   root, after 02_fit_final_model.R, 03_spatial_holdout.R,
 #   04_simple_alternatives.R, 06_error_with_distance.R and
-#   07_figures_tables/07_ed3_ed4_ed6_sites_biomes.R (fig07_biome_contrasts.csv)
+#   07_figures_tables/07_ed5_ed6_ed8_sites_biomes.R (fig07_biome_contrasts.csv)
 # cost: a few minutes; always rebuilt
 #
 # inputs:  paths$outputs/performance_models_final/qrf/<target_var>/
@@ -125,7 +125,7 @@ rm(list = ls()); gc()
 #            (04_simple_alternatives.R), distance_diagnostic_points.parquet
 #            (06_error_with_distance.R)
 #          paths$figures/fig07_biome_contrasts.csv
-#            (07_figures_tables/07_ed3_ed4_ed6_sites_biomes.R)
+#            (07_figures_tables/07_ed5_ed6_ed8_sites_biomes.R)
 #          paths$roots_raw/neon_dp1_10066, eight_mile_lake_2015,
 #            kougarok_ngee, cordeiro_2024_panama, le_stradic_2025_cerrado,
 #            giacom_2026_cerrado, werner_2026_abisko, anaktuvuk_fire_roots,
@@ -163,10 +163,10 @@ rm(list = ls()); gc()
 #   "Error with distance, area of applicability and gaps" (the farthest class
 #   kept for the ratio holds 115 test points from 19 blocks); Methods "Global
 #   representations" (water table depth 31st of the 66 predictors of rooting
-#   depth with 1 % of the importance); Supplementary Note 2 (last paragraph:
+#   depth with 1 % of the importance); Supplementary Note 6 (last paragraph:
 #   the 2 x rule in NEON at 150 cm and in the new sources; FRED and Schenk
 #   and Jackson); Supplementary Note 3 (last paragraph: unseen studies);
-#   Supplementary Table 10 (07_figures_tables/10_supplementary_tables.R reads
+#   Supplementary Table 9 (07_figures_tables/10_supplementary_tables.R reads
 #   distance_class_counts.csv)
 
 library(dplyr)
@@ -220,7 +220,7 @@ min_blocks <- 10
 n_top <- 10
 runs_stable <- 90
 wt_layer <- "water_table_depth"
-# part 5: fewest field sites for a ratio (Extended Data Fig. 6); area of a
+# part 5: fewest field sites for a ratio (Extended Data Fig. 8); area of a
 # 250 m cell
 min_obs <- 5
 cell_km2 <- (250 / 1000)^2

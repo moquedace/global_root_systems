@@ -80,7 +80,7 @@ source("scripts/02_responses/05_compilation_flow.R")
 source("scripts/09_checks/01_reported_checks.R")           # checks a to f
 source("scripts/07_figures_tables/01_figure1_representations.R")  # then 02 to 07
 source("scripts/03_modeling/08_model_diagnostics.R")       # unseen studies, D95 rule, distance classes (reads 07)
-source("scripts/07_figures_tables/08_ed7_importance_ale.R")  # then 09 to 12
+source("scripts/07_figures_tables/08_ed1_importance_ale.R")  # then 09 to 12
 source("scripts/08_distribution/01_distribution_copy.R")    # then 02; gee/ in the Code Editor
 ```
 

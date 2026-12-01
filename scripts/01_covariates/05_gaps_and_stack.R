@@ -39,7 +39,7 @@ rm(list = ls()); gc()
 # outputs: paths$grid/domain_land_<res>.tif and domain_final_<res>.tif
 #          (uint8, res 5km and 250m); stack_dir(res)/<layer>.tif (146 COGs,
 #          float32, -9999; paths$stack at 250 m) and stack_dir(res)/catalog.csv
-# supports: Methods "Covariates" (prediction domain); Supplementary Note 4
+# supports: Methods "Covariates" (prediction domain); Supplementary Note 7
 
 library(dplyr)
 library(tibble)

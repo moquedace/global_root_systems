@@ -6,10 +6,10 @@
 //   predicted median, the lower and upper bounds of the 90% prediction
 //   interval (5% and 95% quantiles) and the relative width of that
 //   interval, with the classes and colours of Figure 2 and Extended Data
-//   Fig. 5 of the article;
+//   Fig. 7 of the article;
 // - shows the area of applicability of each model (mask, dissimilarity
 //   index and local training data point density), with the colours of
-//   Extended Data Fig. 2;
+//   Extended Data Fig. 3;
 // - on a click, reads the three maps at that point (median, 90% interval and
 //   whether the point is inside the area of applicability of each model);
 // - compares two maps side by side with a swipe;
@@ -32,11 +32,11 @@
 //   factors of the collection properties); the app adds no data, and the
 //   Zenodo files (EPSG:8857) stay the reference copy;
 // - classes and colours copied from the map figures (fig04_05_map_scales.csv
-//   and the palettes of scripts/07_figures_tables/02_maps_fig2_ed2_ed5.R),
+//   and the palettes of scripts/07_figures_tables/02_maps_fig2_ed3_ed7.R),
 //   so the app shows the same maps as the paper; the 5% and 95% quantiles
 //   use the classes of the median (same units, directly comparable);
 // - the uncertainty is shown as the relative width of the 90% interval,
-//   (q95 - q05) / median, with the common classes of Extended Data Fig. 5,
+//   (q95 - q05) / median, with the common classes of Extended Data Fig. 7,
 //   instead of the standard deviation of the natural logarithm (sd_log, a
 //   band of the deposit), which has no classes in the article;
 // - the dissimilarity index in classes relative to the threshold of each
@@ -65,11 +65,11 @@ var EN = '\u2013';     // en dash
 var GE = '\u2265';     // greater than or equal to
 var MINUS = '\u2212';  // minus sign
 
-// relative width of the 90% interval (Extended Data Fig. 5): one ramp and
+// relative width of the 90% interval (Extended Data Fig. 7): one ramp and
 // the same classes for the three properties
 var PAL_RELW = ['FFF5D9', 'FDDCA0', 'FBB46A', 'F2843F', 'D9542F', 'AE2E2C', '6E1527'];
 var RELW_BREAKS = [1, 2, 3, 4, 6, 9];
-// area of applicability (Extended Data Fig. 2)
+// area of applicability (Extended Data Fig. 3)
 var COL_OUT = 'C9661E';
 var COL_IN = '2B679C';
 var PAL_LPD = ['EFE3CC', 'CDD8DD', '9FB7C1', '718FA0', '45697F', '244757'];

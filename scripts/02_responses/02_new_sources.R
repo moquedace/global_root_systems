@@ -57,7 +57,7 @@ rm(list = ls()); gc()
 #                                 columns)
 # supports: Methods "Field measurements" (42 rooting-depth sites from other
 #   sources, 32 of them from RSIP; D95 fit, at least three layers, twice
-#   the interpolated D95); Supplementary Note 1; Supplementary Tables 1 and 2
+#   the interpolated D95); Supplementary Note 5; Supplementary Tables 2 and 3
 
 library(dplyr)
 library(tidyr)

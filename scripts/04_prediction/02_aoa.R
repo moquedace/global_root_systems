@@ -68,7 +68,7 @@ rm(list = ls()); gc()
 #                             mean DI, mean LPD, share with LPD 0, checks
 # supports: Methods "Error with distance, area of applicability and gaps"
 #   (DI, weights, threshold from the pooled repeats, LPD); Extended Data
-#   Fig. 2 (aoa_summary.csv and the AOA COGs, through 03_map_sample.R);
+#   Fig. 3 (aoa_summary.csv and the AOA COGs, through 03_map_sample.R);
 #   Results "nine-tenths of the mapped area for rooting depth and D95, but
 #   only half of it for the ratio"; forest root carbon inside and outside the
 #   AOA (06_applications); the aoa, di and lpd bands of the deposited maps

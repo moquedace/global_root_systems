@@ -54,7 +54,7 @@ rm(list = ls()); gc()
 # supports: Methods "Validation" (100 runs, 75 % of the 2-degree blocks
 #   stratified by quartiles of the block mean; test sets of 463 sites in 124
 #   blocks, 46 in 36 and 170 in 77; declustering weights), Supplementary
-#   Note 6, Supplementary Tables 4 and 5 (through 07_figures_tables)
+#   Note 9, Supplementary Tables 7 and 8 (through 07_figures_tables)
 
 library(caret)
 library(quantregForest)

@@ -10,7 +10,7 @@
 #    types 2020 V2 counts (06_applications/gee/jrc_gft2020_v2_counts_7p5s.js)
 #    as VRTs moved back by whole turns of 360 degrees.
 # Needs terra and sf for part 2.
-# Supports: Methods "Forest root carbon"; Supplementary Notes 8 and 9.
+# Supports: Methods "Forest root carbon"; Supplementary Notes 4 and 12.
 # This file never clears the workspace (it is sourced by other scripts).
 
 # strata of the IPCC comparison ---------------------------------------------------

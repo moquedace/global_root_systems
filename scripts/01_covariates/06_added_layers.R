@@ -76,8 +76,8 @@ rm(list = ls()); gc()
 #   byte, 255 outside; overrides.csv; at 5 km the donor tables
 #   class_rule_<layer>.csv); intermediates in data/intermediate/added_layers
 # supports: Methods "Covariates" (the three subsurface layers);
-#   Supplementary Note 4 (local and class rules, fill layers; the class rule
-#   on about 0.3 % of the domain for the water table); Supplementary Table 3
+#   Supplementary Note 7 (local and class rules, fill layers; the class rule
+#   on about 0.3 % of the domain for the water table); Supplementary Table 5
 
 library(dplyr)
 library(tibble)

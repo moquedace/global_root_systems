@@ -59,7 +59,7 @@ rm(list = ls()); gc()
 #   2001, by hand); paths$outputs/search/rooting_depth_refs_in_base.txt and
 #   d95_refs_in_base.txt (references already in the compilation, by hand)
 # supports: Methods "Field measurements" and "Global representations"
-#   (overlap flag); Supplementary Note 1; Supplementary Tables 1 and 2
+#   (overlap flag); Supplementary Note 5; Supplementary Tables 2 and 3
 
 library(dplyr)
 library(readr)

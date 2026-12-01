@@ -68,8 +68,8 @@ rm(list = ls()); gc()
 # supports: Methods "Field measurements" (FRED and Mailloux rules, 0.01
 #   degree, median of the plants; extrapolated D95, the 100 cm rule and the
 #   complete profiles; 1,852 sites from FRED 1,619, Mailloux 191 and 42
-#   other; 202 D95 sites from 133 studies); Supplementary Notes 1 and 2;
-#   Supplementary Tables 1 and 2 (with 05_compilation_flow.R)
+#   other; 202 D95 sites from 133 studies); Supplementary Notes 5 and 6;
+#   Supplementary Tables 2 and 3 (with 05_compilation_flow.R)
 
 library(dplyr)
 library(tidyr)

@@ -32,7 +32,7 @@ rm(list = ls()); gc()
 # inputs:  data/raw/forest_change_hansen_2000_2025, wetlands_and_floodplains,
 #          terrestrial_habitat_jung, lithology_glim; data/gee/soil_class_wrb_hwsd2
 # outputs: data/intermediate/layers_<res>/<layer>.tif (float32, -9999)
-# supports: Methods "Covariates"; Supplementary Note 4
+# supports: Methods "Covariates"; Supplementary Note 7
 
 library(dplyr)
 library(tibble)

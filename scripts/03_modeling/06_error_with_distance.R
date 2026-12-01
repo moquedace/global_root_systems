@@ -52,7 +52,7 @@ rm(list = ls()); gc()
 #   distance_diagnostic_points.parquet one row per distance: target_var,
 #                                      what, run, sample_id of the test
 #                                      point, dist_km (read by Extended Data
-#                                      Fig. 8 and the gap analyses)
+#                                      Fig. 9 and the gap analyses)
 #   error_by_distance.csv              property, group (All, map-weighted or
 #                                      class of distance), test points, sites,
 #                                      blocks, shares of the test points and
@@ -63,7 +63,7 @@ rm(list = ls()); gc()
 #   241 and 128 km at the test points; 346, 721 and 948 km in the map cells;
 #   classes, 500 block resamples, map-weighted error); Results (error flat
 #   to 1,600 km, expected map error 5 % above the test points; ratio more
-#   than four times beyond 1,600 km); Fig. 3d-i and Extended Data Fig. 8
+#   than four times beyond 1,600 km); Fig. 3d-i and Extended Data Fig. 9
 #   (through 07_figures_tables)
 
 library(dplyr)

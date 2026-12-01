@@ -31,7 +31,7 @@ rm(list = ls()); gc()
 #   by the pairs, and on the classes with the declustering weights of the
 #   two points of each pair ("declustered": clustered regions dominate the
 #   short distances; it loses the continental component, Supplementary
-#   Note 9)
+#   Note 4)
 #
 # Part 2, sums over the 250 m grid. The error of the total is
 # sum_i A_i (R_i - mu_i), with A_i the AGB of the cell (Mg C), mu_i its
@@ -103,7 +103,7 @@ rm(list = ls()); gc()
 # supports: Methods "Forest root carbon" (correlogram, two exponentials,
 #   declustered version, distance factor, 0.5-degree squares, lognormal
 #   total); Results (53.6 to 88.1 Pg C); Fig. 5a (whisker of this study);
-#   Supplementary Note 9 (negative covariances set to zero; declustered
+#   Supplementary Note 4 (negative covariances set to zero; declustered
 #   version 64.9 to 74.3 Pg C; boreal forests)
 
 library(dplyr)
@@ -557,7 +557,7 @@ write_table(by_class, "n8_bgb_by_distance_class.csv", digits = 4)
 
 # sensitivity: the four fits of the correlogram --------------------------------
 # the globe under each fit and error model; the declustered fit has no
-# continental component and gives the narrow end (Supplementary Note 9)
+# continental component and gives the narrow end (Supplementary Note 4)
 
 print(dplyr::bind_rows(res, res_d) %>%
         dplyr::filter(area == "globe") %>%

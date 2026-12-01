@@ -54,8 +54,8 @@ rm(list = ls()); gc()
 #                              over the runs (log and factor)
 #   ale_correlation.csv        Spearman among the top predictors at the sites
 # supports: Methods "Models and maps" (permutation importance by SCORPAN
-#   group, stability over the 100 runs, ALE); Extended Data Fig. 7 and the
-#   importance column of Supplementary Table 3 (through 07_figures_tables)
+#   group, stability over the 100 runs, ALE); Extended Data Fig. 1 and the
+#   importance column of Supplementary Table 5 (through 07_figures_tables)
 
 library(caret)
 library(quantregForest)

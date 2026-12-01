@@ -9,7 +9,7 @@
 #
 # Generic functions, no project paths: sourced by
 # scripts/04_prediction/02_aoa.R. Written against the source of CAST 1.1.2
-# and caret 7.1-0, the versions of the article (Supplementary Note 12); the
+# and caret 7.1-0, the versions of the article (Supplementary Note 13); the
 # functions work around internals of CAST 1.1.2, so use that version.
 #
 # the method (CAST::trainDI and CAST::aoa):

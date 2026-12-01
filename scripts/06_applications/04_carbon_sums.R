@@ -52,7 +52,7 @@ rm(list = ls()); gc()
 #   "+-90 % default" as a coefficient of variation of 0.9 / 1.96, "SD" as
 #   SD / R, the boreal "Range" as a log-sd equal to the log width of the
 #   range over 2 x 1.96. Mean and 5-95 % of the totals
-# - sensitivities (Supplementary Note 9), rows of the same table: the
+# - sensitivities (Supplementary Note 4), rows of the same table: the
 #   lognormal mean and the integral over the quantiles (ours), the Hansen
 #   masks, every forest natural (each planted stratum takes its natural
 #   stratum)
@@ -100,8 +100,8 @@ rm(list = ls()); gc()
 #   Methods "Forest root carbon" (43.8 million km2 of forest, 233 Pg C of
 #   AGB; strict 81 % of the AGB; Monte Carlo of 10,000 draws); Fig. 5a,c
 #   (through 07_figures_tables/05_figure5_ed10_carbon.R);
-#   Extended Data Fig. 10; Supplementary Note 8 (coverage 81 % and 99.8 %);
-#   Supplementary Note 9 (69.5 Pg C by the lognormal mean, 66.8 by the
+#   Extended Data Fig. 10; Supplementary Note 12 (coverage 81 % and 99.8 %);
+#   Supplementary Note 4 (69.5 Pg C by the lognormal mean, 66.8 by the
 #   quantiles; with the Hansen masks 58.5 and 52.7 Pg C by the medians and
 #   77.5 and 69.6 by the mean, the difference from the expanded IPCC
 #   between -19 and -23 Pg C; all natural < 1 Pg C)

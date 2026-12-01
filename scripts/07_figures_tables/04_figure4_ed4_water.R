@@ -1,6 +1,6 @@
 rm(list = ls()); gc()
 
-# Figure 4 and Extended Data Fig. 9: the rooting depth implied by the water
+# Figure 4 and Extended Data Fig. 4: the rooting depth implied by the water
 # storage of the rooting zone (Stocker et al. 2023, z_CWDX80, called the
 # water-balance depth: a different quantity from the measured maximum
 # rooting depth) against the measured rooting depth.
@@ -18,7 +18,7 @@ rm(list = ls()); gc()
 # - c: agreement on "deeper than 2 m", Cohen's kappa, with the agreement and
 #   the chance agreement of each version written beside
 # a and b share one log range, so their ratios compare by eye.
-# Extended Data Fig. 9:
+# Extended Data Fig. 4:
 # - a: deepest record against the water-balance depth, complete sites
 #   filled and lower bounds (censored) open; dashed 1:1 and the line of the
 #   fit of ln(deepest) on ln(z) at the complete sites
@@ -42,8 +42,8 @@ rm(list = ls()); gc()
 #   of the plants or deepest record), stocker_depth_points.csv (one row per
 #   site), stocker_biome_quantiles.csv (percentiles by biome)
 # outputs (paths$figures): fig4_water.png and .pdf (Figure 4);
-#   figED_stocker_stage1.png and .pdf (Extended Data Fig. 9)
-# supports: Fig. 4; Extended Data Fig. 9; Results "Rooting depth and water
+#   figED_stocker_stage1.png and .pdf (Extended Data Fig. 4)
+# supports: Fig. 4; Extended Data Fig. 4; Results "Rooting depth and water
 #   storage"; Methods "Measured rooting depth and water balance"
 
 library(dplyr)
@@ -70,7 +70,7 @@ f_q <- file.path(paths$tables, "stocker_biome_quantiles.csv")
 col_depth <- unname(resp_colors["rooting_depth"])
 ratio_lab <- "Water-balance depth / measured depth (log scale)"
 log_breaks <- c(0.1, 0.3, 1, 3, 10)
-# biome groups of b and c of Extended Data Fig. 9: those with >= 20 complete
+# biome groups of b and c of Extended Data Fig. 4: those with >= 20 complete
 # sites (the rule of the analysis)
 min_group <- 20
 # the pit classes of the censored set (complete or lower bound)
@@ -259,7 +259,7 @@ rho_panel <- function(v, xlab, tag) {
 }
 # "precipitation" in the axes of b to d, not "rainfall": CHELSA bio12 and
 # bio15 are precipitation, rain and snow (as the text and the legend of
-# Extended Data Fig. 9)
+# Extended Data Fig. 4)
 pb9 <- rho_panel("bio15", "Spearman correlation with precipitation seasonality\nof ln(water-balance / observed depth)",
                  "b")
 pc9 <- rho_panel("bio12", "Spearman correlation with annual precipitation\nof ln(water-balance / observed depth)",
@@ -299,7 +299,7 @@ save_figure_pair(fig_ed9, "figED_stocker_stage1", fig_ed9_height_mm)
 # plants), 0.46 in boreal forest and 0.56 in deserts; kappa 0.07 (deepest)
 # and 0.10 (median); in b, the 90th percentiles at 4.15 in tropical
 # grassland, 2.27 in temperate broadleaf, 2.17 in temperate conifer, 1.58 in
-# tropical moist forest, the other four near 1. Extended Data Fig. 9, the
+# tropical moist forest, the other four near 1. Extended Data Fig. 4, the
 # correlations of the median version with bio15 and bio12 0.25 in the sense
 # shown (-0.25 in the table); the slope of the fit line of a equal to the
 # slope of the deepest version in the table (the site table is rounded to 4
@@ -308,6 +308,6 @@ save_figure_pair(fig_ed9, "figED_stocker_stage1", fig_ed9_height_mm)
 print(fa %>% dplyr::select(value, biome, estimate, p05, p95), n = Inf, width = Inf)
 print(fb %>% dplyr::select(statistic, biome, estimate, p05, p95), n = Inf, width = Inf)
 print(fc %>% dplyr::select(value, estimate_kappa_2m, p05_kappa_2m, p95_kappa_2m, txt), width = Inf)
-message("Extended Data Fig. 9: ", nrow(fa9), " flagged sites, ", nrow(cmp), " complete; slope of the fit line ",
+message("Extended Data Fig. 4: ", nrow(fa9), " flagged sites, ", nrow(cmp), " complete; slope of the fit line ",
         round(unname(stats::coef(fit)[2]), 4), " (table: ",
         paste(st$estimate[st$statistic == "slope" & st$value == "max"], collapse = ", "), ")")

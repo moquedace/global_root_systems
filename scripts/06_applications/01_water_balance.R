@@ -2,8 +2,8 @@ rm(list = ls()); gc()
 
 # measured rooting depth against the water-balance depth of Stocker et al.
 # (2023): site statistics, biome percentiles and the tables of figure 4 and
-# Extended Data Fig. 9 (the figures are drawn by
-# scripts/07_figures_tables/04_figure4_ed9_water.R)
+# Extended Data Fig. 4 (the figures are drawn by
+# scripts/07_figures_tables/04_figure4_ed4_water.R)
 #
 # The water-balance (apparent) rooting depth z_CWDX80 of Stocker et al. is
 # the rooting-zone water storage capacity S_CWDX80 divided by the soil water
@@ -75,7 +75,7 @@ rm(list = ls()); gc()
 #
 # Note on signs: the tables keep ln(observed / water balance), the sense in
 # which the gate and the reading were fixed; figure 4 and Extended Data
-# Fig. 9 show ln(water balance / observed).
+# Fig. 4 show ln(water balance / observed).
 #
 # usage: source() it, after scripts/03_modeling/05_holdout_metrics.R (site
 #   biomes) and the downloads of scripts/05_representations/01 (Stocker maps)
@@ -105,7 +105,7 @@ rm(list = ls()); gc()
 #   deepest measured root in the tropics); Results (twice, more than three
 #   and five times; five of the eight biomes; about fourfold in tropical
 #   savannas and twofold in temperate forests); Fig. 4a-c; Extended Data
-#   Fig. 9; Supplementary Note 11 (the reference values of the barrier
+#   Fig. 4; Supplementary Note 2 (the reference values of the barrier
 #   check)
 
 library(dplyr)

@@ -1,6 +1,6 @@
 rm(list = ls()); gc()
 
-# Figure 3 and Extended Data Fig. 1: the predictive performance of the three
+# Figure 3 and Extended Data Fig. 2: the predictive performance of the three
 # maps in the 100 spatial hold-out runs (2-degree blocks).
 #
 # Figure 3, one column per property:
@@ -15,7 +15,7 @@ rm(list = ls()); gc()
 #   test points of the class, the band P5-P95 of 500 resamples of the
 #   2-degree blocks; classes with test points from < 10 blocks are left out
 #   and the line and the band break there
-# Extended Data Fig. 1, the classic view:
+# Extended Data Fig. 2, the classic view:
 # - a-c: each location with the median of its predictions over the runs
 #   where it was a test point (11 to 40 runs), predicted on x and observed on
 #   y (the regression of observed on predicted, Pineiro et al. 2008), in
@@ -56,7 +56,7 @@ rm(list = ls()); gc()
 #   observed, median predicted, runs as a test point), _bins.csv (the deciles
 #   of a-c), _runs.csv (metrics of each run) and _summary.csv (median and
 #   P5-P95 per property and metric)
-# supports: Fig. 3; Extended Data Fig. 1; Methods "Validation" and "Biome
+# supports: Fig. 3; Extended Data Fig. 2; Methods "Validation" and "Biome
 #   table and coordinates-only model" (the numbers of the text come from the
 #   hold-out tables read here)
 
@@ -419,7 +419,7 @@ write_ed1(summ, "figED_performance_classic_summary.csv")
 # NSE of this study 0.20 (depth), 0.18 (D95), 0.14 (ratio), the tables 0.07,
 # 0.07 and 0.15 to 0.17, the null 0.07, 0.12 and 0.13; MAE of the ratio
 # rising from 0.26 to 1.16 and its coverage falling to 59 % beyond 1,600 km.
-# Extended Data Fig. 1: metrics recomputed equal to those of the hold-out
+# Extended Data Fig. 2: metrics recomputed equal to those of the hold-out
 # (differences ~1e-15); 1,843, 202 and 701 locations, each a test point in
 # 11 to 40 runs; weighted NSE 0.205 (0.151 to 0.269), 0.180 (-0.098 to
 # 0.371), 0.144 (-0.203 to 0.267); weighted MAE factor 2.12 (2.00 to 2.24),

@@ -126,7 +126,7 @@ rm(list = ls()); gc()
 #   differences by biome, continent x FAO zone, stratum x biome and country;
 #   the African tropical rainforest zone inside biome 1) and "Error with
 #   distance, area of applicability and gaps" (Siberia box; fractions from
-#   the 10,000 cells); Supplementary Note 9 (field biome table 55 and 66 Pg
+#   the 10,000 cells); Supplementary Note 4 (field biome table 55 and 66 Pg
 #   C; with the lognormal mean, 14.8 of the 16.3 Pg C of absolute
 #   differences by biome cancel and four small biomes are told apart from
 #   the expanded IPCC)
@@ -519,7 +519,7 @@ csum <- tibble::tibble(
   sum_abs_diff_pgc = c(sum(abs(ctab$diff_expanded_pgc)), sum(abs(ctab$diff_strict_pgc)),
                        sum(abs(ctab$diff_spawn_pgc)), sum(abs(ctab$diff_huang_pgc))),
   # pixels whose centre falls in no country and take the nearest one, and
-  # their share of the forest AGB (Supplementary Note 9)
+  # their share of the forest AGB (Supplementary Note 4)
   pixels = nrow(pgd),
   pixels_by_nearest = sum(pgd$by_nearest),
   pixels_by_nearest_pct = 100 * sum(pgd$by_nearest) / nrow(pgd),

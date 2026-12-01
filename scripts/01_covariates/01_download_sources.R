@@ -20,7 +20,7 @@ rm(list = ls()); gc()
 #
 # inputs:  sources and layer_spec of 00_sources.R
 # outputs: data/raw/<source>/...
-# supports: Methods "Covariates"; Supplementary Table 3 (sources)
+# supports: Methods "Covariates"; Supplementary Table 5 (sources)
 
 library(dplyr)
 library(tibble)

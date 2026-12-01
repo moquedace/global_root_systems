@@ -19,7 +19,7 @@ rm(list = ls()); gc()
 # ratio map (52.0 Pg C, 40.7 to 65.1), with its differences from the other
 # estimates by biome, country and region, from
 # 06_applications/08_carbon_median_total.R; the lognormal mean (69.5 Pg C)
-# is a sensitivity (Supplementary Note 9). The representations recalibrated,
+# is a sensitivity (Supplementary Note 4). The representations recalibrated,
 # Fan et al. and Stocker et al. against the deepest root and Ma et al. at
 # its 49 sites come from 05_representations/03_benchmark_extensions.R; the
 # unseen studies, the 2x rule of the D95, the classes of distance, the
@@ -29,12 +29,12 @@ rm(list = ls()); gc()
 # 09_checks/01_reported_checks.R.
 # Not here (no step of this repository writes them): the screening of root
 # properties and of the two layers derived from root data (Methods "Field
-# measurements", Supplementary Notes 3 and 7, Supplementary Table 6) and the
-# land-use sensitivity (Methods "Field measurements", Supplementary Note 11),
+# measurements", Supplementary Notes 3 and 8, Supplementary Table 4) and the
+# land-use sensitivity (Methods "Field measurements", Supplementary Note 2),
 # kept out of the public code; the rooting-depth sites that the coordinate
 # rule of the ratio would remove (Methods); the coefficient of variation of
-# the +-90 % default of Table 4.4 (Supplementary Note 8, a constant of the
-# IPCC Monte Carlo); the software versions (Supplementary Note 12).
+# the +-90 % default of Table 4.4 (Supplementary Note 12, a constant of the
+# IPCC Monte Carlo); the software versions (Supplementary Note 13).
 #
 # usage: source() after every analysis step, check and figure script (it
 #   reads their tables); runs in seconds
@@ -181,7 +181,7 @@ c_sum <- tb("carbon_median_regional_summary.csv")
 c_reg <- tb("carbon_median_regional_by_region.csv")
 c_named <- tb("carbon_median_named_regions.csv")
 c_tot <- tb("carbon_median_totals.csv")
-# the representations (Supplementary Table 9 and Note 13)
+# the representations (Supplementary Table 1 and Note 1)
 recal <- tb("representations_recalibrated_summary.csv")
 wins <- tb("representations_table_wins.csv")
 deep <- tb("representations_deepest_root_summary.csv")
@@ -304,7 +304,7 @@ add(w, "fig1_representations: spawn, bias (% above)", pct_change(pick(fig1, "bia
     "overestimated the measured ratio by two-thirds")
 add_rows(w, fig1 %>% dplyr::filter(estimate == "ipcc"), "block", "bias_median", "matched the mean of the forests")
 add_rows(w, fig1 %>% dplyr::filter(estimate == "ipcc"), "block", "nse_w_median", "but missed the ratio of each site")
-# level and pattern (Supplementary Table 9)
+# level and pattern (Supplementary Table 1)
 for (k in c("nse_w_median", "nse_w_median_ours", "runs_above_ours")) {
   add(w, paste("representations_recalibrated_summary: Han et al., level corrected,", k),
       rc(k, "han", "rdmax_common", "level"), "with its level corrected, it matched our rooting-depth map")
@@ -349,7 +349,7 @@ for (b in c(6, 11)) {
 }
 add(w, "fig07_biome_contrasts: ratio, tundra / tropical moist broadleaf (map medians)",
     q50("root_shoot_ratio", 11) / q50("root_shoot_ratio", 1), "more than four times")
-# importance by SCORPAN group (Table S3, Extended Data Fig. 7)
+# importance by SCORPAN group (Table S5, Extended Data Fig. 1)
 share_cols <- grep("share of importance", names(cov_tab), value = TRUE, fixed = TRUE)
 if (length(share_cols) != 3) stop("table_s_covariates.csv without the three share columns")
 for (sc in share_cols) {
@@ -706,7 +706,7 @@ for (k in c("a1_km", "a2_km", "long_share")) {
 
 # supplementary information --------------------------------------------------------
 
-w <- "Supplementary Note 1"
+w <- "Supplementary Note 5"
 add(w, "compilation_summary: rooting depth, number of the other sources",
     sum(!names(src_d) %in% c("FRED", "mailloux_2025")), "eight new sources")
 add(w, "compilation_summary: rooting depth, largest of the other sources",
@@ -728,7 +728,7 @@ rlb <- tb("ratio_locations_by_biome.csv") %>% dplyr::filter(biome_lab == "11 Tun
 add_rows(w, rlb, "kind", "locations", "13 of the 19; 6")
 add_rows(w, rlb, "kind", "median_ratio", "median 1.6; 0.76")
 
-w <- "Supplementary Note 2"
+w <- "Supplementary Note 6"
 for (k in c("excluded_ref", "excluded_cut", "extra_excluded")) {
   add_rows(w, tr_main %>% dplyr::filter(cut_cm == 100), c("role", "ref_cm", "group", "cut_cm"), k,
            "discards 55% at 150 cm; 64% with the cut at 100 cm", f = function(x) 100 * x)
@@ -789,13 +789,13 @@ add(w, "unseen_studies_paired: rooting depth, unseen, runs this study better tha
     pick(us_pair, "runs_ours_better_nse_w", target_var = "rooting_depth", set = "unseen", estimate = "coordinates"),
     "in all 100")
 
-w <- "Supplementary Note 4"
+w <- "Supplementary Note 7"
 cat_added <- readr::read_csv2(stop_if_missing(file.path(paths$stack, "catalog_added.csv")), show_col_types = FALSE)
 add(w, "catalog_added: water table depth, cells filled by the class rule (% of the domain)",
     100 * pick(cat_added, "filled_class", layer = "water_table_depth") /
       pick(cat_added, "domain_cells", layer = "water_table_depth"), "about 0.3% of the domain")
 
-w <- "Supplementary Note 8"
+w <- "Supplementary Note 12"
 add(w, "carbon_median_regional_summary: expanded IPCC, AGB covered (%)",
     cs("agb_dom_share_pct", "median", "expanded", "global"), "the expanded version covered 99.8%")
 t44 <- tb("n8_ipcc_table44.csv")
@@ -824,7 +824,7 @@ add(w, "ipcc_points_tropical_above: sites with a field ratio below 0.1",
     pick(ipcc_above, "locations", set = "tropical zones, all") -
       pick(ipcc_above, "locations", set = "tropical zones, field ratio >= 0.1"), "the five sites below 0.10")
 
-w <- "Supplementary Note 9"
+w <- "Supplementary Note 4"
 for (a in c("globe", "inside the AOA", "outside the AOA")) {
   for (k in c("total_pgc", "p05_pgc", "p95_pgc")) {
     add(w, paste("n8_bgb_interval_median: median, main,", a, k), ivp(k, "median", a),
@@ -957,7 +957,7 @@ isc <- tb("interval_score_summary.csv") %>% dplyr::filter(interval == 90, weight
 add_rows(w, isc, "response", "median", "14.5%, 20.9%; D95 7.2%")
 add_rows(w, isc, "response", "share_above_0", "better in all runs; D95 67%", f = function(x) 100 * x)
 
-w <- "Supplementary Note 11"
+w <- "Supplementary Note 2"
 for (v in c("complete", "all")) {
   for (k in c("n_median", "nse_w_median", "nse_w_p05", "nse_w_p95", "mae_factor_w_median", "bias_factor_median",
               "cov90_w_median")) {
@@ -1034,7 +1034,7 @@ for (k in c("mae_median", "mae_p05", "mae_p95", "mae_w_median")) {
                   "ratio 0.158 (0.103 to 0.236)"))
 }
 
-w <- "Supplementary Note 13"
+w <- "Supplementary Note 1"
 for (k in c("nse_w_median", "runs_above_table_median", "runs_above_ours", "spearman_median")) {
   add(w, paste("representations_recalibrated_summary: Han et al., level corrected,", k),
       rc(k, "han", "rdmax_common", "level"), "0.25, above the table in 90 runs and our map in 58; Spearman 0.43")

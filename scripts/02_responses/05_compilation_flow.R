@@ -16,7 +16,7 @@ rm(list = ls()); gc()
 # - D95: the FRED rows audited (d95_rows.csv), the D95 units of both files
 #   of the file sources (new_sources_units.csv and
 #   new_sources_papers_units.csv, kept or not, with the reason), so that
-#   every D95 source of Table S1 has its rows in Table S2, and the units
+#   every D95 source of Table S2 has its rows in Table S3, and the units
 #   after each rule (rule_counts_chapter.csv); final locations by source.
 #   The note of "units kept" says how many of the kept units pass the main
 #   rule of the chapter table (03_depth_d95_table.R: dug >= 100 cm or
@@ -46,7 +46,7 @@ rm(list = ls()); gc()
 #   rooting depth; the ratio units without the duplicates; the D95 units
 #   of rule_counts_chapter.csv)
 # The steps and notes keep the numbers of the working scripts, as printed
-# in Supplementary Table 2: 10, 18 and 19 are parts of 03_depth_d95_table.R
+# in Supplementary Table 3: 10, 18 and 19 are parts of 03_depth_d95_table.R
 # (the rooting-depth rows of FRED and Mailloux, also called the triage
 # table; the D95 audit; the chapter table), 21 and 22 of 02_new_sources.R
 # (file and transcribed sources).
@@ -68,18 +68,18 @@ rm(list = ls()); gc()
 #   mailloux_2025/S1-RootingDepthDataset.xls (02_responses/01_download_sources.R)
 # outputs (paths$tables/):
 #   compilation_flow.csv     property, source, step, records, studies,
-#                            locations, note (Supplementary Table 2)
+#                            locations, note (Supplementary Table 3)
 #   compilation_summary.csv  property, target_var, final locations, studies,
 #                            tropical locations, the same in the models,
 #                            sources with their locations (Supplementary
-#                            Table 1)
+#                            Table 2)
 #   compilation_fan_fred_overlap.csv  the Fan et al. 2017 observations of
 #                            Mailloux et al. 2025 in the 0.01- and
 #                            0.1-degree cell of a FRED location
-# supports: Supplementary Tables 1 and 2; Methods "Field measurements"
+# supports: Supplementary Tables 2 and 3; Methods "Field measurements"
 #   (1,852 sites from 664 studies; 202 D95 sites from 133 studies; 705
 #   ratio sites from 666 studies; in the models 1,843 (660 studies), 202
-#   and 701 (664 studies)); Supplementary Note 1
+#   and 701 (664 studies)); Supplementary Note 5
 
 library(dplyr)
 library(tidyr)
@@ -137,7 +137,7 @@ d95a <- rd("d95_audit")
 add("D95", "FRED", "rows of FRED with D95, audited", nrow(d95a), dplyr::n_distinct(d95a$ref), dplyr::n_distinct(d95a$loc))
 nu <- rd("new_units")
 # the D95 units of both files of the new sources, so that every source of
-# the D95 list of Table S1 has its rows in Table S2 (two sources are
+# the D95 list of Table S2 has its rows in Table S3 (two sources are
 # transcribed into new_sources_papers_units.csv, and one source there has
 # no unit kept). The columns used here, with one type in both files; the
 # file of the transcribed sources has no sensitivity_only (none of its
@@ -170,7 +170,7 @@ for (s in sort(unique(nu_d95$source))) {
   note_21 <- paste(names(table(x$reason[!(x$kept %in% TRUE)])), table(x$reason[!(x$kept %in% TRUE)]), sep = ": ",
                    collapse = "; ")
   # the reason of the units without a coordinate names an internal table of the
-  # new sources; in Table S2 it reads "no coordinate" (2026-12-01)
+  # new sources; in Table S3 it reads "no coordinate" (2026-12-01)
   note_21 <- sub("coordinate pending (see coords_pending)", "no coordinate", note_21, fixed = TRUE)
   k19 <- k %>% dplyr::filter(!is.na(loc), !is.na(value), !(sensitivity_only %in% TRUE))
   is_complete <- as.logical(k19$complete) %in% TRUE
@@ -379,7 +379,7 @@ flow <- lapply(flow, function(r) {
 })
 
 flow <- dplyr::bind_rows(flow)
-# words of the text in the published Tables S1 and S2 (2026-12-01, writing
+# words of the text in the published Tables S2 and S3 (2026-12-01, writing
 # chat): "excavated to" for "dug", "compiled table" for "chapter table",
 # the D95 data instead of "D95 base", and "sites" for "locations" in the
 # texts and the column names; only the published copies change (the checks
@@ -405,7 +405,7 @@ summ_out <- summ %>%
 ensure_dir(paths$tables)
 readr::write_excel_csv2(flow_out, file.path(paths$tables, "compilation_flow.csv"), na = "")
 readr::write_excel_csv2(summ_out, file.path(paths$tables, "compilation_summary.csv"), na = "")
-# Tables S1 and S2 as published, with headers for the reader (2026-12-01,
+# Tables S2 and S3 as published, with headers for the reader (2026-12-01,
 # writing chat, every supplementary table): copies of the two tables above,
 # which keep their column names for their readers (07_figures_tables/
 # 11_numbers_in_text.R); target_var out of S1 (it repeats the property)
@@ -472,14 +472,14 @@ if (any(chk19$locations_pass != chk19$locations_chapter)) {
   stop("D95 sources where the rule recomputed here disagrees with the chapter table: ",
        paste(chk19$source[chk19$locations_pass != chk19$locations_chapter], collapse = ", "))
 }
-# every source of the D95 list of Table S1 with its rows in Table S2: the
+# every source of the D95 list of Table S2 with its rows in Table S3: the
 # new sources by their "units kept" row, FRED by its audit row
 d95_s1 <- sort(unique(unlist(src_d95_list)))
 d95_s2 <- unique(flow$source[flow$property == "D95" &
                                flow$step %in% c("units kept", "rows of FRED with D95, audited")])
 d95_gap <- setdiff(d95_s1, d95_s2)
-if (length(d95_gap) > 0) stop("D95 sources of Table S1 without rows in Table S2: ", paste(d95_gap, collapse = ", "))
-message("D95 sources of Table S1: ", length(d95_s1), ", all with rows in Table S2")
+if (length(d95_gap) > 0) stop("D95 sources of Table S2 without rows in Table S3: ", paste(d95_gap, collapse = ", "))
+message("D95 sources of Table S2: ", length(d95_s1), ", all with rows in Table S3")
 message("Fan et al. 2017 in the cell of a FRED location (Methods: 1,677 of 1,896 at 0.01 degree):")
 print(as.data.frame(fan_fred))
 message("tables: ", paths$tables)

@@ -38,9 +38,9 @@ rm(list = ls()); gc()
 #   spreadsheets in English (the tables of the project keep ";" and ",")
 #
 # usage: source() after 06_applications/01_water_balance.R and
-#   07_figures_tables/07_ed3_ed4_ed6_sites_biomes.R; runs in seconds
+#   07_figures_tables/07_ed5_ed6_ed8_sites_biomes.R; runs in seconds
 # inputs: paths$figures/fig01_locations_biomes.csv
-#   (07_figures_tables/07_ed3_ed4_ed6_sites_biomes.R); paths$tables/
+#   (07_figures_tables/07_ed5_ed6_ed8_sites_biomes.R); paths$tables/
 #   holdout_location_biomes.csv (03_modeling/05_holdout_metrics.R) and
 #   stocker_depth_points.csv (06_applications/01_water_balance.R);
 #   paths$outputs/test4/responses_test.csv (02_responses/

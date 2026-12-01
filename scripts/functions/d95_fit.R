@@ -12,7 +12,7 @@
 # sourcing this file: min_increments, the increments needed to fit a
 # profile (3), and ext_max_ratio, the largest extrapolated / interpolated
 # D95 (2, the rule of Schenk and Jackson). Needs dplyr.
-# Supports: Methods "Field measurements"; Supplementary Note 2.
+# Supports: Methods "Field measurements"; Supplementary Note 6.
 # This file never clears the workspace (it is sourced by other scripts).
 
 if (!exists("min_increments")) min_increments <- 3

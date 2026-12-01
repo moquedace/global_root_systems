@@ -138,7 +138,7 @@ rm(list = ls()); gc()
 #   data; with its level corrected, Han matched the rooting-depth map; the
 #   hydrological depths after a linear correction and Huang stayed below the
 #   table); Discussion (Ma away from its training data); Supplementary Note
-#   13; Supplementary Table 9 (07_figures_tables/10_supplementary_tables.R
+#   1; Supplementary Table 1 (07_figures_tables/10_supplementary_tables.R
 #   reads representations_recalibrated_summary.csv,
 #   representations_table_wins.csv and
 #   representations_deepest_root_summary.csv)

@@ -50,7 +50,7 @@ rm(list = ls()); gc()
 #          paths$outputs/predictions/<target_var>_qrf_8857_250m.vrt and .tif
 # supports: Methods "Models and maps" (models applied to all cells of the
 #   domain; median and the 5 %, 25 %, 75 % and 95 % quantiles of the
-#   predicted distribution); Fig. 2 and Extended Data Figs. 5 and 6
+#   predicted distribution); Fig. 2 and Extended Data Figs. 7 and 8
 #   (through 03_map_sample.R); forest root carbon (06_applications); Data
 #   availability (median, sd and quantile bands of the deposited maps,
 #   08_distribution)

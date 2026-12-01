@@ -115,7 +115,7 @@ rm(list = ls()); gc()
 #   paths$tables/n8_continent_override_audit.csv, n8_jrc_gee_parts.csv
 # supports: Methods "Global representations" (IPCC strata: FAO zone, JRC
 #   origin, ESA CCI leaf type) and "Forest root carbon" (forest mask, about
-#   43.8 million km2; Huang et al. on the same grid); Supplementary Note 8;
+#   43.8 million km2; Huang et al. on the same grid); Supplementary Note 12;
 #   Fig. 5; Extended Data Fig. 10
 
 library(dplyr)

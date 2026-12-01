@@ -110,9 +110,9 @@ rm(list = ls()); gc()
 #   Methods "Global representations" (326 ratio sites in ESA CCI tree cells;
 #   comparison by biome), "Covariates" (errors against AGB and canopy
 #   height; Spearman -0.26) and "Forest root carbon" (stock test);
-#   Supplementary Note 8 (72 sites in moist forests, 39 in southern China,
+#   Supplementary Note 12 (72 sites in moist forests, 39 in southern China,
 #   two in Africa; about 40 % and about 30 % without the five sites below
-#   0.10); Supplementary Note 9 (stock test); Supplementary Note 1 (tundra
+#   0.10); Supplementary Note 4 (stock test); Supplementary Note 5 (tundra
 #   ratio sites)
 
 library(dplyr)

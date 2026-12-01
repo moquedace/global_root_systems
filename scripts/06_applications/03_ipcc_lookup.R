@@ -59,7 +59,7 @@ rm(list = ls()); gc()
 #   n8_ipcc_lookup_rows.csv   rows of Table 4.4 and weights of each stratum
 #                             and version (for the Monte Carlo)
 # supports: Methods "Global representations" (strict and expanded versions)
-#   and "Forest root carbon"; Supplementary Note 8; Supplementary Table 8;
+#   and "Forest root carbon"; Supplementary Note 12; Supplementary Table 10;
 #   Fig. 1 (IPCC rows), Fig. 5, Extended Data Fig. 10
 
 library(dplyr)
@@ -352,7 +352,7 @@ rows_long <- tibble::as_tibble(dplyr::bind_rows(long))
 
 write_csv_project(t44, file.path(paths$tables, "n8_ipcc_table44.csv"))
 write_csv_project(lookup, file.path(paths$tables, "n8_ipcc_lookup.csv"))
-# Table S8 as published (a: the rows of Table 4.4; b: the strata), with
+# Table S10 as published (a: the rows of Table 4.4; b: the strata), with
 # headers for the reader (2026-12-01, writing chat): copies of the two
 # tables above, which keep their column names for the carbon scripts of
 # 06_applications and the checks
@@ -363,7 +363,7 @@ agb_text <- c(le75 = "\u2264 75", "75to125" = "75 to 125", gt75 = "> 75", le125 
 unc_text <- c(default90 = "\u00b190% default", sd = "SD", range = "Range")
 if (!all(t44$agb %in% names(agb_text)) || !all(lookup$agb_class %in% names(agb_text)) ||
     !all(t44$unc_type %in% names(unc_text))) {
-  stop("biomass class or uncertainty type without a text for Table S8")
+  stop("biomass class or uncertainty type without a text for Table S10")
 }
 t44_pub <- t44 %>%
   dplyr::transmute(`Row` = row, `Ecological zone` = zone, `Continent` = continent, `Origin` = origin,

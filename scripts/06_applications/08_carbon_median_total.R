@@ -136,7 +136,7 @@ rm(list = ls()); gc()
 #   (18 % of forest biomass, against 23 % of the default values); Fig. 5a
 #   (whisker of this study) and 5d (this study); Methods "Forest root carbon"
 #   (the median as the estimate; differences with both uncertainties);
-#   Supplementary Note 9 (52.0 Pg C, 40.7 to 65.1, 41.0 inside and 11.0
+#   Supplementary Note 4 (52.0 Pg C, 40.7 to 65.1, 41.0 inside and 11.0
 #   outside the AOA; declustered 48.8 to 55.4; against the expanded IPCC
 #   -19.0, -37.0 to -2.2, sums of the absolute differences 21.6 by biome and
 #   22.1 by continent and zone; strict -14.2, -29.7 to -0.05, -27 % and

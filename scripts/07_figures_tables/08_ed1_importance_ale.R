@@ -1,6 +1,6 @@
 rm(list = ls()); gc()
 
-# Extended Data Fig. 7: where the permutation importance of the map models
+# Extended Data Fig. 1: where the permutation importance of the map models
 # is concentrated (SCORPAN groups), the ranking of the leading predictors and
 # the accumulated local effects (ALE) of the four first of each property.
 #
@@ -34,7 +34,7 @@ rm(list = ls()); gc()
 #   read_stack_catalog)
 # outputs (paths$figures): fig08_effects_and_importance.png and .pdf;
 #   fig08_ale_display.csv (the ALE rows drawn, with their units)
-# supports: Extended Data Fig. 7; Methods "Models and maps" (importance by
+# supports: Extended Data Fig. 1; Methods "Models and maps" (importance by
 #   predictor and SCORPAN group; ALE)
 
 library(dplyr)

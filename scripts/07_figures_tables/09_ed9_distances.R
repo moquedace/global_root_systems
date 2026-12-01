@@ -1,6 +1,6 @@
 rm(list = ls()); gc()
 
-# Extended Data Fig. 8: the geographic distances of the validation against
+# Extended Data Fig. 9: the geographic distances of the validation against
 # those of the maps. One panel per property, the empirical cumulative
 # distributions (log distance) of three nearest-neighbour distances:
 # - site to nearest site (light grey)
@@ -21,7 +21,7 @@ rm(list = ls()); gc()
 #   distance: target_var, what, run, sample_id, dist_km;
 #   03_modeling/06_error_with_distance.R)
 # outputs: paths$figures/figED_distances.png and .pdf
-# supports: Extended Data Fig. 8; Methods "Error with distance, area of
+# supports: Extended Data Fig. 9; Methods "Error with distance, area of
 #   applicability and gaps" (test points closer to the training data than
 #   the map cells to the measurements; the distances themselves are in
 #   distance_diagnostic.csv of the analysis script)
