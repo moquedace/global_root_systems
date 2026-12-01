@@ -169,6 +169,9 @@ for (s in sort(unique(nu_d95$source))) {
   k <- x %>% dplyr::filter(kept %in% TRUE)
   note_21 <- paste(names(table(x$reason[!(x$kept %in% TRUE)])), table(x$reason[!(x$kept %in% TRUE)]), sep = ": ",
                    collapse = "; ")
+  # the reason of the units without a coordinate names an internal table of the
+  # new sources; in Table S2 it reads "no coordinate" (2026-12-01)
+  note_21 <- sub("coordinate pending (see coords_pending)", "no coordinate", note_21, fixed = TRUE)
   k19 <- k %>% dplyr::filter(!is.na(loc), !is.na(value), !(sensitivity_only %in% TRUE))
   is_complete <- as.logical(k19$complete) %in% TRUE
   ok19 <- (!is.na(k19$depth_cm) & k19$depth_cm >= d95_min_dug_cm) | is_complete
