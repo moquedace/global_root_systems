@@ -260,6 +260,14 @@ summ_is <- runs_tab %>%
   dplyr::arrange(match(target_var, targets), dplyr::desc(interval), weighting, metric)
 write_table(runs_tab, "interval_score_runs.csv", digits = 4)
 write_table(summ_is, "interval_score_summary.csv", digits = 4)
+# Table S7 as published, with headers for the reader (2026-12-01, writing
+# chat): a copy of the summary, which keeps its column names for its
+# readers (11_numbers_in_text.R); target_var out (it repeats the property)
+s7 <- summ_is %>%
+  dplyr::transmute(`Property` = response, `Interval (%)` = interval, `Weighting` = weighting, `Metric` = metric,
+                   `Runs` = runs, `Median` = median, `P25` = p25, `P75` = p75, `P5` = p05, `P95` = p95,
+                   `Share of runs above 0` = share_above_0)
+write_table(s7, "table_s_interval_score.csv", digits = 4)
 
 # check ----------------------------------------------------------------------
 # expected: the plain coverage, the MAE and the MAE of the null model of each

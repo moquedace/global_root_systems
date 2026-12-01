@@ -352,6 +352,25 @@ rows_long <- tibble::as_tibble(dplyr::bind_rows(long))
 
 write_csv_project(t44, file.path(paths$tables, "n8_ipcc_table44.csv"))
 write_csv_project(lookup, file.path(paths$tables, "n8_ipcc_lookup.csv"))
+# Table S8 as published (a: the rows of Table 4.4; b: the strata), with
+# headers for the reader (2026-12-01, writing chat): copies of the two
+# tables above, which keep their column names for the carbon scripts of
+# 06_applications and the checks
+t44_pub <- t44 %>%
+  dplyr::transmute(`Row` = row, `Ecological zone` = zone, `Continent` = continent, `Origin` = origin,
+                   `Leaf type` = leaf, `Aboveground biomass class` = agb, `Ratio` = r, `Uncertainty` = unc,
+                   `Uncertainty type` = unc_type, `Lower bound` = unc_lo, `Upper bound` = unc_hi,
+                   `Sources in Table 4.4` = refs, `Page` = page)
+lookup_pub <- lookup %>%
+  dplyr::transmute(`Stratum` = combo_id, `FAO zone code` = gez, `FAO ecological zone` = gez_name,
+                   `IPCC zone` = zone_ipcc, `Continent code` = cont, `Continent` = continent,
+                   `Origin code` = origin, `Origin` = origin_name, `Leaf code` = leaf, `Leaf type` = leaf_name,
+                   `Biomass class code` = agbc, `Biomass class` = agb_class, `Ratio, strict` = strict_r,
+                   `Rows used, strict` = strict_rows, `Rule, strict` = strict_rule,
+                   `Ratio, expanded` = expanded_r, `Rows used, expanded` = expanded_rows,
+                   `Weights, expanded` = expanded_weights, `Rule, expanded` = expanded_rule)
+write_csv_project(t44_pub, file.path(paths$tables, "table_s_ipcc_table44.csv"), na = "")
+write_csv_project(lookup_pub, file.path(paths$tables, "table_s_ipcc_strata.csv"), na = "")
 write_csv_project(rows_long, file.path(paths$tables, "n8_ipcc_lookup_rows.csv"))
 
 # check ------------------------------------------------------------------------

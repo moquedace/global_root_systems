@@ -354,10 +354,10 @@ share_cols <- grep("share of importance", names(cov_tab), value = TRUE, fixed = 
 if (length(share_cols) != 3) stop("table_s_covariates.csv without the three share columns")
 for (sc in share_cols) {
   add(w, paste0("table_s_covariates: climate group, ", sc),
-      sum(cov_tab[[sc]][cov_tab$scorpan == "Climate"], na.rm = TRUE),
+      sum(cov_tab[[sc]][cov_tab[["SCORPAN group"]] == "Climate"], na.rm = TRUE),
       "climate half of the importance (rooting depth) and two-thirds (D95)")
   top <- which.max(cov_tab[[sc]])
-  add(w, paste0("table_s_covariates: largest share, ", sc, ", ", cov_tab$layer[top]), cov_tab[[sc]][top],
+  add(w, paste0("table_s_covariates: largest share, ", sc, ", ", cov_tab[["Layer"]][top]), cov_tab[[sc]][top],
       "temperature led the predictors of both depth models")
 }
 add(w, "biome_baseline_summary: RDmax, weighted NSE, ours (median)",
@@ -639,7 +639,7 @@ add(w, "table_s_covariates: layers", nrow(cov_tab), "147 layers")
 add(w, "table_s_covariates: datasets", dplyr::n_distinct(cov_tab$dataset), "21 datasets")
 # excluded_from names the maps by the labels of the text ("Root:shoot ratio")
 add(w, "table_s_covariates: layers of the ratio model",
-    sum(!grepl("Root:shoot ratio", cov_tab$excluded_from, fixed = TRUE)), "145 layers")
+    sum(!grepl("Root:shoot ratio", cov_tab[["Excluded from"]], fixed = TRUE)), "145 layers")
 for (t in targets) {
   perf_final <- rd(paths$outputs, "spatial_models_final", "qrf", t, "performance", "csv", paste0(t, "_performance.csv"))
   add(w, paste("final model:", t, "candidate predictors after the filters"), perf_final$n_after_filters[1],

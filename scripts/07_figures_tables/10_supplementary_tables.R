@@ -83,11 +83,11 @@ rm(list = ls()); gc()
 # numbers with the minus sign, ranges with "to", the en dash for empty
 # cells.
 #
-# The other supplementary tables are the CSVs of their analysis steps,
-# written as they are: Table 1, compilation_summary.csv, and Table 2,
-# compilation_flow.csv (02_responses/05_compilation_flow.R); Table 7,
-# interval_score_summary.csv (03_modeling/05_holdout_metrics.R); Table 8,
-# n8_ipcc_table44.csv and n8_ipcc_lookup.csv
+# The other supplementary tables are written by their analysis steps, as
+# copies with headers for the reader: Table 1, table_s_sources.csv, and
+# Table 2, table_s_compilation_flow.csv (02_responses/05_compilation_flow.R);
+# Table 7, table_s_interval_score.csv (03_modeling/05_holdout_metrics.R);
+# Table 8, table_s_ipcc_table44.csv and table_s_ipcc_strata.csv
 # (06_applications/03_ipcc_lookup.R). Table 6 (screening of root
 # properties) comes from the screening, not part of this repository.
 #
@@ -367,7 +367,12 @@ tab_cov <- tab_cov %>% dplyr::mutate(dataset = en_range(dataset), unit = en_rang
 # (header): new name = "<property>, share of importance (%)"
 share_names <- stats::setNames(paste0("share_27_", resp_info$abbrev),
                                paste0(resp_info$label, ", share of importance (%)"))
-tab_cov_out <- tab_cov %>% dplyr::rename(dplyr::all_of(share_names))
+tab_cov_out <- tab_cov %>%
+  dplyr::rename(dplyr::all_of(share_names)) %>%
+  # every header for the reader (2026-12-01, writing chat); n_responses is
+  # the number of the three final models that use the layer
+  dplyr::rename(`SCORPAN group` = scorpan, `Name` = name, `Code` = code, `Layer` = layer, `Dataset` = dataset,
+                `Unit` = unit, `Excluded from` = excluded_from, `Models using it (of 3)` = n_responses)
 write_out(tab_cov_out, "table_s_covariates.csv", na = "")
 
 # (b) performance in the 100 runs ----------------------------------------------
@@ -458,7 +463,8 @@ tab_biomes <- tab_b %>%
     Property = unname(header[target_var]),
     Group = group,
     Biome = ifelse(level == "biome", biome_label_short[biome_code], ""),
-    Locations = as.integer(round(n_locations)),
+    # "Sites", the word of the text (2026-12-01; was "Locations")
+    Sites = as.integer(round(n_locations)),
     `Test predictions` = as.integer(round(n_pred)),
     `Coverage of the 50% interval (%)` = round_num(cov50, 1),
     `Coverage of the 90% interval (%)` = round_num(cov90, 1),

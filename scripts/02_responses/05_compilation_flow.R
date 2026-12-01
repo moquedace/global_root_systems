@@ -405,6 +405,19 @@ summ_out <- summ %>%
 ensure_dir(paths$tables)
 readr::write_excel_csv2(flow_out, file.path(paths$tables, "compilation_flow.csv"), na = "")
 readr::write_excel_csv2(summ_out, file.path(paths$tables, "compilation_summary.csv"), na = "")
+# Tables S1 and S2 as published, with headers for the reader (2026-12-01,
+# writing chat, every supplementary table): copies of the two tables above,
+# which keep their column names for their readers (07_figures_tables/
+# 11_numbers_in_text.R); target_var out of S1 (it repeats the property)
+tab_s1 <- summ_out %>%
+  dplyr::transmute(`Property` = property, `Sites` = sites, `Studies` = studies, `Tropical sites` = tropical_sites,
+                   `Sites in the models` = sites_models, `Studies in the models` = studies_models,
+                   `Tropical sites in the models` = tropical_sites_models, `Sources` = sources)
+tab_s2 <- flow_out %>%
+  dplyr::transmute(`Property` = property, `Source` = source, `Step` = step, `Records` = records,
+                   `Studies` = studies, `Sites` = sites, `Note` = note)
+readr::write_excel_csv2(tab_s1, file.path(paths$tables, "table_s_sources.csv"), na = "")
+readr::write_excel_csv2(tab_s2, file.path(paths$tables, "table_s_compilation_flow.csv"), na = "")
 
 # Fan et al. 2017 and FRED -----------------------------------------------------
 # the observations of Fan et al. 2017 (the first 2,021 of the Mailloux et al.
