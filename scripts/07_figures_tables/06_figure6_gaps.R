@@ -13,7 +13,7 @@ rm(list = ls()); gc()
 #   without prediction would inflate the far classes). Distances on the
 #   sphere, not on the Equal Earth plane (it stretches east-west at high
 #   latitudes)
-# - d: forest above-ground biomass (Spawn, ESA forest cells) by distance
+# - d: forest aboveground biomass (Spawn, ESA forest cells) by distance
 #   class to the nearest ratio site, for the globe, the continents and
 #   Siberia, with the AGB of each group and its share at >= 400 km (the
 #   threshold of the text)
@@ -191,7 +191,8 @@ pd <- ggplot2::ggplot(agb, ggplot2::aes(agb_pct, group, fill = distance_class)) 
   ggplot2::scale_x_continuous(breaks = c(0, 25, 50, 75, 100), expand = c(0, 0)) +
   ggplot2::guides(x = ggplot2::guide_axis(cap = "both")) +
   ggplot2::coord_cartesian(xlim = c(0, 142), ylim = c(0.5, nlevels(agb$group) + 1), clip = "off") +
-  ggplot2::labs(x = "Forest above-ground biomass by distance\nto the nearest root:shoot site (%)", y = NULL,
+  # "aboveground", as the text (was "above-ground")
+  ggplot2::labs(x = "Forest aboveground biomass by distance\nto the nearest root:shoot site (%)", y = NULL,
                 tag = "d") +
   theme_roots() +
   ggplot2::theme(axis.ticks.y = ggplot2::element_blank())

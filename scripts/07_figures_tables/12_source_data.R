@@ -102,12 +102,18 @@ spec_tbl <- tibble::tribble(
   "fig4", "b", "biome_percentiles", "tables/stocker_biome_quantiles.csv", NA, NA, "06_applications/01_water_balance.R",
   "fig4", "a-c", "sites", "tables/stocker_depth_points.csv", NA, NA, "06_applications/01_water_balance.R",
   "fig5", "a", "totals", "tables/n8_bgb_global.csv", NA, NA, "06_applications/04_carbon_sums.R",
-  "fig5", "a", "interval", "tables/n8_bgb_interval_distance.csv", NA, NA, "06_applications/06_carbon_interval.R",
+  # Fig. 5 since round 1 of the co-authors (2026-12-01; this study as the sum
+  # of the cell medians): the interval of a and the region of d from
+  # 08_carbon_median_total.R; e is the stock test of 05_carbon_at_sites.R
+  # (was the boreal field ratios of 07_carbon_regions.R)
+  "fig5", "a", "interval", "tables/n8_bgb_interval_median.csv", NA, NA, "06_applications/08_carbon_median_total.R",
   "fig5", "b", "tier1_test_runs", "tables/ipcc_points_by_run.csv", NA, NA, "06_applications/05_carbon_at_sites.R",
   "fig5", "c", "difference_print_grid", "print", NA, NA, "06_applications/04_carbon_sums.R",
   "fig5", "d", "tropics_by_continent", "tables/n8_tropics_by_continent.csv", NA, NA, "06_applications/07_carbon_regions.R",
   "fig5", "d", "ratio_sites_continent", "tables/n8_ratio_locations_by_continent.csv", NA, NA, "06_applications/07_carbon_regions.R",
-  "fig5", "e", "biome_table_ratios", "tables/n8_biome_table_ratios.csv", NA, NA, "06_applications/07_carbon_regions.R",
+  "fig5", "d", "median_named_regions", "tables/carbon_median_named_regions.csv", NA, NA, "06_applications/08_carbon_median_total.R",
+  "fig5", "e", "stock_test", "tables/ratio_inventory_summary.csv", NA, NA, "06_applications/05_carbon_at_sites.R",
+  "fig5", "e", "stock_test_runs", "tables/ratio_inventory_by_run.csv", NA, NA, "06_applications/05_carbon_at_sites.R",
   "fig6", "a-c, e-f", "gaps", "tables/fig6_gaps.csv", NA, NA, "07_figures_tables/06_figure6_gaps.R",
   "fig6", "d", "agb_by_distance", "tables/agb_by_distance_class.csv", NA, NA, "06_applications/07_carbon_regions.R",
   "ed_fig1", "a-c", "sites", "figures/figED_performance_classic_sites.csv", NA, NA, "07_figures_tables/03_figure3_ed1_performance.R",
@@ -172,7 +178,25 @@ notes_tbl <- tibble::tribble(
                                      "of plants."),
   "fig5", "difference_print_grid",
   paste("Print grid of 2,595 x 1,147 cells over the Equal Earth world extent (about 13 km);",
-        "diff_mgc_ha = this study minus the expanded IPCC Tier 1, Mg C per hectare of forest."),
+        "diff_mgc_ha = this study (sum of the cell medians) minus the expanded IPCC Tier 1, Mg C per hectare",
+        "of forest."),
+  "fig5", "interval",
+  paste("interval: panel a plots the row estimator median, area globe, error model growing with distance,",
+        "version main (equal weights); the mean (lognormal) is the open circle, without interval."),
+  "fig5", "median_named_regions",
+  paste("median_named_regions: panel d plots the region 'Africa, Tropical Rainforest zone, biome 1 (figure 5d)',",
+        "comparison expanded: ours_pgc of the median (filled point) and of the mean (open circle), other_pgc",
+        "(expanded IPCC)."),
+  "fig5", "stock_test",
+  paste("stock_test: sum of the predicted over the sum of the measured belowground biomass at the forest test",
+        "points of the runs (stock_bias; median and 5th-95th percentiles over the runs). Panel e plots the set",
+        "expanded (estimates ours_median, ours_mean, biome_median, ipcc_expanded) and the IPCC strict on the set",
+        "strict, subsets forest and tropical_moist_forest; stock_test_runs holds the runs."),
+  "ed_fig10", "biome_ratios",
+  paste("biome_ratios: sums by biome and AOA (Pg C). The matrix shows, over the ten biomes with most forest AGB,",
+        "this study as ours_median / ours_agb (sum of the cell medians, since 2026-12-01), the IPCC as",
+        "strict / strict_agb and expanded / expanded_agb, Spawn as spawn / spawn_agb and Huang as",
+        "huang_mapped / huang_own_agb."),
   "fig6", "gaps", paste("Maps a-c show the distance of each cell of the 250 m domain to the nearest site;",
                         "gaps holds the land share by distance class (a-c), the tropical shares (e) and",
                         "the shares of depth sites with one plant (f)."),
@@ -238,12 +262,13 @@ check_restricted <- function(d) {
 
 read_one <- function(s) {
   if (s$table == "print") {
-    # Fig. 5c as drawn (same filter and formula as the figure)
+    # Fig. 5c as drawn (same filter and formula as the figure; the sum of the
+    # cell medians bgb_ours since round 1 of the co-authors, 2026-12-01, was
+    # bgb_ours_mean)
     d <- arrow::read_parquet(f_print) %>%
       dplyr::filter(n_forest > 0, agb_ours > 0, agb_exp > 0) %>%
       dplyr::transmute(row, col, n_forest,
-                       diff_mgc_ha = round((bgb_ours_mean / agb_ours - bgb_exp / agb_exp) * agb / (n_forest * 6.25),
-                                           3))
+                       diff_mgc_ha = round((bgb_ours / agb_ours - bgb_exp / agb_exp) * agb / (n_forest * 6.25), 3))
   } else if (s$table == "distances") {
     # km to the metre: full doubles made the workbooks large
     d <- arrow::read_parquet(f_dist) %>%
@@ -289,8 +314,9 @@ write_csv_project(log_tbl, file.path(dir_out, "source_data_log.csv"))
 # with 2,746 sites (1,843 + 202 + 701; 273 of CForBioData; one blank value,
 # Anaktuvuk); fig4 and ed_fig9 statistics only with set "complete"; fig2 and
 # ed_fig5 with 21 class rows each; the print grid of Fig. 5c with
-# diff_mgc_ha between about -40 and 40; distances of ed_fig8 near 100,000
-# rows
+# diff_mgc_ha of this study by the cell medians (mostly below 0); fig5 with
+# the sheets of 08_carbon_median_total.R and the stock test; distances of
+# ed_fig8 near 100,000 rows
 
 print(log_tbl, n = Inf, width = Inf)
 message("workbooks: ", length(unique(log_tbl$item)), " in ", dir_out)

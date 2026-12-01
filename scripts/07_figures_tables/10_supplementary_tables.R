@@ -1,7 +1,9 @@
 rm(list = ls()); gc()
 
-# Supplementary Tables 3 to 5: the covariates, the performance in the 100
-# spatial hold-out runs and the performance by biome.
+# Supplementary Tables 3 to 5, 9 and 10: the covariates, the performance in
+# the 100 spatial hold-out runs, the performance by biome, the global
+# representations recalibrated and the classes of distance to the training
+# data.
 #
 # (a) Supplementary Table 3: the covariates of the root models with the
 #     readable name of the figures, the BIO code, the SCORPAN group, the
@@ -17,7 +19,14 @@ rm(list = ls()); gc()
 #     and unit of the layers of catalog.csv are read from that table (one
 #     copy of that work), those of the three layers added for the roots are
 #     written below. Ranges and periods with the en dash in dataset and unit
-#     ("m-2" stays, a unit exponent)
+#     ("m-2" stays, a unit exponent). The maps are named as in the text
+#     (resp_info$label: "Maximum rooting depth", "D95", "Root:shoot ratio"),
+#     not by the abbreviations RDmax and R:S, which the text does not use:
+#     the share columns are written "<property>, share of importance (%)"
+#     and excluded_from names the map the same way (several maps would be
+#     joined by "; ", the names holding commas); the share_27_<abbrev> names
+#     stay inside the script. The other headers stay those of the fungi
+#     table
 # (b) Supplementary Table 4: per map, the median and the P5-P95 of each
 #     metric over the 100 runs (test data), as the thin lines of Fig. 3. The
 #     three maps are modelled on the natural log of the value, so MAE, RMSE
@@ -35,9 +44,44 @@ rm(list = ls()); gc()
 #     the row of that biome; a biome without test sites is kept with 0 and
 #     dashes (no ratio site in tropical grasslands, for example). Sites in
 #     WWF "Lakes" polygons and coastal sites outside every polygon count in
-#     All only
-# Numbers as written in the tables: negative numbers with the minus sign,
-# ranges with "to", the en dash for empty cells.
+#     All only. Counts and metrics written as numbers, rounded (counts
+#     whole, coverage and MAE skill 1 decimal, the others 2), with the
+#     decimal comma of every CSV of the project, not as English text: a
+#     reader that turns the comma into the decimal mark read the text
+#     "1,843" as 1.843. The en dash stays in the cells of a biome without
+#     test locations (the na of the writer), so the columns stay numeric
+# (d) Supplementary Table 9: the global representations of Fig. 1
+#     recalibrated, from the tables of
+#     05_representations/03_benchmark_extensions.R (nothing is recomputed:
+#     medians and P5 to P95 over the runs). One row per representation of
+#     Fig. 1 in its order (Han, Lusk, Stocker, Fan; ISLSCP II; Huang, Spawn,
+#     Ma on all its points and outside its training data, IPCC strict and
+#     expanded), and after the four of the depth two rows for Stocker et al.
+#     against the deepest root at the complete sites of Fig. 4 and Fan et
+#     al. against the deepest root at the complete sites with Fan. Columns:
+#     Spearman correlation of the published version (a level shift does not
+#     change it); weighted NSE as published, level corrected (ln obs = a +
+#     ln rep) and with the linear correction (ln obs = a + b ln rep), both
+#     fitted on the training locations of each run; the slope b; the runs
+#     with the published NSE above 0, those in which the biome table
+#     (median) beats the published version (paired weighted NSE) and those
+#     in which the corrected versions are above the biome table. Cells as
+#     Table S4; the en dash where a row has no value (the two rows against
+#     the deepest root have no recalibration nor biome table)
+# (e) Supplementary Table 10: test points, blocks and sites per class of
+#     distance to the nearest training location and run, their shares and
+#     the share of the mapped land in each class, for the three maps, from
+#     distance_class_counts.csv of 03_modeling/08_model_diagnostics.R (the
+#     classes and the rule of 03_modeling/06_error_with_distance.R). One row
+#     per property and class (21 rows); counts per run as "median (P5 to
+#     P95)", whole numbers; runs with test points as "k of n"; pooled counts
+#     and shares as numbers (as Table S5), shares with one decimal; "Shown
+#     in Fig. 3": yes where the class has test points from at least 10
+#     blocks over the runs, the rule that Fig. 3 draws (the script stops if
+#     the flag differs from enough_blocks of error_by_distance.csv)
+# Numbers as written in the text cells (Tables S4, S9 and S10): negative
+# numbers with the minus sign, ranges with "to", the en dash for empty
+# cells.
 #
 # The other supplementary tables are the CSVs of their analysis steps,
 # written as they are: Table 1, compilation_summary.csv, and Table 2,
@@ -47,8 +91,10 @@ rm(list = ls()); gc()
 # (06_applications/03_ipcc_lookup.R). Table 6 (screening of root
 # properties) comes from the screening, not part of this repository.
 #
-# usage: source() after 03_modeling/07_importance_ale.R and
-#   03_modeling/05_holdout_metrics.R; runs in seconds
+# usage: source() after 03_modeling/05_holdout_metrics.R,
+#   03_modeling/06_error_with_distance.R, 03_modeling/07_importance_ale.R,
+#   03_modeling/08_model_diagnostics.R and
+#   05_representations/03_benchmark_extensions.R; runs in seconds
 # inputs: the stack catalogs (read_stack_catalog); Table S1 of the soil
 #   fungi article (scripts/05_figures_tables/09_tableS1_covariates.R of the
 #   global_soil_fungi repository, table_s1_covariates.csv; layer, name,
@@ -58,7 +104,12 @@ rm(list = ls()); gc()
 #   performance_models_final/qrf/<target_var>/performance/csv/
 #   <target_var>_performance.csv (03_modeling/03_spatial_holdout.R);
 #   paths$tables/holdout_coverage_weighted.csv and holdout_by_biome.csv
-#   (03_modeling/05_holdout_metrics.R)
+#   (03_modeling/05_holdout_metrics.R); paths$tables/
+#   representations_recalibrated_summary.csv, representations_table_wins.csv
+#   and representations_deepest_root_summary.csv
+#   (05_representations/03_benchmark_extensions.R); paths$tables/
+#   distance_class_counts.csv (03_modeling/08_model_diagnostics.R) and
+#   error_by_distance.csv (03_modeling/06_error_with_distance.R)
 # outputs (paths$tables):
 #   table_s_covariates.csv          Supplementary Table 3
 #   table_s_performance.csv         Supplementary Table 4: Metric, then a
@@ -67,8 +118,10 @@ rm(list = ls()); gc()
 #                                   n_runs, median, q05, q25, q75, q95
 #   table_s_performance_biomes.csv  Supplementary Table 5: Property, Group,
 #                                   Biome, then the metrics
-# supports: Supplementary Tables 3, 4 and 5; Methods "Validation" (test
-#   sets of 463 sites in 124 blocks, 46 in 36 and 170 in 77)
+#   table_s_representations_recalibrated.csv  Supplementary Table 9
+#   table_s_distance_classes.csv    Supplementary Table 10
+# supports: Supplementary Tables 3, 4, 5, 9 and 10; Methods "Validation"
+#   (test sets of 463 sites in 124 blocks, 46 in 36 and 170 in 77)
 
 library(dplyr)
 library(tidyr)
@@ -93,8 +146,55 @@ f_perf <- function(t) {
 }
 f_covw <- file.path(paths$tables, "holdout_coverage_weighted.csv")
 f_biome <- file.path(paths$tables, "holdout_by_biome.csv")
+f_recal <- file.path(paths$tables, "representations_recalibrated_summary.csv")
+f_wins <- file.path(paths$tables, "representations_table_wins.csv")
+f_deep <- file.path(paths$tables, "representations_deepest_root_summary.csv")
+f_counts <- file.path(paths$tables, "distance_class_counts.csv")
+f_err <- file.path(paths$tables, "error_by_distance.csv")
 n_selected_expected <- c(rooting_depth = 66, d95_extrapolated = 18, root_shoot_ratio = 48)
 n_runs_expected <- 100
+
+# Table S9: the blocks of 05_representations/03_benchmark_extensions.R in the
+# order of the rows, with the property of each
+block_info <- tibble::tribble(
+  ~block,              ~representation, ~property,
+  "rdmax_common",      "han",           "Maximum rooting depth",
+  "rdmax_common",      "lusk",          "Maximum rooting depth",
+  "rdmax_common",      "stocker",       "Maximum rooting depth",
+  "rdmax_fan",         "fan",           "Maximum rooting depth",
+  "d95_common",        "islscp",        "D95",
+  "rs_common",         "huang",         "Root:shoot ratio",
+  "rs_common",         "spawn",         "Root:shoot ratio",
+  "rs_ma2021",         "ma2021",        "Root:shoot ratio",
+  "rs_ma2021_outside", "ma2021",        "Root:shoot ratio",
+  "rs_ipcc_strict",    "ipcc_strict",   "Root:shoot ratio",
+  "rs_ipcc_expanded",  "ipcc_expanded", "Root:shoot ratio"
+)
+# the two rows against the deepest root: set and product of the same
+# script, label of the row
+deep_info <- tibble::tribble(
+  ~set,           ~product,  ~label,
+  "fig4_stocker", "stocker", "Stocker et al. 2023, against the deepest root (complete sites of Fig. 4)",
+  "complete_fan", "fan",     "Fan et al. 2017, against the deepest root (complete sites with Fan)"
+)
+# headers of Table S9, in the order of the columns
+hdr_s9 <- c(property = "Property", representation = "Representation", runs = "Runs",
+            n = "Test points per run (median)",
+            spearman = "Spearman correlation, as published",
+            nse_raw = "Weighted NSE, as published",
+            nse_lvl = "Weighted NSE, level corrected",
+            nse_lin = "Weighted NSE, linear correction",
+            slope = "Slope b of the linear correction",
+            runs_pos = "Runs with weighted NSE above 0, as published",
+            runs_table = "Runs in which the biome table (median) beats the published version",
+            runs_lvl = "Runs above the biome table (median), level corrected",
+            runs_lin = "Runs above the biome table (median), linear correction")
+
+# Table S10: the distance classes of 03_modeling/06_error_with_distance.R
+# (its labels) as written in the table, with the en dash, the thousands
+# comma and the signs
+class_lab <- c("< 50" = "< 50", "50-100" = "50\u2013100", "100-200" = "100\u2013200", "200-400" = "200\u2013400",
+               "400-800" = "400\u2013800", "800-1600" = "800\u20131,600", ">= 1600" = "\u2265 1,600")
 
 # dataset of the source folders of the three layers added for the roots
 # (references in catalog_added.csv: Gruber 2012, Shangguan et al. 2017, Fan
@@ -161,7 +261,9 @@ fmt_en <- function(x, kind, d = 2) {
   s <- sub("^-(0(\\.0*)?)$", "\\1", s)
   sub("^-", "\u2212", s)
 }
-fmt_or_dash <- function(x, kind, d = 2) ifelse(is.na(x), dash, fmt_en(x, kind, d))
+# Table S5 as numbers, rounded to the decimals of the text cells of Table
+# S4; "+ 0" turns a rounded -0 into 0
+round_num <- function(x, d) round(x, d) + 0
 # a cell of Table S4; d: decimals of the unit rows, those of the median, so
 # the three numbers of a cell line up
 cell <- function(med, lo, hi, kind, n) {
@@ -170,6 +272,19 @@ cell <- function(med, lo, hi, kind, n) {
   d <- dec3(med)
   paste0(fmt_en(med, kind, d), " (", fmt_en(lo, kind, d), " to ", fmt_en(hi, kind, d), ")")
 }
+# cells of Table S9: two decimals as the skill rows of Table S4 (minus sign,
+# no sign on a value that rounds to zero), "median (P5 to P95)", runs as
+# "k of n", the en dash where a row has no value; test points per run with
+# one decimal only when the median is not whole
+cell_s9 <- function(med, lo, hi) {
+  ifelse(is.na(med), dash, paste0(fmt_en(med, "skill"), " (", fmt_en(lo, "skill"), " to ", fmt_en(hi, "skill"), ")"))
+}
+runs_of <- function(k, n) ifelse(is.na(k), dash, paste0(k, " of ", n))
+n_txt <- function(x) ifelse(x %% 1 == 0, sprintf("%.0f", x), sprintf("%.1f", x))
+# cells of Table S10: counts as Table S4, whole numbers with the thousands
+# comma, "median (P5 to P95)"
+cnt <- function(x) formatC(round(x), format = "d", big.mark = ",")
+cell_s10 <- function(med, lo, hi) paste0(cnt(med), " (", cnt(lo), " to ", cnt(hi), ")")
 write_out <- function(x, name, na = "NA") {
   write_csv_project(x, file.path(paths$tables, name), na = na)
   message(name, " (", nrow(x), " rows)")
@@ -179,7 +294,8 @@ file_fungi_s1 <- file_fungi_s1[file.exists(file_fungi_s1)][1]
 if (is.na(file_fungi_s1)) {
   stop("Table S1 of the soil fungi article not found in ", file.path(paths$roots_raw, "fungi_table_s1"))
 }
-stop_if_missing(c(file_imp, vapply(targets, f_perf, character(1)), f_covw, f_biome))
+stop_if_missing(c(file_imp, vapply(targets, f_perf, character(1)), f_covw, f_biome, f_recal, f_wins, f_deep,
+                  f_counts, f_err))
 
 # (a) covariates ----------------------------------------------------------------
 
@@ -217,10 +333,11 @@ wide <- imp %>%
   dplyr::select(predictor, abbrev, share) %>%
   tidyr::pivot_wider(names_from = abbrev, values_from = share, names_prefix = "share_27_", names_expand = TRUE)
 
-# maps for which a layer was not a candidate
+# maps for which a layer was not a candidate, by the names of the text
+# (header)
 excluded <- vapply(layers, function(l) {
-  paste(resp_info$abbrev[match(targets, resp_info$target_var)][!vapply(cand, function(x) l %in% x, logical(1))],
-        collapse = ", ")
+  paste(resp_info$label[match(targets, resp_info$target_var)][!vapply(cand, function(x) l %in% x, logical(1))],
+        collapse = "; ")
 }, character(1))
 
 tab_cov <- tibble::tibble(layer = layers) %>%
@@ -246,7 +363,12 @@ en_range <- function(x) gsub("([0-9])-([0-9])", "\\1\u2013\\2", x)
 n_hyphen <- sum(grepl("[0-9]-[0-9]", c(tab_cov$dataset, tab_cov$unit)))
 tab_cov <- tab_cov %>% dplyr::mutate(dataset = en_range(dataset), unit = en_range(unit))
 
-write_out(tab_cov, "table_s_covariates.csv", na = "")
+# the share columns by the names of the text in the written table only
+# (header): new name = "<property>, share of importance (%)"
+share_names <- stats::setNames(paste0("share_27_", resp_info$abbrev),
+                               paste0(resp_info$label, ", share of importance (%)"))
+tab_cov_out <- tab_cov %>% dplyr::rename(dplyr::all_of(share_names))
+write_out(tab_cov_out, "table_s_covariates.csv", na = "")
 
 # (b) performance in the 100 runs ----------------------------------------------
 
@@ -329,35 +451,140 @@ tab_b <- tidyr::expand_grid(target_var = targets, rows_b) %>%
                    by = c("target_var", "level", "name")) %>%
   dplyr::mutate(n_locations = dplyr::coalesce(n_locations, 0), n_pred = dplyr::coalesce(n_pred, 0),
                 mae_skill = 100 * (1 - mae_ratio))
+# numbers, not text (header): NA, a biome without test locations, is
+# written as the en dash
 tab_biomes <- tab_b %>%
   dplyr::transmute(
     Property = unname(header[target_var]),
     Group = group,
     Biome = ifelse(level == "biome", biome_label_short[biome_code], ""),
-    Locations = fmt_en(n_locations, "count"),
-    `Test predictions` = fmt_en(n_pred, "count"),
-    `Coverage of the 50% interval (%)` = fmt_or_dash(cov50, "pct"),
-    `Coverage of the 90% interval (%)` = fmt_or_dash(cov90, "pct"),
-    `MAE (ln)` = fmt_or_dash(mae_log, "unit", 2),
-    `MAE skill (%)` = fmt_or_dash(mae_skill, "pct"),
-    `Bias (multiplicative factor)` = fmt_or_dash(bias_factor, "unit", 2),
-    `Relative width of the 90% interval (median)` = fmt_or_dash(relw90_median, "unit", 2)
+    Locations = as.integer(round(n_locations)),
+    `Test predictions` = as.integer(round(n_pred)),
+    `Coverage of the 50% interval (%)` = round_num(cov50, 1),
+    `Coverage of the 90% interval (%)` = round_num(cov90, 1),
+    `MAE (ln)` = round_num(mae_log, 2),
+    `MAE skill (%)` = round_num(mae_skill, 1),
+    `Bias (multiplicative factor)` = round_num(bias_factor, 2),
+    `Relative width of the 90% interval (median)` = round_num(relw90_median, 2)
   )
-write_out(tab_biomes, "table_s_performance_biomes.csv", na = "")
+write_out(tab_biomes, "table_s_performance_biomes.csv", na = dash)
+
+# (d) global representations recalibrated ---------------------------------------
+
+recal <- read_csv_pt(f_recal)
+wins <- read_csv_pt(f_wins)
+deep <- read_csv_pt(f_deep)
+
+# one row per representation: the published version, level corrected and
+# linear correction, and the runs in which the biome table wins
+part <- function(e) recal %>% dplyr::filter(estimate == e)
+raw <- part("raw") %>%
+  dplyr::select(block, representation, label, runs, n_median, spearman_median, spearman_p05, spearman_p95,
+                nse_raw_median = nse_w_median, nse_raw_p05 = nse_w_p05, nse_raw_p95 = nse_w_p95,
+                runs_above_mean)
+lvl <- part("level") %>%
+  dplyr::select(block, representation, nse_lvl_median = nse_w_median, nse_lvl_p05 = nse_w_p05,
+                nse_lvl_p95 = nse_w_p95, runs_lvl = runs_above_table_median)
+lin <- part("linear") %>%
+  dplyr::select(block, representation, nse_lin_median = nse_w_median, nse_lin_p05 = nse_w_p05,
+                nse_lin_p95 = nse_w_p95, slope_median, slope_p05, slope_p95, runs_lin = runs_above_table_median)
+r1 <- block_info %>%
+  dplyr::left_join(raw, by = c("block", "representation")) %>%
+  dplyr::left_join(lvl, by = c("block", "representation")) %>%
+  dplyr::left_join(lin, by = c("block", "representation")) %>%
+  dplyr::left_join(wins %>% dplyr::select(block, representation, runs_wins = runs, runs_table_median_better),
+                   by = c("block", "representation"))
+if (nrow(r1) != nrow(block_info) || anyNA(r1$nse_raw_median) || anyNA(r1$nse_lvl_median) ||
+    anyNA(r1$nse_lin_median) || anyNA(r1$runs_table_median_better)) {
+  stop("the tables of 03_benchmark_extensions.R without one of the 11 representations or one of its versions")
+}
+if (any(r1$runs != r1$runs_wins)) stop("runs of the recalibration and of the wins of the biome table differ")
+tab_r1 <- r1 %>%
+  dplyr::transmute(property, representation = label, runs = as.character(runs), n = n_txt(n_median),
+                   spearman = cell_s9(spearman_median, spearman_p05, spearman_p95),
+                   nse_raw = cell_s9(nse_raw_median, nse_raw_p05, nse_raw_p95),
+                   nse_lvl = cell_s9(nse_lvl_median, nse_lvl_p05, nse_lvl_p95),
+                   nse_lin = cell_s9(nse_lin_median, nse_lin_p05, nse_lin_p95),
+                   slope = cell_s9(slope_median, slope_p05, slope_p95),
+                   runs_pos = runs_of(runs_above_mean, runs_wins),
+                   runs_table = runs_of(runs_table_median_better, runs_wins),
+                   runs_lvl = runs_of(runs_lvl, runs_wins),
+                   runs_lin = runs_of(runs_lin, runs_wins))
+
+# Fan et al. and Stocker et al. against the deepest root
+r2 <- deep_info %>%
+  dplyr::left_join(deep %>% dplyr::filter(target == "deepest"), by = c("set", "product"))
+if (nrow(r2) != 2 || anyNA(r2$nse_w_median)) stop("representations_deepest_root_summary.csv without its two rows")
+# runs_pos before runs is overwritten as text (a new column masks the input
+# column for the arguments after it)
+tab_r2 <- r2 %>%
+  dplyr::mutate(runs_pos = runs_of(runs_nse_w_above_0, runs)) %>%
+  dplyr::transmute(property = "Maximum rooting depth", representation = label, runs = as.character(runs),
+                   n = n_txt(n_median), spearman = cell_s9(spearman_median, spearman_p05, spearman_p95),
+                   nse_raw = cell_s9(nse_w_median, nse_w_p05, nse_w_p95), nse_lvl = dash, nse_lin = dash,
+                   slope = dash, runs_pos, runs_table = dash, runs_lvl = dash, runs_lin = dash)
+
+# the rows of the depth, then the two against the deepest root, then the rest
+n_depth <- sum(block_info$property == "Maximum rooting depth")
+tab_s9 <- dplyr::bind_rows(tab_r1[seq_len(n_depth), ], tab_r2, tab_r1[-seq_len(n_depth), ])
+if (!identical(names(tab_s9), names(hdr_s9))) stop("columns of Table S9 out of the order of the headers")
+names(tab_s9) <- unname(hdr_s9)
+write_out(tab_s9, "table_s_representations_recalibrated.csv", na = "")
+
+# (e) classes of distance to the training data ----------------------------------
+
+dc <- read_csv_pt(f_counts)
+if (nrow(dc) != length(header) * length(class_lab) || !all(dc$target_var %in% names(header)) ||
+    !all(dc$group %in% names(class_lab))) {
+  stop("distance_class_counts.csv without the 21 rows of three properties and seven classes")
+}
+# the classes shown in Fig. 3: the flag of 08_model_diagnostics.R must equal
+# enough_blocks of 06_error_with_distance.R (test points from >= 10 blocks)
+eb <- read_csv_pt(f_err) %>%
+  dplyr::filter(group %in% names(class_lab)) %>%
+  dplyr::transmute(target_var, group, enough_blocks = as.logical(enough_blocks))
+chk_dc <- dc %>% dplyr::left_join(eb, by = c("target_var", "group"))
+if (anyNA(chk_dc$enough_blocks) || any(as.logical(chk_dc$speaks) != chk_dc$enough_blocks)) {
+  stop("the classes flagged by 08_model_diagnostics.R differ from enough_blocks of 06_error_with_distance.R")
+}
+sums <- dc %>%
+  dplyr::group_by(target_var) %>%
+  dplyr::summarise(test = sum(share_test), map = sum(share_map), .groups = "drop")
+if (any(abs(sums$test - 100) > 0.1) || any(abs(sums$map - 100) > 0.1)) {
+  stop("shares of a property not adding to 100: ", paste(round(c(sums$test, sums$map), 2), collapse = " "))
+}
+tab_s10 <- dc %>%
+  dplyr::mutate(p = match(target_var, names(header)), k = match(group, names(class_lab))) %>%
+  dplyr::arrange(p, k) %>%
+  dplyr::transmute(`Property` = unname(header[target_var]),
+                   `Distance class (km)` = unname(class_lab[group]),
+                   `Runs with test points` = paste0(runs_with_points, " of ", runs),
+                   `Test points per run (median, P5 to P95)` = cell_s10(points_run_median, points_run_p05,
+                                                                         points_run_p95),
+                   `Blocks per run (median, P5 to P95)` = cell_s10(blocks_run_median, blocks_run_p05, blocks_run_p95),
+                   `Test points, pooled over the runs` = test_points_total,
+                   `Sites, pooled over the runs` = locations_total,
+                   `Blocks, pooled over the runs` = blocks_total,
+                   `Share of test points (%)` = round(share_test, 1),
+                   `Share of mapped land (%)` = round(share_map, 1),
+                   `Shown in Fig. 3` = ifelse(as.logical(speaks), "yes", "no"))
+write_out(tab_s10, "table_s_distance_classes.csv")
 
 # check ----------------------------------------------------------------------
 # expected, (a): 147 layers (the 149 of the stack minus the two made from
 # root data); candidates 147, 147 and 145; selected 66, 18 and 48 with
 # shares summing to 100; biomass_agb_carbon_2010 and canopy_height with
-# "R:S" in excluded_from; the three added layers with their dataset, unit
-# and group (water table Relief, bedrock Parent material, permafrost
-# Climate); the names of the layers shared with the fungi table equal to it;
-# 54 cells turned to the en dash, none left. (b): 100 runs in every row;
-# weighted NSE 0.21, 0.18 and 0.14; MAE skill 12.3, 9.6 and 6.4 %; runs with
-# weighted NSE above 0: 100, 89 and 83; test sites 463, 46 and 170 in 124,
-# 36 and 77 blocks; weighted coverage of the 90 % interval 90.6, 87.6 and
-# 88.8 %. (c): 18 rows per map; All with 1,843, 202 and 701 sites; the biomes
-# plus the lakes and the coastal sites add up to All
+# "Root:shoot ratio" in excluded_from; the three added layers with their
+# dataset, unit and group (water table Relief, bedrock Parent material,
+# permafrost Climate); the names of the layers shared with the fungi table
+# equal to it; 54 cells turned to the en dash, none left; no "RDmax" or
+# "R:S" in the written table. (b): 100 runs in every row; weighted NSE
+# 0.21, 0.18 and 0.14; MAE skill 12.3, 9.6 and 6.4 %; runs with weighted NSE
+# above 0: 100, 89 and 83; test sites 463, 46 and 170 in 124, 36 and 77
+# blocks; weighted coverage of the 90 % interval 90.6, 87.6 and 88.8 %.
+# (c): 18 rows per map, 8 numeric columns; All with 1,843, 202 and 701
+# sites; the biomes plus the lakes and the coastal sites add up to All; 6
+# rows with the metrics empty (the en dash). (d): 13 rows. (e): 21 rows
 
 message("(a) layers: ", nrow(tab_cov), "; candidates per map: ",
         paste(names(cand), lengths(cand), sep = " ", collapse = ", "))
@@ -371,8 +598,22 @@ nm <- tab_cov %>% dplyr::inner_join(s1f %>% dplyr::select(layer, name_fungi), by
 message("names different from the fungi table: ", sum(nm$name != nm$name_fungi), " of ", nrow(nm))
 message("ranges turned to the en dash: ", n_hyphen, " cells; left with the hyphen: ",
         sum(grepl("[0-9]-[0-9]", c(tab_cov$dataset, tab_cov$unit))))
+# the names of the text in the written table (header)
+message("written headers: ", paste(names(tab_cov_out), collapse = " | "))
+n_abbrev <- sum(grepl("RDmax|R:S", c(names(tab_cov_out), as.matrix(tab_cov_out))))
+if (n_abbrev > 0) stop("cells or headers with RDmax or R:S in the written Table S3: ", n_abbrev)
 message("(b) runs per row: ", paste(unique(long$n_runs[long$kind != "runs"]), collapse = ", "),
         " (expected ", n_runs_expected, ")")
 print(tab_runs, n = Inf, width = Inf)
 message("(c) rows per map: ", paste(table(tab_b$target_var)[targets], collapse = ", "))
+# Table S5 as numbers (header): the 8 metric columns numeric
+n_num <- sum(vapply(tab_biomes, is.numeric, logical(1)))
+if (n_num != 8) stop("Table S5 with ", n_num, " numeric columns, not 8")
+message("(c) rows with a metric left empty (en dash in the CSV): ", sum(is.na(tab_biomes$`MAE (ln)`)))
 print(tab_biomes, n = Inf, width = Inf)
+message("(d) rows: ", nrow(tab_s9))
+print(as.data.frame(tab_s9), row.names = FALSE, right = FALSE)
+message("(e) rows: ", nrow(tab_s10), "; classes not shown in Fig. 3: ",
+        paste(tab_s10$Property[tab_s10$`Shown in Fig. 3` == "no"],
+              tab_s10$`Distance class (km)`[tab_s10$`Shown in Fig. 3` == "no"], collapse = "; "))
+print(as.data.frame(tab_s10), row.names = FALSE, right = FALSE)

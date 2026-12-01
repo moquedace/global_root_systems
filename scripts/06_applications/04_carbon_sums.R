@@ -16,14 +16,18 @@ rm(list = ls()); gc()
 # - key of a cell: mask x stratum x biome (WWF, biome_250m.tif) x AOA of the
 #   root:shoot map (inside, outside, no prediction); per key the cells, the
 #   AGB carbon and, per estimate, the AGB carbon of the cells it covers and
-#   its BGB carbon. Ours = AGB x the expected ratio of the cell,
-#   exp(median + sd^2 / 2) of the root:shoot map (modelled on ln, so the
-#   lognormal mean; the IPCC values and the other maps are means); also the
-#   integral of exp over the quantile function through the five predicted
-#   quantiles (flat beyond 5 and 95 %, a lower bound of the tails), the sum
-#   of the cell medians exp(median), and exp(q05) and exp(q95) (they bound
-#   the cell-wise interval, not an interval of the total); Spawn BGB (stack);
-#   Huang BGB x 0.47 and Huang AGB x 0.47
+#   its BGB carbon. Ours = AGB x a ratio of the root:shoot map (modelled on
+#   ln), four sums: the cell median exp(median), whose sum is the total of
+#   the article (round 1 of the co-authors, 2026-12-01: at the forest test
+#   points the median reproduces the measured root biomass, and the
+#   lognormal mean overestimates it about as much as the Tier 1;
+#   05_carbon_at_sites.R); the lognormal mean exp(median + sd^2 / 2) (the
+#   main estimate before round 1, now a sensitivity; the IPCC values and the
+#   other maps are means); the integral of exp over the quantile function
+#   through the five predicted quantiles (flat beyond 5 and 95 %, a lower
+#   bound of the tails); exp(q05) and exp(q95) (they bound the cell-wise
+#   interval, not an interval of the total); Spawn BGB (stack); Huang BGB x
+#   0.47 and Huang AGB x 0.47
 # - the IPCC BGB is not summed here: AGB by stratum times R (part 2); only
 #   the print grid takes the IPCC R cell by cell
 # - print grid: the 2,595 x 1,147 pixels of the printed maps, each 250 m cell
@@ -49,10 +53,12 @@ rm(list = ls()); gc()
 #   SD / R, the boreal "Range" as a log-sd equal to the log width of the
 #   range over 2 x 1.96. Mean and 5-95 % of the totals
 # - sensitivities (Supplementary Note 9), rows of the same table: the
-#   integral over the quantiles and the sum of the medians (ours), the
-#   Hansen masks, every forest natural (each planted stratum takes its
-#   natural stratum)
-# The interval of our total is made by 06_carbon_interval.R.
+#   lognormal mean and the integral over the quantiles (ours), the Hansen
+#   masks, every forest natural (each planted stratum takes its natural
+#   stratum)
+# The interval of our total is made by 08_carbon_median_total.R (sum of the
+# cell medians, the interval of the article), with the machinery of
+# 06_carbon_interval.R (lognormal mean).
 #
 # usage: source() it, after 02_carbon_layers.R and 03_ipcc_lookup.R, the
 #   prediction and AOA COGs of the root:shoot ratio (scripts/04_prediction)
@@ -88,13 +94,17 @@ rm(list = ls()); gc()
 #   paths$tables/n8_bgb_by_biome.csv  biome x AOA: area and the BGB and AGB
 #     of every estimate (Pg C)
 #   and the blocks in paths$outputs/n8_layers/blocks_carbon_sums/
-# supports: Abstract and Results (69.5 Pg C, 23 % of forest biomass; 52 Pg C
-#   as a sum of cell medians; 78 % of forest AGB inside the AOA); Methods
-#   "Forest root carbon" (43.8 million km2 of forest, 233 Pg C of AGB;
-#   strict 81 % of the AGB; Monte Carlo of 10,000 draws); Fig. 5a,c;
+# supports: Abstract and Results (52 Pg C, the sum of the cell medians, and
+#   the other estimates of Fig. 5a: expanded IPCC 71 Pg C, strict IPCC on
+#   81 % of the AGB, Spawn, Huang; 79 % of our total inside the AOA);
+#   Methods "Forest root carbon" (43.8 million km2 of forest, 233 Pg C of
+#   AGB; strict 81 % of the AGB; Monte Carlo of 10,000 draws); Fig. 5a,c
+#   (through 07_figures_tables/05_figure5_ed10_carbon.R);
 #   Extended Data Fig. 10; Supplementary Note 8 (coverage 81 % and 99.8 %);
-#   Supplementary Note 9 (66.8 Pg C by the quantiles, 52.0 by the medians,
-#   77.5 and 69.6 Pg C with the Hansen masks, all natural < 1 Pg C)
+#   Supplementary Note 9 (69.5 Pg C by the lognormal mean, 66.8 by the
+#   quantiles; with the Hansen masks 58.5 and 52.7 Pg C by the medians and
+#   77.5 and 69.6 by the mean, the difference from the expanded IPCC
+#   between -19 and -23 Pg C; all natural < 1 Pg C)
 
 library(terra)
 library(dplyr)
@@ -471,10 +481,11 @@ agb_combo <- function(d, combo_col = "combo_id") {
 }
 
 # part 2: global totals, main and sensitivities --------------------------------
-# main: mask "esa", ours "mean (lognormal)", IPCC "JRC origin", Huang "own
-# ratio on the Spawn AGB"; sensitivities: the masks "hansen10" and
-# "hansen30", ours "mean (quantiles)" and "median", IPCC "all natural",
-# Huang "as mapped"
+# main: mask "esa", ours "median" (the sum of the cell medians, the total of
+# the article since round 1 of the co-authors, 2026-12-01; the rows of the
+# table did not change), IPCC "JRC origin", Huang "own ratio on the Spawn
+# AGB"; sensitivities: the masks "hansen10" and "hansen30", ours "mean
+# (lognormal)" and "mean (quantiles)", IPCC "all natural", Huang "as mapped"
 
 glob <- list()
 for (m in c("esa", "hansen10", "hansen30")) {
@@ -524,9 +535,10 @@ write_csv_project(by_b %>% dplyr::mutate(dplyr::across(-c(biome_code, biome, aoa
                   file.path(paths$tables, "n8_bgb_by_biome.csv"))
 
 # sensitivities of supplementary note 9 ----------------------------------------
-# the integral over the quantiles and the sum of the cell medians against
-# the lognormal mean; the Hansen masks against the ESA forest; every forest
-# natural against the JRC origin (IPCC)
+# the lognormal mean and the integral over the quantiles against the sum of
+# the cell medians; the Hansen masks against the ESA forest (every row of
+# glob, printed in the check); every forest natural against the JRC origin
+# (IPCC)
 
 g_pick <- function(m, est, ver) glob$bgb_pgc[glob$mask == m & glob$estimate == est & glob$version == ver]
 message("ours, ESA forest (Pg C): mean (lognormal) ", round(g_pick("esa", "ours", "mean (lognormal)"), 2),
@@ -546,8 +558,8 @@ print(glob %>%
 # expected: 960 blocks, 8,415,560,000 cells (137,960 x 61,000); ESA forest
 # about 43.8 million km2 with 232.6 Pg C of Spawn AGB; our map covers almost
 # all of it, Huang only forests (97.7 %), the strict IPCC 81 % of the AGB
-# and the expanded 99.8 %; ours 69.5 Pg C (mean), 66.8 (quantiles), 52.0
-# (medians), 78 % of the AGB inside the AOA; the print grid with the same
+# and the expanded 99.8 %; ours 52.0 Pg C (medians), 69.5 (mean), 66.8
+# (quantiles), 78 % of the AGB inside the AOA; the print grid with the same
 # totals as the ESA strata; the Monte Carlo mean equal to the IPCC totals
 # within ~0.5 % (factors of mean 1); the biome table adding up to the
 # global totals

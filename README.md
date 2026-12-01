@@ -74,10 +74,13 @@ source("scripts/05_representations/01_products_at_sites.R") # then 02 (part 1, p
 source("scripts/03_modeling/04_simple_alternatives.R")      # biome table, coordinates-only model
 source("scripts/05_representations/02_benchmark.R")         # again: part 2 (Ma et al. 2021)
 source("scripts/03_modeling/06_error_with_distance.R")      # then 07 (importance, ALE)
-source("scripts/06_applications/01_water_balance.R")        # then 02 to 07 (forest root carbon)
+source("scripts/06_applications/01_water_balance.R")        # then 02 to 08 (forest root carbon; 08: total by the medians)
+source("scripts/05_representations/03_benchmark_extensions.R")  # recalibration, deepest root, Ma 2021 intervals
 source("scripts/02_responses/05_compilation_flow.R")
-source("scripts/09_checks/01_reported_checks.R")
-source("scripts/07_figures_tables/01_figure1_representations.R")  # then 02 to 12
+source("scripts/09_checks/01_reported_checks.R")           # checks a to f
+source("scripts/07_figures_tables/01_figure1_representations.R")  # then 02 to 07
+source("scripts/03_modeling/08_model_diagnostics.R")       # unseen studies, D95 rule, distance classes (reads 07)
+source("scripts/07_figures_tables/08_ed7_importance_ale.R")  # then 09 to 12
 source("scripts/08_distribution/01_distribution_copy.R")    # then 02; gee/ in the Code Editor
 ```
 
@@ -96,13 +99,13 @@ The final models and the spatial hold-out are the heavy steps (about 40, 2 and 1
 |   |-- functions/              # model, AOA, D95 fit, biomes, carbon strata, figures
 |   |-- 01_covariates/          # sources, grid and domain, fractions, resampling, gaps, stack, added layers (+ gee/)
 |   |-- 02_responses/           # field data downloads, new sources, depth and D95 table, ratio table, compilation flow
-|   |-- 03_modeling/            # extraction, final models, spatial hold-out, simple alternatives, metrics, distance, importance
+|   |-- 03_modeling/            # extraction, final models, spatial hold-out, simple alternatives, metrics, distance, importance, diagnostics
 |   |-- 04_prediction/          # tiled prediction, area of applicability, map sample
-|   |-- 05_representations/     # global products at the sites and their test (+ gee/ for Ma et al. 2021)
-|   |-- 06_applications/        # water balance; forest root carbon: strata, IPCC lookup, sums, sites, interval, regions (+ gee/)
+|   |-- 05_representations/     # global products at the sites, their test and its extensions (+ gee/ for Ma et al. 2021)
+|   |-- 06_applications/        # water balance; forest root carbon: strata, IPCC lookup, sums, sites, interval, regions, total by the medians (+ gee/)
 |   |-- 07_figures_tables/      # Figures 1-6, Extended Data Figures 1-10, Supplementary Tables, numbers, source data
 |   |-- 08_distribution/        # integer copies for Zenodo and Earth Engine, field-site table (+ gee/: assets, usage, app)
-|   `-- 09_checks/              # four checks reported in the article
+|   `-- 09_checks/              # six checks reported in the article
 |-- tools/                      # documentation checks
 |-- .zenodo.json
 |-- CITATION.cff

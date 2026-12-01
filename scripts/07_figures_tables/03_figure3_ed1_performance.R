@@ -85,9 +85,11 @@ f_biome <- file.path(paths$tables, "biome_baseline_by_run.csv")
 f_null <- file.path(paths$tables, "spatial_null_by_run.csv")
 f_err <- file.path(paths$tables, "error_by_distance.csv")
 dist_labels <- c("< 50", "50-100", "100-200", "200-400", "400-800", "800-1600", ">= 1600")
-est_label <- c(coordinates = "Position only (null)", biome_median = "Field table by biome (median)",
+# "Position only", without "(null)": neither the legend nor the text calls
+# it so
+est_label <- c(coordinates = "Position only", biome_median = "Field table by biome (median)",
                biome_mean = "Field table by biome (mean)", ours = "This study (map)")
-est_short <- c(coordinates = "Position only (null)", biome_median = "Biome table / median",
+est_short <- c(coordinates = "Position only", biome_median = "Biome table / median",
                biome_mean = "Biome table / mean", ours = "This study / map")
 # the null in a bluish grey, the biome table in the blue-grey of the
 # comparisons, this study in the colour of its property

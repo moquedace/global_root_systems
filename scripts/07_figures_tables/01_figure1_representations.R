@@ -245,7 +245,9 @@ fig1 <- patchwork::wrap_plots(p_key, body, ncol = 1, heights = c(0.035, 1)) +
                      "rooting zone into a depth; Fan et al. 2017 give the depth above 95% of the modelled root water ",
                      "uptake.\n** Ma et al. 2021: public first-round maps; 90% of the matched sites are in its ",
                      "training data.\nMedian and P5\u2013P95 of the 100 runs; ",
-                     "the methods of a block share the test points. ",
+                     # "the rows of a group", not "the methods of a block": "block"
+                     # read as the spatial blocks of the validation
+                     "the rows of a group share the test points. ",
                      "Arrow: P5 below ", sub("^-", "\u2212", nse_floor), " (Spawn et al. 2020: ",
                      sub("^-", "\u2212", round(min(fd$nse_w_p05, na.rm = TRUE), 1)),
                      ").\nShading in a: NSE below 0, worse than the mean of the test points."),

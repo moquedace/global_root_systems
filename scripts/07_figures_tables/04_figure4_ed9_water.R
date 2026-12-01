@@ -2,8 +2,8 @@ rm(list = ls()); gc()
 
 # Figure 4 and Extended Data Fig. 9: the rooting depth implied by the water
 # storage of the rooting zone (Stocker et al. 2023, z_CWDX80, called the
-# water-balance depth: another quantity than the measured maximum rooting
-# depth) against the measured rooting depth.
+# water-balance depth: a different quantity from the measured maximum
+# rooting depth) against the measured rooting depth.
 #
 # Figure 4, at the sites whose excavation reached the end of the roots:
 # - a: median of z / observed per biome (biomes with >= 20 complete sites),
@@ -175,8 +175,9 @@ row_c <- patchwork::wrap_elements(full = patchwork::patchworkGrob(
 fig4 <- ((pa | pb) + patchwork::plot_layout(widths = c(1.35, 1))) / row_c +
   patchwork::plot_layout(heights = c(3, 1)) +
   patchwork::plot_annotation(
-    caption = paste0("Stocker et al. 2023 convert the water storage of the rooting zone into a depth, another ",
-                     "quantity than the measured maximum rooting depth.\nSites whose excavation reached the end ",
+    # "a different quantity from" (was "another quantity than")
+    caption = paste0("Stocker et al. 2023 convert the water storage of the rooting zone into a depth, a different ",
+                     "quantity from the measured maximum rooting depth.\nSites whose excavation reached the end ",
                      "of the roots; in b, the same percentile of the two depths in each biome, the comparison of ",
                      "Stocker et al.; P5\u2013P95 of 1,000 resamples of 2-degree blocks."),
     theme = ggplot2::theme(plot.caption = ggplot2::element_text(size = 5.6, colour = col_muted_r, hjust = 0))
@@ -256,6 +257,9 @@ rho_panel <- function(v, xlab, tag) {
     ggplot2::theme(legend.position = "bottom", axis.line.y = ggplot2::element_blank(),
                    axis.ticks.y = ggplot2::element_blank())
 }
+# "precipitation" in the axes of b to d, not "rainfall": CHELSA bio12 and
+# bio15 are precipitation, rain and snow (as the text and the legend of
+# Extended Data Fig. 9)
 pb9 <- rho_panel("bio15", "Spearman correlation with precipitation seasonality\nof ln(water-balance / observed depth)",
                  "b")
 pc9 <- rho_panel("bio12", "Spearman correlation with annual precipitation\nof ln(water-balance / observed depth)",

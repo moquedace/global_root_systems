@@ -42,14 +42,15 @@ rm(list = ls()); gc()
 #                                  name, sites, predictions, cov50, cov90
 #                                  (%), mae_log, mae_null_log, mae_ratio,
 #                                  bias_factor, relw90_median
-#   interval_score_runs.csv        property, run, interval (50, 90),
-#                                  weighting (plain, weighted), n_test,
-#                                  coverage, width, penalty_below,
-#                                  penalty_above, is_model, is_null,
-#                                  width_null, skill
-#   interval_score_summary.csv     property, interval, weighting, metric,
-#                                  runs, median, P25, P75, P05, P95, share of
-#                                  the runs above 0
+#   interval_score_runs.csv        property (by the name of the text), run,
+#                                  interval (50, 90), weighting (plain,
+#                                  weighted), n_test, coverage, width,
+#                                  penalty_below, penalty_above, is_model,
+#                                  is_null, width_null, skill
+#   interval_score_summary.csv     property (by the name of the text),
+#                                  interval, weighting, metric, runs,
+#                                  median, P25, P75, P05, P95, share of the
+#                                  runs above 0 (Supplementary Table 7)
 # supports: Methods "Validation" (coverage, interval score),
 #   Supplementary Tables 4 (coverage) and 5 (by biome) and 7 (interval
 #   score), Supplementary Note 10 (gain of 14.5 %, 20.9 % and 7.2 %; maps
@@ -86,6 +87,11 @@ intervals <- tibble::tribble(
 )
 
 abbrev_of <- function(t) resp_info$abbrev[match(t, resp_info$target_var)]
+# the interval score tables (Supplementary Table 7) name the property as the
+# text does ("Maximum rooting depth", "D95", "Root:shoot ratio", as Tables
+# S4 and S5), not by the abbreviations RDmax and R:S, which the text does
+# not use; the other tables keep the abbreviation
+label_of <- function(t) resp_info$label[match(t, resp_info$target_var)]
 wmean <- function(x, w) sum(w * x) / sum(w)
 
 stop_if_missing(c(vapply(targets, f_po, character(1)), vapply(targets, f_perf, character(1)),
@@ -241,7 +247,7 @@ for (t in targets) {
   gc()
 }
 runs_tab <- dplyr::bind_rows(res) %>%
-  dplyr::mutate(response = abbrev_of(target_var), .before = 1) %>%
+  dplyr::mutate(response = label_of(target_var), .before = 1) %>%
   dplyr::arrange(match(target_var, targets), dplyr::desc(interval), weighting, run)
 summ_is <- runs_tab %>%
   tidyr::pivot_longer(c(coverage, width, penalty_below, penalty_above, is_model, is_null, width_null, skill),
@@ -261,7 +267,9 @@ write_table(summ_is, "interval_score_summary.csv", digits = 4)
 # differences ~0); few sites without a biome (coast); the "all" rows near
 # the medians of the hold-out (cov90 0.915, 0.870 and 0.895); weighted
 # coverage of the 90 % interval near 90.6, 87.6 and 88.8 %; the reference
-# intervals wider than those of the model (width_null > width)
+# intervals wider than those of the model (width_null > width); in the
+# interval score summary, 32 rows per property (2 intervals x 2 weightings x
+# 8 metrics), named "Maximum rooting depth", "D95" and "Root:shoot ratio"
 
 perf_h <- dplyr::bind_rows(lapply(targets, function(t) {
   read_csv_pt(f_perf(t)) %>%

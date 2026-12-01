@@ -41,6 +41,21 @@ rm(list = ls()); gc()
 #   fit; sd per biome scaled to the domain of each comparison), drawn
 #   independent between biomes and between the two estimates; "beyond, both"
 #   = the 5-95 % interval of the difference excludes 0
+# - judged with both uncertainties only where the interval of this study has
+#   the biome (round 1 of the co-authors, 2026-12-01): the interval has rows
+#   for the 14 biomes only, so the regions 98 Lakes, 99 Rock and Ice and
+#   "none" (no biome) took an sd of 0 on our side and were judged on the
+#   other estimate alone; with AGB below 0.3 Pg C they did not move the
+#   shares, but they inflated the counts. beyond_both is NA there, and
+#   regions_beyond_both, agb_beyond_both_pct and sum_abs_diff_beyond_both_pgc
+#   count the judged biomes only (the denominator of the share is still the
+#   AGB of the whole domain). Discarded: giving them the relative sd of the
+#   globe (an sd they do not have); dropping them from the regions (their
+#   differences still enter the sums of the absolute differences)
+# - the same comparisons with the sum of the cell medians, the total of the
+#   article since round 1, and with both uncertainties also for the globe:
+#   08_carbon_median_total.R (its mean rows reproduce the tables of this
+#   script)
 # - countries: the print grid of the carbon sums (2,595 x 1,147 pixels,
 #   ~14 km, each holding the sums of its 250 m cells), the country of the
 #   pixel centre in the Natural Earth countries; a centre in the sea takes
@@ -101,20 +116,20 @@ rm(list = ls()); gc()
 #   agb_by_distance_class.csv            the same by distance class
 #   land_far_from_data.csv               share of the land beyond 400 and
 #                                        1,600 km, per property
-# supports: Results (African tropical rainforest zone, 6 Pg C; 3 of the 701
-#   ratio sites in Africa, nine-tenths of its forest biomass inside the AOA;
-#   boreal field ratio about 40 % above the IPCC; 23 Pg C across continents
-#   and zones, 1.5 Pg C global difference; 18 Pg C by country, Russia +4.6,
-#   Democratic Republic of the Congo -4.2; six small biomes with 3 % of the
-#   AGB; 56.2 and 56.0 Pg C on the strict domain; almost three-quarters of
-#   the forest AGB beyond 400 km, African forest biomass beyond 2,000 km);
-#   Fig. 5d,e; Fig. 6d; Methods "Forest root carbon" (field biome table,
-#   regional differences) and "Error with distance, area of applicability
-#   and gaps" (Siberia box; fractions from the 10,000 cells); Supplementary
-#   Note 9 (field biome table 55 and 66 Pg C; -1.5, 16.3, 23.3, 24.5 Pg C
-#   and the same against Spawn and Huang; 18.1 Pg C over 227 countries; 7
-#   biomes with 17.7 % and 6 with 3.3 % of the AGB; 56.2, 56.0, 60.2, 46.7
-#   and 55.2 Pg C)
+# supports: Results (African tropical rainforest zone: the expanded IPCC of
+#   Fig. 5d, 10.4 Pg C, and 3 of the 701 ratio sites in Africa;
+#   nine-tenths of the biomass of the African tropical moist forests inside
+#   the AOA; almost three-quarters of the forest AGB beyond 400 km, African
+#   forest biomass beyond 2,000 km); Fig. 5d (the expanded IPCC and the
+#   ratio sites; this study by the medians from 08_carbon_median_total.R);
+#   Fig. 6d; Methods "Forest root carbon" (field biome table; regional
+#   differences by biome, continent x FAO zone, stratum x biome and country;
+#   the African tropical rainforest zone inside biome 1) and "Error with
+#   distance, area of applicability and gaps" (Siberia box; fractions from
+#   the 10,000 cells); Supplementary Note 9 (field biome table 55 and 66 Pg
+#   C; with the lognormal mean, 14.8 of the 16.3 Pg C of absolute
+#   differences by biome cancel and four small biomes are told apart from
+#   the expanded IPCC)
 
 library(dplyr)
 library(tidyr)
@@ -136,8 +151,9 @@ f_biome <- file.path(paths$tables, "n8_bgb_by_biome.csv")
 f_global <- file.path(paths$tables, "n8_bgb_global.csv")
 f_t44 <- file.path(paths$tables, "n8_ipcc_table44.csv")
 f_rows <- file.path(paths$tables, "n8_ipcc_lookup_rows.csv")
-# the interval of this study with the error growing with the distance to the
-# data, the version of figure 5a and of the text
+# the interval of this study (lognormal mean, the estimate of this script)
+# with the error growing with the distance to the data; figure 5a and the
+# text take the interval of the medians, 08_carbon_median_total.R
 f_interval <- file.path(paths$tables, "n8_bgb_interval_distance.csv")
 f_pts <- file.path(paths$tables, "ipcc_points.csv")
 f_loc <- file.path(paths$tables, "holdout_location_biomes.csv")
@@ -372,6 +388,8 @@ for (cn in names(comparisons)) {
     # this study and the other with their uncertainty, by biome only
     comb_draw <- NULL
     if (gn == "biome") {
+      # judged only where the interval has the biome (header)
+      sd_known <- reg$biome_code %in% stats::na.omit(iv$biome_code)
       reg <- reg %>%
         dplyr::left_join(iv, by = "biome_code") %>%
         dplyr::left_join(ours_biome_full, by = "biome_code") %>%
@@ -384,7 +402,7 @@ for (cn in names(comparisons)) {
         sweep(ours_sim, 2, reg$other, "-")
       reg$diff_comb_p05 <- apply(comb_draw, 2, q, 0.05)
       reg$diff_comb_p95 <- apply(comb_draw, 2, q, 0.95)
-      reg$beyond_both <- reg$diff_comb_p05 > 0 | reg$diff_comb_p95 < 0
+      reg$beyond_both <- ifelse(sd_known, reg$diff_comb_p05 > 0 | reg$diff_comb_p95 < 0, NA)
       rm(ours_sim)
     }
     by_region[[length(by_region) + 1]] <- reg %>%
@@ -410,9 +428,9 @@ for (cn in names(comparisons)) {
       sc <- rowSums(abs(comb_draw))
       s <- s %>% dplyr::mutate(
         both_sum_abs_p05_pgc = pg(q(sc, 0.05)), both_sum_abs_p95_pgc = pg(q(sc, 0.95)),
-        regions_beyond_both = sum(reg$beyond_both),
-        agb_beyond_both_pct = 100 * sum(reg$agb_dom[reg$beyond_both]) / sum(reg$agb_dom),
-        sum_abs_diff_beyond_both_pgc = pg(sum(abs(reg$diff[reg$beyond_both]))))
+        regions_beyond_both = sum(reg$beyond_both, na.rm = TRUE),
+        agb_beyond_both_pct = 100 * sum(reg$agb_dom[which(reg$beyond_both)]) / sum(reg$agb_dom),
+        sum_abs_diff_beyond_both_pgc = pg(sum(abs(reg$diff[which(reg$beyond_both)]))))
     }
     summary_rows[[length(summary_rows) + 1]] <- s
     rm(diff_draw, comb_draw)
@@ -603,7 +621,9 @@ write_table(land, "land_far_from_data.csv", digits = 4)
 # the IPCC equal to n8_bgb_global.csv (same draws); the global totals 69.5
 # this study, 70.9 expanded, 56.0 strict on 81.3 % of the AGB, 75.0 Spawn,
 # 58.0 Huang on 97.7 %; against the expanded IPCC -1.5 and 16.3, 23.3, 24.5
-# Pg C; on the strict domain 56.2, 56.0, 56.0. Part 3: AGB 232.6 and BGB
+# Pg C; 4 biomes told apart with both uncertainties against the expanded
+# IPCC (98, 99 and none not judged); on the strict domain 56.2, 56.0,
+# 56.0. Part 3: AGB 232.6 and BGB
 # 69.5 Pg C for the globe; the land of the ratio beyond 400 km near 73 %;
 # most of the AGB of Africa and Siberia far from the ratio data
 

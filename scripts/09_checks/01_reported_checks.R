@@ -1,6 +1,6 @@
 rm(list = ls()); gc()
 
-# the four checks whose numbers the article reports
+# the six checks whose numbers the article reports
 #
 # (a) D95 truncation by minimum excavation depth: measured root profiles
 #     dug to a fixed depth (NEON megapits; three tropical sets) are cut at
@@ -27,13 +27,33 @@ rm(list = ls()); gc()
 #     their seeds and blocks, with every complete site (reproduces the
 #     published tables) and without the 17 Mailloux sites at a barrier;
 #     Cohen's kappa of "deeper than 1 m" and "deeper than 3 m" beside 2 m.
+# (e) IPCC Tier 1 with the biomass class of the measured AGB: an inventory
+#     takes the biomass class of a stratum from its own plots, not from a
+#     global map, so the root biomass test of the forest test stands
+#     (06_applications/05_carbon_at_sites.R) is repeated with the class of
+#     each stand taken from its measured AGB; the strata otherwise as the
+#     article (zone, continent, origin and leaf type of the 250 m cell).
+# (f) lower bounds of the rooting depth, refit on the complete sites: 710 of
+#     the 1,843 rooting-depth sites are lower bounds (the excavation stopped
+#     before the end of the roots) used as measured values; the final model
+#     is refitted with its predictors and mtry on the complete sites only
+#     (and, as a control, on every site with other seeds), 10 seeds each,
+#     and its median compared with that of the final model on 10,000 random
+#     land cells.
 #
-# usage: source() it (the four checks), or
+# usage: source() it (the six checks), or
 #   Rscript scripts/09_checks/01_reported_checks.R a c
 # (a) and (b) need only the field data and the stack; (c) and (d) run after
-#   scripts/06_applications/01_water_balance.R and the benchmark
+#   scripts/06_applications/01_water_balance.R and the benchmark; (e) after
+#   scripts/06_applications/03_ipcc_lookup.R and 05_carbon_at_sites.R; (f)
+#   after the final model, the hold-out runs and
+#   scripts/04_prediction/03_map_sample.R
 # cost: (a) about a minute; (b) a few minutes; (c) a minute; (d) a few
-#   minutes (four sets of 1,000 resamples)
+#   minutes (four sets of 1,000 resamples); (e) about a minute; (f) the
+#   first run reads the 66 predictors at the 10,000 cells from the stack
+#   (about 5,700 COG tiles of 512 x 512 cells per layer, about 100 GB read;
+#   tens of minutes with n_cores processes, kept in a cache for the next
+#   runs), then 20 forests of 500 trees in parallel (about a minute)
 #
 # inputs:
 #   (a) paths$roots_raw/neon_dp1_10066 (mpr_perdepthincrement.csv,
@@ -53,6 +73,19 @@ rm(list = ls()); gc()
 #   (d) paths$tables/stocker_depth_points.csv, stocker_depth_stage1.csv,
 #       stocker_biome_quantiles.csv; paths$outputs/audit/
 #       rooting_depth_locations.csv; paths$derived/responses_chapter.csv
+#   (e) paths$tables/ipcc_points.csv, ratio_measured_locations.csv and
+#       ratio_inventory_summary.csv (06_applications/05_carbon_at_sites.R),
+#       n8_ipcc_lookup.csv (06_applications/03_ipcc_lookup.R);
+#       paths$outputs/performance_models_final/qrf/root_shoot_ratio/
+#       performance/pred_obs/pred_obs_full.csv
+#   (f) paths$tables/stocker_depth_points.csv; paths$outputs/
+#       spatial_models_final/qrf/rooting_depth/model/
+#       rooting_depth_model_bundle.rds (03_modeling/02_fit_final_model.R);
+#       the model table of read_model_data_final() (paths$derived/
+#       responses_chapter.csv, covariates_chapter_250m.csv);
+#       paths$figures/data/map_sample_5km.parquet
+#       (04_prediction/03_map_sample.R); the 250 m stack
+#       (read_stack_catalog())
 # outputs:
 #   (a) paths$outputs/d95_truncation/profiles.csv (one row per profile,
 #       reference and cut), units.csv (per pit or site), summary.csv (per
@@ -63,6 +96,18 @@ rm(list = ls()); gc()
 #       depth_complete_paired.csv, depth_complete_counts.csv,
 #       mae_natural_units.csv
 #   (d) paths$tables/water_barrier_counts.csv, water_barrier_sensitivity.csv
+#   (e) paths$tables/ipcc_points_measured_class.csv (one row per ratio site:
+#       stratum, AGB of the map in dry matter and measured, the two classes,
+#       strict and expanded R by each class and their rows of Table 4.4),
+#       ipcc_measured_class_by_run.csv (version, domain, subset, run,
+#       estimate, n, stock bias plain and declustered, bias factor, weighted
+#       NSE), ipcc_measured_class_summary.csv (median and P5-P95 over the
+#       runs)
+#   (f) paths$tables/complete_refit_by_seed.csv (training set, seed, biome
+#       group, cells, medians in m, ratios refit / final, share of cells
+#       shallower), complete_refit_summary.csv (over the seeds, with the
+#       sites of each training set); the covariates at the cells in
+#       paths$figures/data/complete_refit_cells_rooting_depth.rds (cache)
 # supports:
 #   (a) Methods "Field measurements" (100 profiles from 34 NEON pits reaching
 #       150 cm; median D95 7 % below with the cut at 100 cm), Supplementary
@@ -73,15 +118,35 @@ rm(list = ls()); gc()
 #       points; MAE of 1.84 m, 0.53 m and 0.158)
 #   (d) Methods "Measured rooting depth and water balance" (the 17 sites),
 #       Supplementary Note 11 (kappa 0.066 to 0.065; kappas at 1 and 3 m)
+#   (e) Results "Allocation and forest root carbon" (the excess remained
+#       with the biomass class of each stand), Methods "Forest root carbon"
+#       (the second version with the measured class), Supplementary Note 9
+#       (the class of the map equal to the measured one at 134 of the 323
+#       forest sites, the IPCC ratio changed at 130; 1.14 (1.05 to 1.33) in
+#       all forests, 1.29 (1.00 to 2.09) in tropical moist forest, strict
+#       1.10)
+#   (f) Methods "Field measurements" (the final model refitted with the
+#       complete sites only), Supplementary Note 11 (the median at 10,000
+#       land cells +3.8 % to +6.8 % over 10 seeds against -1.5 % to +3.8 %
+#       for the control; zero change per cell; -5 % in the tropics to +9 %
+#       in boreal forests)
 
 library(dplyr)
 library(tidyr)
 library(readr)
 library(tibble)
 library(ranger)
+library(terra)
+library(arrow)
 
 source(file.path(getOption("root_systems.root", "."), "scripts/00_config.R"))
+# the model protocol (model_common.R through roots_model.R, which also
+# attaches quantregForest and caret): read_model_data_final(),
+# prepare_target(), pad_values_nodes() and the seed of the protocol, for (f)
+source(file.path(project_root, "scripts/functions/roots_model.R"))
 source(file.path(project_root, "scripts/functions/roots_figure.R"))
+# the codes of the IPCC strata (n8_agb_class(), n8_combo_id()), for (e)
+source(file.path(project_root, "scripts/functions/carbon.R"))
 # the D95 fit of the chapter: fewest increments of a profile and largest
 # extrapolated / interpolated D95, as in the D95 table (set before sourcing)
 min_increments <- 3
@@ -91,8 +156,9 @@ source(file.path(project_root, "scripts/functions/d95_fit.R"))
 # settings -------------------------------------------------------------------
 
 args <- commandArgs(trailingOnly = TRUE)
-checks_run <- if (length(args) > 0) args else c("a", "b", "c", "d")
-if (length(setdiff(checks_run, c("a", "b", "c", "d"))) > 0) stop("the checks are a, b, c and d")
+checks_all <- c("a", "b", "c", "d", "e", "f")
+checks_run <- if (length(args) > 0) args else checks_all
+if (length(setdiff(checks_run, checks_all)) > 0) stop("the checks are a, b, c, d, e and f")
 dir_holdout <- file.path(paths$outputs, "performance_models_final", "qrf")
 
 # (a) d95 truncation by minimum excavation depth -----------------------------
@@ -977,10 +1043,460 @@ check_d <- function() {
   invisible(NULL)
 }
 
+# (e) ipcc tier 1 with the biomass class of the measured agb -----------------
+#
+# - stratum of a site: FAO zone, continent, origin and leaf type of its
+#   250 m cell as in ipcc_points.csv (gez, cont, origin, leaf); the class of
+#   biomass by n8_agb_class() of the measured AGB (agb_meas of
+#   ratio_measured_locations.csv, Mg dry matter / ha), with the thresholds of
+#   the carbon sums (<= 75, 75 to 125, > 125); the strict and expanded R of
+#   that stratum from n8_ipcc_lookup.csv (one row per stratum, in the order
+#   of n8_combo_id())
+# - test points: the 100 hold-out runs of the ratio, the forest flag (ESA CCI
+#   tree class of the cell) and the measured AGB and BGB; points without
+#   measured masses (FRED) out, as in the root biomass test of
+#   ratio_inventory_summary.csv
+# - metrics per run (>= 10 points): stock bias sum(R x measured AGB) /
+#   sum(measured BGB), plain and declustered (w_decluster of the run); bias
+#   factor of the ratio exp(mean(ln R - ln observed)); weighted NSE on the
+#   log scale
+# - estimates: the IPCC with the class of the map and with the measured
+#   class; this study (median exp(pred) and lognormal mean, the sd from the
+#   90 % interval of the point) and the field ratio as references
+# - domains, per version (expanded, strict): "map class" (points with the R
+#   of the map class: the sets of ratio_inventory_summary.csv, so these rows
+#   reproduce it), "measured class" (points with the R of the measured
+#   class) and "both"; subsets: forest and its tropical moist broadleaf part
+#   (WWF biome 1)
+# - not done: the measured class in the carbon sums (the map has no plots;
+#   the analogy with an inventory is about the test, not the sums)
+
+check_e <- function() {
+  target <- "root_shoot_ratio"
+  f_pts <- file.path(paths$tables, "ipcc_points.csv")
+  f_meas <- file.path(paths$tables, "ratio_measured_locations.csv")
+  f_inv <- file.path(paths$tables, "ratio_inventory_summary.csv")
+  f_lookup <- file.path(paths$tables, "n8_ipcc_lookup.csv")
+  f_po <- file.path(dir_holdout, target, "performance", "pred_obs", "pred_obs_full.csv")
+  min_points <- 10
+  z90 <- stats::qnorm(0.95)
+  versions <- c("expanded", "strict")
+  domains <- c("map class", "measured class", "both")
+  subsets <- list(forest = function(x) x$forest %in% TRUE,
+                  tropical_moist_forest = function(x) x$forest %in% TRUE & x$biome_code %in% 1)
+  q <- function(x, p) stats::quantile(x, p, names = FALSE, na.rm = TRUE)
+  stop_if_missing(c(f_pts, f_meas, f_inv, f_lookup, f_po))
+
+  # metrics of one estimate on the points of one run
+  metrics_of <- function(dr, e) {
+    est <- dr[[e]]
+    w <- dr$w / sum(dr$w)
+    lo <- log(est)
+    m_w <- sum(w * dr$obs)
+    tibble::tibble(
+      n = nrow(dr),
+      stock_bias = sum(est * dr$agb_meas) / sum(dr$bgb_meas),
+      stock_bias_w = sum(dr$w * est * dr$agb_meas) / sum(dr$w * dr$bgb_meas),
+      ratio_bias = exp(mean(lo - dr$obs)),
+      nse_w = 1 - sum(w * (lo - dr$obs)^2) / sum(w * (dr$obs - m_w)^2)
+    )
+  }
+
+  # stratum of each site with the measured class
+  pts <- read_csv_pt(f_pts) %>% dplyr::mutate(sample_id = as.character(sample_id))
+  meas <- read_csv_pt(f_meas) %>% dplyr::transmute(sample_id = as.character(sample_id), agb_meas, bgb_meas)
+  lk <- readr::read_csv2(f_lookup, col_types = readr::cols(.default = "c", combo_id = "i", origin = "i",
+                                                           strict_r = "d", expanded_r = "d"),
+                         show_col_types = FALSE)
+  if (nrow(lk) != n8_n_combos || any(lk$combo_id != seq_len(n8_n_combos))) {
+    stop("n8_ipcc_lookup.csv: not one row per stratum in the order of n8_combo_id()")
+  }
+  if (anyDuplicated(pts$sample_id) > 0 || anyDuplicated(meas$sample_id) > 0) stop("sites repeated")
+  loc <- pts %>%
+    dplyr::left_join(meas, by = "sample_id") %>%
+    dplyr::mutate(gez0 = as.integer(dplyr::coalesce(gez, 0)), cont0 = as.integer(dplyr::coalesce(cont, 0)),
+                  # the stratum of ipcc_points.csv rebuilt from its codes (check
+                  # of the codes read)
+                  combo_rebuilt = n8_combo_id(gez0, cont0, as.integer(origin), as.integer(leaf), as.integer(agbc)),
+                  agbc_meas = n8_agb_class(agb_meas),
+                  combo_meas = n8_combo_id(gez0, cont0, as.integer(origin), as.integer(leaf), agbc_meas),
+                  agb_class_meas = lk$agb_class[combo_meas],
+                  strict_r_meas = lk$strict_r[combo_meas], strict_rows_meas = lk$strict_rows[combo_meas],
+                  expanded_r_meas = lk$expanded_r[combo_meas], expanded_rows_meas = lk$expanded_rows[combo_meas])
+  n_rebuilt <- c(equal = sum(loc$combo_rebuilt == loc$combo_id, na.rm = TRUE),
+                 with_stratum = sum(!is.na(loc$combo_id)))
+  if (n_rebuilt[["equal"]] != n_rebuilt[["with_stratum"]]) {
+    stop("strata of ipcc_points.csv not rebuilt from their codes")
+  }
+  loc_out <- loc %>%
+    dplyr::transmute(sample_id, latitude, longitude, biome_code, forest, zone_ipcc, continent, origin_name, leaf_name,
+                     agb_map_dm = agb / n8_carbon_fraction, agb_meas, bgb_meas, agb_class_map = agb_class,
+                     agb_class_meas, class_changed = agb_class_map != agb_class_meas,
+                     strict_r_map = strict_r, strict_r_meas, expanded_r_map = expanded_r, expanded_r_meas,
+                     strict_rows_map = strict_rows, strict_rows_meas, expanded_rows_map = expanded_rows,
+                     expanded_rows_meas)
+  write_table(loc_out, "ipcc_points_measured_class.csv", na = "", digits = 4)
+
+  # the estimates on the test points of each run
+  po <- read_csv_pt(f_po) %>%
+    dplyr::filter(data == "test") %>%
+    dplyr::transmute(run, sample_id = as.character(sample_id), obs, pred, q05, q95, w = w_decluster)
+  d <- po %>%
+    dplyr::left_join(loc_out %>% dplyr::select(sample_id, forest, biome_code, agb_meas, bgb_meas, strict_r_map,
+                                               strict_r_meas, expanded_r_map, expanded_r_meas),
+                     by = "sample_id") %>%
+    dplyr::filter(is.finite(agb_meas), is.finite(bgb_meas)) %>%
+    dplyr::mutate(field = exp(obs),
+                  ours_median = exp(pred),
+                  ours_mean = exp(pred + ((q95 - q05) / (2 * z90))^2 / 2),
+                  ipcc_expanded_map = expanded_r_map, ipcc_expanded_measured = expanded_r_meas,
+                  ipcc_strict_map = strict_r_map, ipcc_strict_measured = strict_r_meas)
+  in_domain <- function(x, ver, dom) {
+    r_map <- x[[paste0("ipcc_", ver, "_map")]]
+    r_meas <- x[[paste0("ipcc_", ver, "_measured")]]
+    switch(dom, "map class" = !is.na(r_map), "measured class" = !is.na(r_meas),
+           both = !is.na(r_map) & !is.na(r_meas))
+  }
+  estimates_of <- function(ver, dom) {
+    c("field", "ours_median", "ours_mean",
+      switch(dom, "map class" = paste0("ipcc_", ver, "_map"), "measured class" = paste0("ipcc_", ver, "_measured"),
+             both = paste0("ipcc_", ver, c("_map", "_measured"))))
+  }
+  by_run <- list()
+  for (ver in versions) {
+    for (dom in domains) {
+      for (u in names(subsets)) {
+        ds <- d[in_domain(d, ver, dom) & subsets[[u]](d), ]
+        for (r in sort(unique(ds$run))) {
+          dr <- ds[ds$run == r, ]
+          if (nrow(dr) < min_points) next
+          for (e in estimates_of(ver, dom)) {
+            by_run[[length(by_run) + 1]] <- metrics_of(dr, e) %>%
+              dplyr::mutate(version = ver, domain = dom, subset = u, run = r, estimate = e, .before = 1)
+          }
+        }
+      }
+    }
+  }
+  by_run <- dplyr::bind_rows(by_run)
+  write_table(by_run, "ipcc_measured_class_by_run.csv", na = "", digits = 4)
+  summ <- by_run %>%
+    dplyr::group_by(version, domain, subset, estimate) %>%
+    dplyr::summarise(runs = dplyr::n(), n_median = stats::median(n),
+                     dplyr::across(c(stock_bias, stock_bias_w, ratio_bias, nse_w),
+                                   list(median = stats::median, p05 = ~ q(.x, 0.05), p95 = ~ q(.x, 0.95))),
+                     .groups = "drop") %>%
+    dplyr::arrange(match(version, versions), match(domain, domains), match(subset, names(subsets)), estimate)
+  write_table(summ, "ipcc_measured_class_summary.csv", na = "", digits = 4)
+
+  # the "map class" rows against the root biomass test of
+  # 06_applications/05_carbon_at_sites.R (same points, same estimates)
+  inv <- read_csv_pt(f_inv) %>%
+    dplyr::filter(subset %in% names(subsets)) %>%
+    dplyr::mutate(estimate = dplyr::case_when(estimate == "ipcc_expanded" & set == "expanded" ~ "ipcc_expanded_map",
+                                              estimate == "ipcc_strict" & set == "strict" ~ "ipcc_strict_map",
+                                              TRUE ~ estimate)) %>%
+    dplyr::select(version = set, subset, estimate, runs_inv = runs, sb_inv = stock_bias_median,
+                  p05_inv = stock_bias_p05, p95_inv = stock_bias_p95, sbw_inv = stock_bias_w_median,
+                  rb_inv = ratio_bias_median)
+  cmp <- summ %>%
+    dplyr::filter(domain == "map class") %>%
+    dplyr::inner_join(inv, by = c("version", "subset", "estimate"))
+  dev_inv <- max(abs(c(cmp$runs - cmp$runs_inv, cmp$stock_bias_median - cmp$sb_inv, cmp$stock_bias_p05 - cmp$p05_inv,
+                       cmp$stock_bias_p95 - cmp$p95_inv, cmp$stock_bias_w_median - cmp$sbw_inv,
+                       cmp$ratio_bias_median - cmp$rb_inv)))
+
+  fl <- loc_out %>% dplyr::filter(forest %in% TRUE, is.finite(agb_meas))
+  message("(e) sites: ", nrow(loc), "; strata rebuilt from their codes: ", n_rebuilt[["equal"]], " of ",
+          n_rebuilt[["with_stratum"]], "; forest sites with measured masses: ", nrow(fl))
+  message("(e) class of biomass, map (rows) against measured (columns), forest sites with measured masses:")
+  print(table(map = fl$agb_class_map, measured = fl$agb_class_meas, useNA = "ifany"))
+  message("(e) R changed by the measured class: expanded ", sum(fl$expanded_r_map != fl$expanded_r_meas, na.rm = TRUE),
+          " of ", sum(!is.na(fl$expanded_r_map) & !is.na(fl$expanded_r_meas)), "; strict ",
+          sum(fl$strict_r_map != fl$strict_r_meas, na.rm = TRUE), " of ",
+          sum(!is.na(fl$strict_r_map) & !is.na(fl$strict_r_meas)))
+  message("(e) stock bias sum(R x measured AGB) / sum(measured BGB) and bias factor of the ratio, median (P5 to P95) ",
+          "of the runs:")
+  print(as.data.frame(summ %>%
+                        dplyr::transmute(version, domain, subset, estimate, runs, n = n_median,
+                                         stock_bias = sprintf("%.3f (%.3f to %.3f)", stock_bias_median,
+                                                              stock_bias_p05, stock_bias_p95),
+                                         declustered = sprintf("%.3f", stock_bias_w_median),
+                                         bias_factor = sprintf("%.3f (%.3f to %.3f)", ratio_bias_median,
+                                                               ratio_bias_p05, ratio_bias_p95),
+                                         nse_w = sprintf("%.2f", nse_w_median))),
+        row.names = FALSE, right = FALSE)
+  message("(e) the \"map class\" rows against ratio_inventory_summary.csv: ", nrow(cmp), " rows, largest absolute ",
+          "difference ", signif(dev_inv, 3), " (expected 1e-4 or less, the rounding of that table)")
+  invisible(NULL)
+}
+
+# (f) lower bounds of the rooting depth: refit on the complete sites ---------
+#
+# - status of a site: the flag of the water-balance comparison
+#   (stocker_depth_points.csv, column pit), as in (c): complete; censored =
+#   lower bound or partly complete (the 710); other = indirect record or new
+#   source without the flag
+# - training sets: "complete" (the complete sites only) and "all" (every
+#   site, the table of the final model: the control, the same data fitted
+#   without the cross-validation and the tuning of caret, so it measures what
+#   a refit alone changes); each with 10 seeds (the seed of the protocol
+#   plus 1 to 10), the same seeds in both sets
+# - model: quantregForest 1.4-0 (the version of the final model), the
+#   predictors and the mtry of the final model, 500 trees, the other
+#   arguments at the defaults of the qrf method of caret (as the final
+#   model); the model table of read_model_data_final() and prepare_target()
+#   (covariates rounded to 4 decimals)
+# - cells: the 10,000 cells of the distance analysis (seed 20261118 on the
+#   rows of map_sample_5km.parquet, 03_modeling/06_error_with_distance.R),
+#   their covariates read from the 250 m stack and cleaned as in the
+#   prediction (4 decimals, non-finite as NA); the final model predicted on
+#   them must give back the map (rooting_depth_median of the sample)
+# - comparison on the log scale of the model (natural log of cm): per seed,
+#   the ratio of the medians over the cells (refit / final; the median
+#   passes through exp), the median of the ratio cell by cell and the share
+#   of cells where the refit is shallower; overall and by biome group of the
+#   cell; over the 10 seeds, the median and the range
+# - not done: a censored model (survival forest or censored QRF); the refit
+#   with the predictor selection and tuning of the protocol (the selected
+#   predictors fixed isolate the effect of the data); all the cells of the
+#   domain (10,000 equal-area cells give the median by group)
+
+check_f <- function() {
+  target <- "rooting_depth"
+  n_tree <- 500
+  n_seeds <- 10
+  # seed k of a training set is the seed of the protocol (nseed) + k, the
+  # same k in both sets
+  seed_fit <- nseed
+  variants <- c(complete = "complete locations only",
+                all = "every location (control: the table of the final model)")
+  # the rounding of the model table (prepare_target) and of the prediction
+  round_digits <- 4
+  # the 10,000 cells of the distance analysis
+  n_pred <- 10000
+  seed_cells <- 20261118
+  # tiles of the COGs of the stack (512 x 512): the cells are read in tile
+  # order, so each tile is read once
+  block_px <- 512
+  gdal_cache_mb <- 512
+  status_censored <- c("lower bound (censored)", "partly complete (censored)")
+  status_order <- c("complete", "censored", "other")
+  group_order <- c("All", biome_group_order, "none")
+  f_flag <- file.path(paths$tables, "stocker_depth_points.csv")
+  f_bundle <- file.path(paths$outputs, "spatial_models_final", "qrf", target, "model",
+                        paste0(target, "_model_bundle.rds"))
+  f_sample <- file.path(paths$figures, "data", "map_sample_5km.parquet")
+  f_cache <- file.path(paths$figures, "data", paste0("complete_refit_cells_", target, ".rds"))
+  # the forests of the final model came from quantregForest 1.4-0
+  if (as.character(utils::packageVersion("quantregForest")) != "1.4.0") {
+    stop("quantregForest 1.4.0 expected (the version of the final model), found ",
+         utils::packageVersion("quantregForest"))
+  }
+  stop_if_missing(c(f_flag, f_bundle, f_sample))
+
+  # status of the sites
+  flag <- read_csv_pt(f_flag) %>%
+    dplyr::transmute(sample_id = as.character(sample_id), pit) %>%
+    dplyr::mutate(status = dplyr::case_when(pit == "complete" ~ "complete", pit %in% status_censored ~ "censored",
+                                            TRUE ~ "other"))
+  if (anyDuplicated(flag$sample_id)) stop("stocker_depth_points.csv: repeated sites")
+
+  # the final model and its table
+  bundle <- readRDS(f_bundle)
+  preds <- bundle$predictors
+  mtry_final <- bundle$model_fit$bestTune$mtry
+  fm <- bundle$model_fit$finalModel
+  md <- read_model_data_final(target)
+  dyx <- prepare_target(md$data, target, md$covariates)
+  if (nrow(dyx) != length(bundle$samples) || !setequal(dyx[[col_row_id]], bundle$samples)) {
+    stop("the model table is not that of the final model (", nrow(dyx), " rows here, ", length(bundle$samples),
+         " in the bundle)")
+  }
+  miss <- setdiff(preds, names(dyx))
+  if (length(miss) > 0) stop("predictors of the final model not in the table: ", paste(miss, collapse = ", "))
+  train_all <- dyx %>%
+    dplyr::select(dplyr::all_of(c(col_row_id, target, preds))) %>%
+    dplyr::left_join(flag %>% dplyr::select(sample_id, status), by = "sample_id")
+  if (anyNA(train_all$status)) stop("sites of the model without the flag of stocker_depth_points.csv")
+  in_variant <- list(complete = train_all$status == "complete", all = rep(TRUE, nrow(train_all)))
+  rm(md, dyx)
+
+  # the 10,000 cells and their covariates
+  col_map <- paste0(target, "_median")
+  smp <- arrow::read_parquet(f_sample, col_select = dplyr::all_of(c("x", "y", "cell_250m", "biome_group", col_map)))
+  # the draw of the distance analysis (same seed, same rows of the same file)
+  set.seed(seed_cells)
+  smp <- smp[sample.int(nrow(smp), n_pred), ]
+  g250 <- grid_template(250)
+  cells <- tibble::tibble(cell = terra::cellFromXY(g250, cbind(smp$x, smp$y)), cell_250m = smp$cell_250m,
+                          biome_group = dplyr::coalesce(smp$biome_group, "none"), map_median = smp[[col_map]])
+  rm(smp)
+  row_c <- terra::rowFromCell(g250, cells$cell)
+  col_c <- terra::colFromCell(g250, cells$cell)
+  tile_c <- ((row_c - 1) %/% block_px) * ceiling(terra::ncol(g250) / block_px) + (col_c - 1) %/% block_px
+  ord <- order(tile_c, cells$cell)
+  catalog <- read_stack_catalog(250)
+  files_layer <- catalog$file[match(preds, catalog$layer)]
+  if (anyNA(files_layer)) stop("predictors not in the stack: ", paste(preds[is.na(files_layer)], collapse = ", "))
+  stop_if_missing(files_layer)
+  # from the cache of an earlier run when it holds the same cells and layers;
+  # else read in groups of layers, one process per group
+  xv <- NULL
+  if (file.exists(f_cache)) {
+    cache <- readRDS(f_cache)
+    if (identical(cache$cell, cells$cell) && all(preds %in% colnames(cache$values))) {
+      xv <- cache$values[, preds, drop = FALSE]
+    }
+    rm(cache)
+  }
+  if (is.null(xv)) {
+    read_layers <- function(job) {
+      terra::setGDALconfig("GDAL_CACHEMAX", as.character(job$cache_mb))
+      r <- terra::rast(job$files)
+      names(r) <- job$layers
+      v <- terra::extract(r, job$cells)
+      as.matrix(v[, job$layers, drop = FALSE])
+    }
+    # the workers get the jobs, not the environment of this function
+    environment(read_layers) <- globalenv()
+    groups <- split(seq_along(preds), cut(seq_along(preds), min(n_cores, length(preds)), labels = FALSE))
+    jobs_read <- lapply(groups, function(i) {
+      list(layers = preds[i], files = files_layer[i], cells = cells$cell[ord], cache_mb = gdal_cache_mb)
+    })
+    message(format(Sys.time(), "%H:%M:%S"), " (f) reading ", length(preds), " layers at ", n_pred, " cells (",
+            length(jobs_read), " processes)")
+    cl <- parallel::makeCluster(length(jobs_read), type = "PSOCK")
+    v_list <- tryCatch({
+      parallel::clusterEvalQ(cl, {
+        library(terra)
+        NULL
+      })
+      parallel::parLapplyLB(cl, jobs_read, read_layers)
+    }, finally = parallel::stopCluster(cl))
+    v_sorted <- do.call(cbind, v_list)
+    xv <- matrix(NA_real_, nrow = n_pred, ncol = length(preds), dimnames = list(NULL, preds))
+    xv[ord, colnames(v_sorted)] <- v_sorted
+    # the cleaning of the model table and of the prediction
+    xv <- round(xv, round_digits)
+    xv[!is.finite(xv)] <- NA
+    ensure_dir(dirname(f_cache))
+    saveRDS(list(cell = cells$cell, values = xv, files = files_layer), f_cache)
+  }
+  ok_cell <- stats::complete.cases(xv)
+  x_cells <- as.data.frame(xv[ok_cell, preds, drop = FALSE])
+  grp_cell <- cells$biome_group[ok_cell]
+
+  # the final model at the cells must give back the map
+  pred_final <- stats::predict(pad_values_nodes(fm), newdata = x_cells, what = 0.5)
+  if (is.matrix(pred_final)) pred_final <- pred_final[, 1]
+  pred_final <- as.numeric(pred_final)
+  d_map <- abs(pred_final - cells$map_median[ok_cell])
+  n_trees_final <- fm$ntree
+  rm(bundle, fm)
+
+  # the refits, one process per training set and seed
+  fit_job <- function(job) {
+    d <- train_all[in_variant[[job$variant]], ]
+    t0 <- Sys.time()
+    set.seed(seed_fit + job$seed)
+    fit <- quantregForest::quantregForest(x = as.data.frame(d[, preds]), y = d[[target]], mtry = mtry_final,
+                                          ntree = n_tree)
+    p <- stats::predict(pad_values_nodes(fit), newdata = x_cells, what = 0.5)
+    if (is.matrix(p)) p <- p[, 1]
+    list(variant = job$variant, seed = job$seed, n_train = nrow(d), oob_mse = utils::tail(fit$mse, 1),
+         seconds = round(as.numeric(difftime(Sys.time(), t0, units = "secs")), 1), pred = as.numeric(p))
+  }
+  # the workers get the objects below, not the environment of this function
+  environment(fit_job) <- globalenv()
+  grid_fit <- tidyr::expand_grid(variant = names(variants), seed = seq_len(n_seeds))
+  jobs_fit <- lapply(seq_len(nrow(grid_fit)), function(k) list(variant = grid_fit$variant[k], seed = grid_fit$seed[k]))
+  message(format(Sys.time(), "%H:%M:%S"), " (f) ", length(jobs_fit), " forests (", length(variants),
+          " training sets x ", n_seeds, " seeds)")
+  cl <- parallel::makeCluster(min(n_cores, length(jobs_fit)), type = "PSOCK")
+  res_fit <- tryCatch({
+    parallel::clusterExport(cl, c("train_all", "in_variant", "preds", "target", "mtry_final", "n_tree", "seed_fit",
+                                  "x_cells", "pad_values_nodes"), envir = environment())
+    parallel::clusterEvalQ(cl, {
+      library(quantregForest)
+      NULL
+    })
+    parallel::parLapplyLB(cl, jobs_fit, fit_job)
+  }, finally = parallel::stopCluster(cl))
+  pr <- do.call(cbind, lapply(res_fit, `[[`, "pred"))
+  meta <- dplyr::bind_rows(lapply(res_fit, function(r) {
+    tibble::tibble(variant = r$variant, seed = r$seed, n_train = r$n_train, oob_mse = r$oob_mse, seconds = r$seconds)
+  }))
+
+  # comparison with the final model
+  groups_b <- c("All", intersect(c(biome_group_order, "none"), unique(grp_cell)))
+  by_seed <- dplyr::bind_rows(lapply(seq_len(ncol(pr)), function(j) {
+    dplyr::bind_rows(lapply(groups_b, function(g) {
+      i <- if (g == "All") rep(TRUE, length(grp_cell)) else grp_cell == g
+      dlog <- pr[i, j] - pred_final[i]
+      tibble::tibble(variant = meta$variant[j], seed = meta$seed[j], biome_group = g, n_cells = sum(i),
+                     median_final_m = to_unit(stats::median(pred_final[i]), target),
+                     median_refit_m = to_unit(stats::median(pr[i, j]), target),
+                     ratio_of_medians = exp(stats::median(pr[i, j]) - stats::median(pred_final[i])),
+                     median_cell_ratio = exp(stats::median(dlog)),
+                     share_cells_shallower = 100 * mean(dlog < 0))
+    }))
+  })) %>%
+    dplyr::left_join(meta, by = c("variant", "seed")) %>%
+    dplyr::arrange(match(variant, names(variants)), seed, match(biome_group, group_order))
+  train_info <- dplyr::bind_rows(lapply(names(variants), function(v) {
+    d <- train_all[in_variant[[v]], ]
+    tibble::tibble(variant = v, locations = nrow(d), complete_locations = sum(d$status == "complete"),
+                   censored_locations = sum(d$status == "censored"), other_locations = sum(d$status == "other"),
+                   obs_median_m = to_unit(stats::median(d[[target]]), target))
+  }))
+  # names of the summary differ from those of by_seed (a new column would
+  # hide the input of the same name for the next arguments)
+  summ_b <- by_seed %>%
+    dplyr::group_by(variant, biome_group) %>%
+    dplyr::summarise(seeds = dplyr::n(), cells_n = dplyr::first(n_cells), final_m = dplyr::first(median_final_m),
+                     refit_m_median = stats::median(median_refit_m), refit_m_min = min(median_refit_m),
+                     refit_m_max = max(median_refit_m),
+                     ratio_medians_median = stats::median(ratio_of_medians), ratio_medians_min = min(ratio_of_medians),
+                     ratio_medians_max = max(ratio_of_medians),
+                     cell_ratio_median = stats::median(median_cell_ratio), cell_ratio_min = min(median_cell_ratio),
+                     cell_ratio_max = max(median_cell_ratio),
+                     shallower_pct_median = stats::median(share_cells_shallower),
+                     seconds_median = stats::median(seconds),
+                     .groups = "drop") %>%
+    dplyr::left_join(train_info, by = "variant") %>%
+    dplyr::mutate(variant_label = unname(variants[variant]), .after = variant) %>%
+    dplyr::arrange(match(variant, names(variants)), match(biome_group, group_order))
+  write_table(by_seed, "complete_refit_by_seed.csv", na = "", digits = 4)
+  write_table(summ_b, "complete_refit_summary.csv", na = "", digits = 4)
+
+  n_status <- table(factor(flag$status, levels = status_order))
+  message("(f) status of the rooting-depth sites: ", paste(names(n_status), n_status, collapse = ", "))
+  message("(f) final model: ", length(preds), " predictors, mtry ", mtry_final, ", ", n_trees_final, " trees; sites ",
+          nrow(train_all))
+  message("(f) cells: ", nrow(cells), "; cell of x and y different from cell_250m of the sample: ",
+          sum(cells$cell != cells$cell_250m), "; without covariates: ", sum(!ok_cell),
+          "; final model against the map, largest |difference| (log): ", signif(max(d_map), 3),
+          " (expected below 1e-4, the float32 of the COG)")
+  message("(f) training sets:")
+  print(as.data.frame(train_info %>% dplyr::mutate(obs_median_m = round(obs_median_m, 3))), row.names = FALSE)
+  message("(f) refit against the final model over the ", n_seeds, " seeds (median and range; ratios refit / final):")
+  print(as.data.frame(summ_b %>%
+                        dplyr::transmute(variant, biome_group, cells = cells_n, final_m = round(final_m, 3),
+                                         refit_m = round(refit_m_median, 3),
+                                         ratio_of_medians = sprintf("%.3f (%.3f to %.3f)", ratio_medians_median,
+                                                                    ratio_medians_min, ratio_medians_max),
+                                         cell_ratio = sprintf("%.3f (%.3f to %.3f)", cell_ratio_median,
+                                                              cell_ratio_min, cell_ratio_max),
+                                         shallower_pct = round(shallower_pct_median, 1))),
+        row.names = FALSE, right = FALSE)
+  invisible(NULL)
+}
+
 # run ------------------------------------------------------------------------
 
 t1 <- Sys.time()
-checks <- list(a = check_a, b = check_b, c = check_c, d = check_d)
+checks <- list(a = check_a, b = check_b, c = check_c, d = check_d, e = check_e, f = check_f)
 for (k in checks_run) {
   message(format(Sys.time(), "%H:%M:%S"), " check (", k, ")")
   checks[[k]]()
