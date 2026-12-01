@@ -31,7 +31,7 @@
 var root = 'projects/ee-cassiomoquedace/assets/root_systems';
 var DOI = '10.5281/zenodo.24489411';
 var DATASET = 'Global maps of maximum rooting depth, D95 and root:shoot ratio at 250 m, with the field measurements';
-var CITATION = 'Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Dematt\u00ea, J.A.M.; Fernandes-Filho, E.I.';
+var CITATION = 'Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Pelegrino, M.H.P.; Poppiel, R.R.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Dematt\u00ea, J.A.M.; Fernandes-Filho, E.I.';
 var BAND_ORDER = ['median', 'sd_log', 'q05', 'q25', 'q75', 'q95', 'aoa', 'di', 'lpd'];
 
 var spec = [

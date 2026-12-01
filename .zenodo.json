@@ -1,6 +1,6 @@
 {
   "title": "Global root systems: R workflow for global maps of maximum rooting depth, D95 and root:shoot ratio at 250 m",
-  "description": "R and Google Earth Engine code supporting the article: Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Dematt\u00ea, J.A.M.; Fernandes-Filho, E.I. The global geography of plant roots and its implications for water and carbon. Manuscript under review; the reference will be added on publication. The workflow compiles field measurements of maximum rooting depth, the depth above which 95% of roots occur (D95) and the root:shoot ratio from FRED 4.0 and other sources, builds a 147-layer covariate stack at 250 m (Equal Earth), fits quantile regression forest models with spatial block validation, tests nine global representations of roots, a table of field medians by biome and a coordinates-only model at the same test points, predicts the median, standard deviation and 5, 25, 75 and 95% quantiles in every cell with the area of applicability, compares measured with water-balance rooting depth, estimates forest root carbon against the IPCC default values and other estimates, and prepares the figures, tables and distribution copies (Zenodo and Google Earth Engine).",
+  "description": "R and Google Earth Engine code supporting the article: Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Pelegrino, M.H.P.; Poppiel, R.R.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Dematt\u00ea, J.A.M.; Fernandes-Filho, E.I. The global geography of plant roots and its implications for water and carbon. Manuscript under review; the reference will be added on publication. The workflow compiles field measurements of maximum rooting depth, the depth above which 95% of roots occur (D95) and the root:shoot ratio from FRED 4.0 and other sources, builds a 147-layer covariate stack at 250 m (Equal Earth), fits quantile regression forest models with spatial block validation, tests nine global representations of roots, a table of field medians by biome and a coordinates-only model at the same test points, predicts the median, standard deviation and 5, 25, 75 and 95% quantiles in every cell with the area of applicability, compares measured with water-balance rooting depth, estimates forest root carbon against the IPCC default values and other estimates, and prepares the figures, tables and distribution copies (Zenodo and Google Earth Engine).",
   "upload_type": "software",
   "version": "1.0.0",
   "license": "MIT",
@@ -26,6 +26,16 @@
       "affiliation": "Universidade Federal de Vi\u00e7osa"
     },
     {
+      "name": "Pelegrino, Marcelo Henrique Proc\u00f3pio",
+      "orcid": "0000-0002-0963-1189",
+      "affiliation": "University of S\u00e3o Paulo"
+    },
+    {
+      "name": "Poppiel, Ra\u00fal Roberto",
+      "orcid": "0000-0002-1628-4154",
+      "affiliation": "University of S\u00e3o Paulo"
+    },
+    {
       "name": "Minasny, Budiman",
       "orcid": "0000-0002-1182-2371",
       "affiliation": "The University of Sydney"
@@ -43,16 +53,6 @@
     {
       "name": "Cerri, Carlos Eduardo Pellegrino",
       "orcid": "0000-0002-4374-4056",
-      "affiliation": "University of S\u00e3o Paulo"
-    },
-    {
-      "name": "Poppiel, Ra\u00fal Roberto",
-      "orcid": "0000-0002-1628-4154",
-      "affiliation": "University of S\u00e3o Paulo"
-    },
-    {
-      "name": "Pelegrino, Marcelo Henrique Proc\u00f3pio",
-      "orcid": "0000-0002-0963-1189",
       "affiliation": "University of S\u00e3o Paulo"
     },
     {

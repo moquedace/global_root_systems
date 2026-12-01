@@ -58,7 +58,7 @@ var CRS_TRANSFORM = [0.00225, 0, -180, 0, -0.00225, 90];
 var URL_MAPS = 'https://doi.org/10.5281/zenodo.24489411';
 // authors in the citation format of the group: all authors, surname and
 // initials, separated by semicolons (roots/docs/authors.json, include true)
-var AUTHORS = 'Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Dematt\u00ea, J.A.M.; Fernandes-Filho, E.I.';
+var AUTHORS = 'Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Pelegrino, M.H.P.; Poppiel, R.R.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Dematt\u00ea, J.A.M.; Fernandes-Filho, E.I.';
 var URL_CODE = 'https://github.com/moquedace/global_root_systems';
 
 var EN = '\u2013';     // en dash
