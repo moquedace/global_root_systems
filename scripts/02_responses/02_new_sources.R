@@ -560,6 +560,10 @@ u_lestradic <- safe("le_stradic_2025_cerrado", {
     dplyr::left_join(xy, by = "site")
   d95_units(fp2, "le_stradic_2025_cerrado", "Le Stradic et al. 2025 (Zenodo 14947049)",
             paste(fp2$area, fp2$site), fp2$lat, fp2$lon, "all roots (absorptive + transport)")
+  # note (2026-12-01, external review): both classes of this source are fine
+  # roots (< 2 mm) in its metadata, so "all roots" in the part label means the two
+  # fine-root classes, not coarse roots; the label stays (internal units table,
+  # not printed in any published table)
 })
 
 u_giacom <- safe("giacom_2026_cerrado", {
