@@ -183,7 +183,7 @@ for (s in sort(unique(nu_d95$source))) {
            if (n_shared > 0) paste0(", ", n_shared, " shared with another source") else "")
   }
   note_19 <- if (nrow(k19) == 0) paste0("no unit kept; ", chap_txt) else {
-    paste0("minimum excavation rule (dug >= ", d95_min_dug_cm, " cm or documented complete): ", sum(ok19), " of ",
+    paste0("minimum excavation rule (excavated to \u2265 ", d95_min_dug_cm, " cm or documented as complete): ", sum(ok19), " of ",
            nrow(k19), " kept units pass (", dug_txt, ", ", sum(is_complete), " complete), at ",
            dplyr::n_distinct(k19$loc[ok19]), " of ", dplyr::n_distinct(k19$loc), " locations; ", chap_txt)
   }
