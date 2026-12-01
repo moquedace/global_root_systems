@@ -356,16 +356,26 @@ write_csv_project(lookup, file.path(paths$tables, "n8_ipcc_lookup.csv"))
 # headers for the reader (2026-12-01, writing chat): copies of the two
 # tables above, which keep their column names for the carbon scripts of
 # 06_applications and the checks
+# the codes of the biomass class and of the uncertainty type as Table 4.4
+# writes them (2026-12-01, writing chat)
+agb_text <- c(le75 = "\u2264 75", "75to125" = "75 to 125", gt75 = "> 75", le125 = "\u2264 125",
+              gt125 = "> 125", all = "all size classes")
+unc_text <- c(default90 = "\u00b190% default", sd = "SD", range = "Range")
+if (!all(t44$agb %in% names(agb_text)) || !all(lookup$agb_class %in% names(agb_text)) ||
+    !all(t44$unc_type %in% names(unc_text))) {
+  stop("biomass class or uncertainty type without a text for Table S8")
+}
 t44_pub <- t44 %>%
   dplyr::transmute(`Row` = row, `Ecological zone` = zone, `Continent` = continent, `Origin` = origin,
-                   `Leaf type` = leaf, `Aboveground biomass class` = agb, `Ratio` = r, `Uncertainty` = unc,
-                   `Uncertainty type` = unc_type, `Lower bound` = unc_lo, `Upper bound` = unc_hi,
+                   `Leaf type` = leaf, `Aboveground biomass class` = unname(agb_text[agb]), `Ratio` = r,
+                   `Uncertainty` = unc, `Uncertainty type` = unname(unc_text[unc_type]),
+                   `Lower bound` = unc_lo, `Upper bound` = unc_hi,
                    `Sources in Table 4.4` = refs, `Page` = page)
 lookup_pub <- lookup %>%
   dplyr::transmute(`Stratum` = combo_id, `FAO zone code` = gez, `FAO ecological zone` = gez_name,
                    `IPCC zone` = zone_ipcc, `Continent code` = cont, `Continent` = continent,
                    `Origin code` = origin, `Origin` = origin_name, `Leaf code` = leaf, `Leaf type` = leaf_name,
-                   `Biomass class code` = agbc, `Biomass class` = agb_class, `Ratio, strict` = strict_r,
+                   `Biomass class code` = agbc, `Biomass class` = unname(agb_text[agb_class]), `Ratio, strict` = strict_r,
                    `Rows used, strict` = strict_rows, `Rule, strict` = strict_rule,
                    `Ratio, expanded` = expanded_r, `Rows used, expanded` = expanded_rows,
                    `Weights, expanded` = expanded_weights, `Rule, expanded` = expanded_rule)

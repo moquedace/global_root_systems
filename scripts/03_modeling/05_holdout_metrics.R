@@ -263,8 +263,23 @@ write_table(summ_is, "interval_score_summary.csv", digits = 4)
 # Table S7 as published, with headers for the reader (2026-12-01, writing
 # chat): a copy of the summary, which keeps its column names for its
 # readers (11_numbers_in_text.R); target_var out (it repeats the property)
+# the codes of the metric and the weighting in the words of the reader
+# (2026-12-01, writing chat; Supplementary Note on the interval score):
+# scores and widths on the log scale of the models
+metric_text <- c(coverage = "Coverage (%)", width = "Width, map (log scale)",
+                 penalty_below = "Penalty for misses below, map (log scale)",
+                 penalty_above = "Penalty for misses above, map (log scale)",
+                 is_model = "Interval score, map (log scale)",
+                 is_null = "Interval score, reference interval (log scale)",
+                 width_null = "Width, reference interval (log scale)",
+                 skill = "Interval score skill (%)")
+weighting_text <- c(plain = "unweighted", weighted = "declustering weights")
+if (!all(summ_is$metric %in% names(metric_text)) || !all(summ_is$weighting %in% names(weighting_text))) {
+  stop("metric or weighting of the interval score without a text for Table S7")
+}
 s7 <- summ_is %>%
-  dplyr::transmute(`Property` = response, `Interval (%)` = interval, `Weighting` = weighting, `Metric` = metric,
+  dplyr::transmute(`Property` = response, `Interval (%)` = interval,
+                   `Weighting` = unname(weighting_text[weighting]), `Metric` = unname(metric_text[metric]),
                    `Runs` = runs, `Median` = median, `P25` = p25, `P75` = p75, `P5` = p05, `P95` = p95,
                    `Share of runs above 0` = share_above_0)
 write_table(s7, "table_s_interval_score.csv", digits = 4)
