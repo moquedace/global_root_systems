@@ -369,7 +369,7 @@ flow <- lapply(flow, function(r) {
     if (nrow(by_o) > 1) {
       r$note <- paste0("studies by source of the units at these locations: ",
                        paste(by_o$origin, by_o$n_st, collapse = "; "),
-                       " (a unit of a new source at a location of the triage table, which keeps the triage value)")
+                       " (a unit of a new source at a site already in the table, which keeps the existing value)")
     }
   }
   r
