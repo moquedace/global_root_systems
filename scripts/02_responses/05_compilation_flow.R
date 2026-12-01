@@ -109,7 +109,7 @@ f <- c(rc_cand = file.path(paths$derived, "rule_counts_candidates.csv"),
        rd_rows = file.path(paths$outputs, "test4", "rooting_depth_rows.csv"),
        new_units_papers = file.path(paths$derived, "new_sources_papers_units.csv"),
        cand_units = file.path(paths$derived, "candidate_units.csv"))
-step_models <- "locations in the models (a cell of the 250 m land grid; read_model_data_final)"
+step_models <- "locations in the models (with a cell of the 250 m land grid)"
 tropic_lat <- 23.44
 
 stop_if_missing(f)
@@ -134,7 +134,7 @@ for (i in seq_len(nrow(rc))) {
 # D95 --------------------------------------------------------------------------
 
 d95a <- rd("d95_audit")
-add("D95", "FRED", "rows of FRED with D95 audited (18)", nrow(d95a), dplyr::n_distinct(d95a$ref), dplyr::n_distinct(d95a$loc))
+add("D95", "FRED", "rows of FRED with D95, audited", nrow(d95a), dplyr::n_distinct(d95a$ref), dplyr::n_distinct(d95a$loc))
 nu <- rd("new_units")
 # the D95 units of both files of the new sources, so that every source of
 # the D95 list of Table S1 has its rows in Table S2 (two sources are
@@ -164,7 +164,7 @@ src_d95_list <- strsplit(src_d95$sources, "; ", fixed = TRUE)
 chk19 <- list()
 for (s in sort(unique(nu_d95$source))) {
   x <- nu_d95 %>% dplyr::filter(source == s)
-  add("D95", s, "units of the new source (21, 22)", nrow(x), dplyr::n_distinct(x$ref),
+  add("D95", s, "units of the new source, from files and article tables", nrow(x), dplyr::n_distinct(x$ref),
       dplyr::n_distinct(x$loc, na.rm = TRUE))
   k <- x %>% dplyr::filter(kept %in% TRUE)
   note_21 <- paste(names(table(x$reason[!(x$kept %in% TRUE)])), table(x$reason[!(x$kept %in% TRUE)]), sep = ": ",
@@ -183,7 +183,7 @@ for (s in sort(unique(nu_d95$source))) {
            if (n_shared > 0) paste0(", ", n_shared, " shared with another source") else "")
   }
   note_19 <- if (nrow(k19) == 0) paste0("no unit kept; ", chap_txt) else {
-    paste0("rule of the 19 (dug >= ", d95_min_dug_cm, " cm or documented complete): ", sum(ok19), " of ",
+    paste0("minimum excavation rule (dug >= ", d95_min_dug_cm, " cm or documented complete): ", sum(ok19), " of ",
            nrow(k19), " kept units pass (", dug_txt, ", ", sum(is_complete), " complete), at ",
            dplyr::n_distinct(k19$loc[ok19]), " of ", dplyr::n_distinct(k19$loc), " locations; ", chap_txt)
   }
@@ -194,7 +194,7 @@ for (s in sort(unique(nu_d95$source))) {
 }
 rcc <- rd("rc_chap") %>% dplyr::filter(response == "d95")
 for (i in seq_len(nrow(rcc))) {
-  add("D95", "all", rcc$step[i], rcc$units[i], rcc$studies[i], rcc$locations[i], "records = units (19)")
+  add("D95", "all", rcc$step[i], rcc$units[i], rcc$studies[i], rcc$locations[i], "records = units of the chapter table")
 }
 
 # maximum rooting depth --------------------------------------------------------
@@ -207,14 +207,14 @@ for (o in sort(unique(rda$origin))) {
   x <- rda %>% dplyr::filter(origin == o)
   ref_o <- rdr$ref[rdr$origin == o & !is.na(rdr$ref) & rdr$ref != ""]
   if (sum(rdr$origin == o) != sum(x$n_rows)) stop(o, ": rows of rooting_depth_rows.csv differ from the audit")
-  add("Maximum rooting depth", o, "rows that passed the filters of the 10 (audit of the 18)", sum(x$n_rows),
+  add("Maximum rooting depth", o, "rows that passed the field and coordinate filters, audited", sum(x$n_rows),
       dplyr::n_distinct(ref_o), nrow(x),
       "FRED: total roots, 0 < depth <= 7,000 cm, a coordinate; median of the plants per location")
 }
 nu_rd <- nu %>% dplyr::filter(variable == "rooting_depth")
 for (s in sort(unique(nu_rd$source))) {
   x <- nu_rd %>% dplyr::filter(source == s)
-  add("Maximum rooting depth", s, "units of the new source (21, 22)", nrow(x), dplyr::n_distinct(x$ref),
+  add("Maximum rooting depth", s, "units of the new source, from files and article tables", nrow(x), dplyr::n_distinct(x$ref),
       dplyr::n_distinct(x$loc))
   k <- x %>% dplyr::filter(kept %in% TRUE)
   add("Maximum rooting depth", s, "units kept", nrow(k), dplyr::n_distinct(k$ref), dplyr::n_distinct(k$loc),
@@ -246,7 +246,7 @@ final_of <- function(resp_col, src_resp, label) {
   by_src <- s %>%
     dplyr::mutate(sources = gsub("; ", " + ", sources, fixed = TRUE)) %>%
     dplyr::count(sources, name = "locations")
-  for (i in seq_len(nrow(by_src))) add(label, by_src$sources[i], "final locations by source (19)", NA, NA, by_src$locations[i])
+  for (i in seq_len(nrow(by_src))) add(label, by_src$sources[i], "final locations by source", NA, NA, by_src$locations[i])
   studies_of <- function(id) {
     st <- s$study[s$sample_id %in% id & !is.na(s$study) & s$study != ""]
     if (label == "Maximum rooting depth") {
@@ -348,7 +348,7 @@ flow <- lapply(flow, function(r) {
 # the label and the value of the triage table)
 src_rd <- src %>% dplyr::filter(response == "rooting_depth", sample_id %in% ids_rd)
 flow <- lapply(flow, function(r) {
-  if (r$property == "Maximum rooting depth" && r$step == "final locations by source (19)") {
+  if (r$property == "Maximum rooting depth" && r$step == "final locations by source") {
     ids_s <- src_rd$sample_id[gsub("; ", " + ", src_rd$sources, fixed = TRUE) == r$source]
     r$studies <- as.numeric(n_studies_units(units_rd, ids_s))
     by_o <- units_rd %>%
@@ -407,7 +407,7 @@ readr::write_excel_csv2(fan_fred, file.path(paths$tables, "compilation_fan_fred_
 
 print(flow %>% dplyr::select(property, source, step, records, studies, locations), n = Inf, width = Inf)
 print(summ, width = Inf)
-fl_rd <- flow %>% dplyr::filter(property == "Maximum rooting depth", step == "final locations by source (19)")
+fl_rd <- flow %>% dplyr::filter(property == "Maximum rooting depth", step == "final locations by source")
 message("depth, final locations by source: studies summed ", sum(fl_rd$studies), " against the total ",
         summ$studies[summ$property == "Maximum rooting depth"], "; locations summed ", sum(fl_rd$locations),
         " against ", summ$locations[summ$property == "Maximum rooting depth"])
@@ -423,7 +423,7 @@ if (any(chk19$locations_pass != chk19$locations_chapter)) {
 # new sources by their "units kept" row, FRED by its audit row
 d95_s1 <- sort(unique(unlist(src_d95_list)))
 d95_s2 <- unique(flow$source[flow$property == "D95" &
-                               flow$step %in% c("units kept", "rows of FRED with D95 audited (18)")])
+                               flow$step %in% c("units kept", "rows of FRED with D95, audited")])
 d95_gap <- setdiff(d95_s1, d95_s2)
 if (length(d95_gap) > 0) stop("D95 sources of Table S1 without rows in Table S2: ", paste(d95_gap, collapse = ", "))
 message("D95 sources of Table S1: ", length(d95_s1), ", all with rows in Table S2")
