@@ -15,7 +15,7 @@ This repository contains the curated R and Google Earth Engine workflow behind g
 
 ## Paper first
 
-**Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Dematt&#234;, J.A.M.; Fernandes-Filho, E.I.** The global geography of plant roots and its implications for water and carbon. *Manuscript under review; the reference will be added on publication.*
+**Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Dematt&#234;, J.A.M.; Fernandes-Filho, E.I.** The global geography of plant roots and its implications for water and carbon. *Manuscript under review; the reference will be added on publication.*
 
 Eight of nine global representations of roots predicted measured roots no better than the mean of the measurements, the ninth lost its advantage away from its training sites, and a table of field medians by biome outperformed them all out of sample. Rooting depth was predicted from the environment, even in studies the models had not seen, but allocation only by biome. Water-balance rooting depth was 3.3 to 5.5 times the deepest measured root in the tropics, and the ratio map places 52 Pg C in forest roots, a quarter less than the default values of the Intergovernmental Panel on Climate Change, which overestimated measured root stocks, most of all in tropical moist forests.
 
@@ -143,9 +143,9 @@ The scripts keep the published protocol and drop what served only the working en
 
 If you use the code, cite the article, the dataset and this code release ([{{CODE_DOI_ALL}}](https://doi.org/{{CODE_DOI_ALL}}), all versions; version 1.0.0, the one used in the article: [{{CODE_DOI}}](https://doi.org/{{CODE_DOI}})). Machine-readable metadata are in [`CITATION.cff`](CITATION.cff).
 
-> Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Dematt&#234;, J.A.M.; Fernandes-Filho, E.I. The global geography of plant roots and its implications for water and carbon. Manuscript under review; the reference will be added on publication.
+> Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Dematt&#234;, J.A.M.; Fernandes-Filho, E.I. The global geography of plant roots and its implications for water and carbon. Manuscript under review; the reference will be added on publication.
 >
-> Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Dematt&#234;, J.A.M.; Fernandes-Filho, E.I. (2026). Global maps of maximum rooting depth, D95 and root:shoot ratio at 250 m, with the field measurements (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24489411
+> Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Dematt&#234;, J.A.M.; Fernandes-Filho, E.I. (2026). Global maps of maximum rooting depth, D95 and root:shoot ratio at 250 m, with the field measurements (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24489411
 
 The field measurements come from public compilations and data sets, each cited in the article and in the README of the Zenodo record; the main source is FRED 4.0 (Nikitin et al., 2026, https://doi.org/10.15485/2587359).
 
