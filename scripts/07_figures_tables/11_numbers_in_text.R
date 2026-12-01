@@ -231,7 +231,7 @@ w <- "Abstract; Introduction"
 add(w, "fig1_representations: representations compared (distinct estimates)", dplyr::n_distinct(fig1_rep$estimate),
     "nine")
 for (t in targets) {
-  add(w, paste("compilation_summary:", t, "sites in the models"), pick(comp, "locations_models", target_var = t),
+  add(w, paste("compilation_summary:", t, "sites in the models"), pick(comp, "sites_models", target_var = t),
       "1,843; 202; 701")
 }
 add_rows(w, fig1_rep, c("block", "estimate"), "nse_w_median",
@@ -591,7 +591,7 @@ add(w, "n8_bgb_global: esa, this study, mean (lognormal) (Pg C)",
 
 w <- "Methods"
 for (t in targets) {
-  for (k in c("locations", "studies", "locations_models", "studies_models")) {
+  for (k in c("sites", "studies", "sites_models", "studies_models")) {
     add(w, paste("compilation_summary:", t, k), pick(comp, k, target_var = t),
         "1,852 sites, 664 studies; 202, 133; 705, 666; in the models 1,843/660, 202/133, 701/664")
   }
@@ -608,7 +608,7 @@ add(w, "compilation_summary: ratio, sites from ForC, CForBioData and the Eurasia
     sum(src_r[c("forc", "luo_2014_cforbiodata", "schepaschenko_2017")]), "688 of the 705 sites")
 add(w, "compilation_summary: ratio, sites from the Chinese and Eurasian databases (% of the sites)",
     100 * sum(src_r[c("luo_2014_cforbiodata", "schepaschenko_2017")]) /
-      pick(comp, "locations", target_var = "root_shoot_ratio"), "nine in ten sites")
+      pick(comp, "sites", target_var = "root_shoot_ratio"), "nine in ten sites")
 add(w, "compilation_fan_fred_overlap: Fan et al. observations (first rows of Mailloux et al.)",
     pick(fan_fred, "fan_observations", scale_deg = 0.01), "the first 2,021 observations")
 for (k in c("fan_with_coordinates", "fan_in_fred_cell", "share_pct")) {

@@ -379,9 +379,32 @@ flow <- lapply(flow, function(r) {
 })
 
 flow <- dplyr::bind_rows(flow)
+# words of the text in the published Tables S1 and S2 (2026-12-01, writing
+# chat): "excavated to" for "dug", "compiled table" for "chapter table",
+# the D95 data instead of "D95 base", and "sites" for "locations" in the
+# texts and the column names; only the published copies change (the checks
+# below and the readers of this script use the internal objects), the
+# source names stay. Readers of compilation_summary.csv take the new column
+# names (07_figures_tables/11_numbers_in_text.R)
+to_text <- function(x) {
+  x <- gsub("no dug depth", "no excavation depth", x, fixed = TRUE)
+  x <- gsub("(dug ", "(excavated to ", x, fixed = TRUE)
+  x <- gsub("chapter table", "compiled table", x, fixed = TRUE)
+  x <- gsub("location in the D95 base (0.1 degree)", "site already in the D95 data (within 0.1\u00b0)", x,
+            fixed = TRUE)
+  x <- gsub("reference in the D95 base", "reference already in the D95 data", x, fixed = TRUE)
+  x <- gsub("\\blocations\\b", "sites", x, perl = TRUE)
+  gsub("\\blocation\\b", "site", x, perl = TRUE)
+}
+flow_out <- flow %>%
+  dplyr::mutate(step = to_text(step), note = to_text(note)) %>%
+  dplyr::rename(sites = locations)
+summ_out <- summ %>%
+  dplyr::rename(sites = locations, tropical_sites = tropical_locations, sites_models = locations_models,
+                tropical_sites_models = tropical_locations_models)
 ensure_dir(paths$tables)
-readr::write_excel_csv2(flow, file.path(paths$tables, "compilation_flow.csv"), na = "")
-readr::write_excel_csv2(summ, file.path(paths$tables, "compilation_summary.csv"), na = "")
+readr::write_excel_csv2(flow_out, file.path(paths$tables, "compilation_flow.csv"), na = "")
+readr::write_excel_csv2(summ_out, file.path(paths$tables, "compilation_summary.csv"), na = "")
 
 # Fan et al. 2017 and FRED -----------------------------------------------------
 # the observations of Fan et al. 2017 (the first 2,021 of the Mailloux et al.
