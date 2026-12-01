@@ -17,7 +17,8 @@ This repository contains the curated R and Google Earth Engine workflow behind g
 
 **Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Dematt&#234;, J.A.M.; Fernandes-Filho, E.I.** The global geography of plant roots and its implications for water and carbon. *Manuscript under review; the reference will be added on publication.*
 
-Eight of nine global representations of roots predicted measured roots no better than the mean of the measurements, the ninth did better only where it was trained, and a table of field medians by biome outperformed them all out of sample. Rooting depth is predictable from the environment across nine-tenths of the land, but allocation only at the biome level. Water-balance rooting depth was 3.3 to 5.5 times the deepest measured root in the tropics, and the ratio map places 69.5 Pg C in forest roots, as do the default values of the Intergovernmental Panel on Climate Change, but with differences of 18 Pg C summed over countries.
+Eight of nine global representations of roots predicted measured roots no better than the mean of the measurements, the ninth lost its advantage away from its training sites, and a table of field medians by biome outperformed them all out of sample. Rooting depth was predicted from the environment, even in studies the models had not seen, but allocation only by biome. Water-balance rooting depth was 3.3 to 5.5 times the deepest measured root in the tropics, and the ratio map places 52 Pg C in forest roots, a quarter less than the default values of the Intergovernmental Panel on Climate Change, which overestimated measured root stocks, most of all in tropical moist forests.
+
 
 ## At a glance
 
