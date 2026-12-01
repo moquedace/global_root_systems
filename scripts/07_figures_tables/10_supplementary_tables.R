@@ -461,7 +461,9 @@ tab_b <- tidyr::expand_grid(target_var = targets, rows_b) %>%
 tab_biomes <- tab_b %>%
   dplyr::transmute(
     Property = unname(header[target_var]),
-    Group = group,
+    # the group of the WWF tropical and subtropical biomes says so (2026-12-01,
+    # external review: not the tropics by latitude of Table S1)
+    Group = ifelse(group == "Tropical", "Tropical and subtropical (WWF biomes)", group),
     Biome = ifelse(level == "biome", biome_label_short[biome_code], ""),
     # "Sites", the word of the text (2026-12-01; was "Locations")
     Sites = as.integer(round(n_locations)),

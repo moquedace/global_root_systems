@@ -413,6 +413,9 @@ tab_s1 <- summ_out %>%
   dplyr::transmute(`Property` = property, `Sites` = sites, `Studies` = studies, `Tropical sites` = tropical_sites,
                    `Sites in the models` = sites_models, `Studies in the models` = studies_models,
                    `Tropical sites in the models` = tropical_sites_models, `Sources` = sources)
+# the tropical columns say the rule of tropic_lat in the header (2026-12-01,
+# external review: "tropical" by latitude, not by biome)
+names(tab_s1) <- sub("^Tropical sites", "Tropical sites (|latitude| \u2264 23.44\u00b0)", names(tab_s1))
 tab_s2 <- flow_out %>%
   dplyr::transmute(`Property` = property, `Source` = source, `Step` = step, `Records` = records,
                    `Studies` = studies, `Sites` = sites, `Note` = note)
