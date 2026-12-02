@@ -3,6 +3,7 @@ message: "If you use this code, please cite the article (under review), the data
 type: software
 title: "Global root systems: R workflow for global maps of maximum rooting depth, D95 and root:shoot ratio at 250 m"
 version: 1.0.0
+doi: 10.5281/zenodo.24734114
 license: MIT
 repository-code: "https://github.com/moquedace/global_root_systems"
 abstract: "R and Google Earth Engine code supporting the article: Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Pelegrino, M.H.P.; Poppiel, R.R.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Dematt\u00ea, J.A.M.; Fernandes-Filho, E.I. The global geography of plant roots and its implications for water and carbon. Manuscript under review; the reference will be added on publication. The workflow compiles field measurements of maximum rooting depth, the depth above which 95% of roots occur (D95) and the root:shoot ratio from FRED 4.0 and other sources, builds a 147-layer covariate stack at 250 m (Equal Earth), fits quantile regression forest models with spatial block validation, tests nine global representations of roots, a table of field medians by biome and a coordinates-only model at the same test points, predicts the median, standard deviation and 5, 25, 75 and 95% quantiles in every cell with the area of applicability, compares measured with water-balance rooting depth, estimates forest root carbon against the IPCC default values and other estimates, and prepares the figures, tables and distribution copies (Zenodo and Google Earth Engine)."

@@ -7,7 +7,7 @@ This repository contains the curated R and Google Earth Engine workflow behind g
   <br><sub>Predicted medians of maximum rooting depth, D95 and root:shoot ratio at 250 m.</sub>
 </p>
 
-[Maps and field sites on Zenodo](https://doi.org/10.5281/zenodo.24489411) &middot; [Code on Zenodo](https://doi.org/{{CODE_DOI_ALL}}) &middot; [Interactive viewer](https://ee-cassiomoquedace.projects.earthengine.app/view/global-root-systems) &middot; [Quick start](#quick-start) &middot; [Methods and code](docs/methods_and_code.md) &middot; [Citation](#citation)
+[Maps and field sites on Zenodo](https://doi.org/10.5281/zenodo.24489411) &middot; [Code on Zenodo](https://doi.org/10.5281/zenodo.24734113) &middot; [Interactive viewer](https://ee-cassiomoquedace.projects.earthengine.app/view/global-root-systems) &middot; [Quick start](#quick-start) &middot; [Methods and code](docs/methods_and_code.md) &middot; [Citation](#citation)
 
 [![Repository validation](https://github.com/moquedace/global_root_systems/actions/workflows/validate.yml/badge.svg)](https://github.com/moquedace/global_root_systems/actions/workflows/validate.yml) [![Code license MIT](https://img.shields.io/badge/code%20license-MIT-6c757d)](LICENSE)
 
@@ -144,7 +144,7 @@ The scripts keep the published protocol and drop what served only the working en
 
 ## Citation
 
-If you use the code, cite the article, the dataset and this code release ([{{CODE_DOI_ALL}}](https://doi.org/{{CODE_DOI_ALL}}), all versions; version 1.0.0, the one used in the article: [{{CODE_DOI}}](https://doi.org/{{CODE_DOI}})). Machine-readable metadata are in [`CITATION.cff`](CITATION.cff).
+If you use the code, cite the article, the dataset and this code release ([10.5281/zenodo.24734113](https://doi.org/10.5281/zenodo.24734113), all versions; version 1.0.0, the one used in the article: [10.5281/zenodo.24734114](https://doi.org/10.5281/zenodo.24734114)). Machine-readable metadata are in [`CITATION.cff`](CITATION.cff).
 
 > Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Pelegrino, M.H.P.; Poppiel, R.R.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Dematt&#234;, J.A.M.; Fernandes-Filho, E.I. The global geography of plant roots and its implications for water and carbon. Manuscript under review; the reference will be added on publication.
 >
