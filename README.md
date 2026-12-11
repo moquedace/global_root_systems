@@ -114,6 +114,21 @@ The final models and the spatial hold-out are the heavy steps (about 40, 2 and 1
 `-- README.md
 ```
 
+## Figure numbering
+
+Script, figure and source-data names here and in [Methods and code](docs/methods_and_code.md) follow the figure numbers of an earlier version of the manuscript. In the current version, the Extended Data figures became Supplementary Figures and Extended Data Fig. 1 became Fig. 3:
+
+| In this repository | In the current manuscript |
+|---|---|
+| Figs. 1 and 2 | Figs. 1 and 2 |
+| Extended Data Fig. 1 | Fig. 3 |
+| Figs. 3 to 6 | Figs. 4 to 7 |
+| Extended Data Figs. 2 to 4 | Supplementary Figs. 1 to 3 |
+| Supplementary Fig. 1 | Supplementary Fig. 4 |
+| Extended Data Figs. 5 to 10 | Supplementary Figs. 5 to 10 |
+
+Supplementary Notes and Supplementary Tables keep their numbers.
+
 ## Data products
 
 The maps and the table of field sites are on Zenodo ([10.5281/zenodo.24489411](https://doi.org/10.5281/zenodo.24489411)): one Cloud Optimized GeoTIFF per property, nine bands (median, sd_log, q05, q25, q75, q95 and the area of applicability: aoa, di, lpd), 250 m in Equal Earth (EPSG:8857), 16-bit integers with the scale factor of each band in the metadata. The record's README describes the files, units and how to read them, and the terms of use of each row of the field-site table.
